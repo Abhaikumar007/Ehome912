@@ -144,9 +144,6 @@ export async function unregisterPushToken(rollNo?: string): Promise<void> {
     if (token) {
       await supabase.from('push_tokens').delete().eq('push_token', token);
       console.log('[NotificationService] Removed push token from Supabase upon logout:', token);
-    } else if (rollNo) {
-      await supabase.from('push_tokens').delete().eq('roll_no', rollNo.toUpperCase().trim());
-      console.log('[NotificationService] Removed push tokens for roll number:', rollNo);
     }
   } catch (err) {
     console.warn('[NotificationService] Unregister token note:', err);
