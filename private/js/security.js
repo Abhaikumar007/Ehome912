@@ -14,20 +14,8 @@
         document.documentElement.style.visibility = 'hidden';
     }
 
-    const AUTH_SALT = 'eduhome_secure_salt_2026';
-    const AUTH_HASH = '3d53125c9a7a917a82edebb7060ab5b802a7cd92a0ffec38e651437e8384c0d0';
     const STORAGE_KEY = 'eduHome_auth';
-
-    // Helper: SHA-256 using standard Web Cryptography API
-    async function sha256Hex(text) {
-        if (window.crypto && window.crypto.subtle) {
-            const data = new TextEncoder().encode(text);
-            const hashBuffer = await window.crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-        return null;
-    }
+    const AUTH_ENDPOINT = '/.netlify/functions/admin-auth';
 
     function redirectToLogin(reason) {
         const query = reason ? '?reason=' + encodeURIComponent(reason) : '';
@@ -51,24 +39,34 @@
                 return;
             }
 
-            if (!session || !session.authenticated || !session.sig || !session.expiresAt || !session.createdAt) {
+            if (!session || !session.authenticated || !session.token || !session.expiresAt) {
                 localStorage.removeItem(STORAGE_KEY);
                 redirectToLogin('invalid');
                 return;
             }
 
-            // Check if 60-day session has expired
+            // Check if session has expired
             if (Date.now() > session.expiresAt) {
                 localStorage.removeItem(STORAGE_KEY);
                 redirectToLogin('expired');
                 return;
             }
 
-            // Verify cryptographic signature to prevent manual console forgery
-            const sigPayload = AUTH_SALT + '|' + session.createdAt + '|' + session.expiresAt + '|' + AUTH_HASH;
-            const expectedSig = await sha256Hex(sigPayload);
+            // Verify cryptographic signature on Netlify server
+            const res = await fetch(AUTH_ENDPOINT, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ action: 'verify', token: session.token })
+            });
 
-            if (!expectedSig || session.sig !== expectedSig) {
+            if (!res.ok) {
+                localStorage.removeItem(STORAGE_KEY);
+                redirectToLogin(res.status === 401 ? 'tampered' : 'invalid');
+                return;
+            }
+
+            const data = await res.json();
+            if (!data || !data.valid) {
                 localStorage.removeItem(STORAGE_KEY);
                 redirectToLogin('tampered');
                 return;

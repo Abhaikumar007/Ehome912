@@ -24,20 +24,27 @@ window.showMasterCloudToast = showMasterCloudToast;
 
 
 // ─── PUSH NOTIFICATION DISPATCHER (EXPO PUSH API) ───────────────────────────
-var CBSE_STUDENT_ROLLS = window.CBSE_STUDENT_ROLLS || new Set(['EDU-2026-022', 'EDU-2026-036']);
+var CBSE_STUDENT_ROLLS = window.CBSE_STUDENT_ROLLS || new Set([
+    'EDU-2026-007', 'EDU-2026-016', 'EDU-2026-017', 'EDU-2026-018',
+    'EDU-2026-022', 'EDU-2026-024', 'EDU-2026-025', 'EDU-2026-026',
+    'EDU-2026-027', 'EDU-2026-031', 'EDU-2026-032', 'EDU-2026-033',
+    'EDU-2026-034', 'EDU-2026-035', 'EDU-2026-036', 'EDU-2026-048'
+]);
 window.CBSE_STUDENT_ROLLS = CBSE_STUDENT_ROLLS;
 
 function _isStudentCbse(rollNo) {
     const r = (rollNo || '').trim().toUpperCase();
-    if (CBSE_STUDENT_ROLLS.has(r)) return true;
-    if (typeof MASTER_STUDENTS_ROSTER !== 'undefined' && Array.isArray(MASTER_STUDENTS_ROSTER)) {
-        const s = MASTER_STUDENTS_ROSTER.find(x => (x.rollNo || x.id || '').trim().toUpperCase() === r);
-        if (s) {
-            const sch = (s.school || '').toLowerCase();
-            const b = (s.batch || '').toLowerCase();
-            return sch.includes('cbse') || b.includes('cbse');
-        }
+    if (!r) return false;
+    const students = typeof getStudents === 'function' ? getStudents() : (window.currentStudents || []);
+    const s = Array.isArray(students) ? students.find(x => (x.rollNo || x.id || x.roll_no || '').trim().toUpperCase() === r) : null;
+    if (s) {
+        if (s.board) return String(s.board).trim().toUpperCase() === 'CBSE';
+        const sch = (s.school || '').toLowerCase();
+        const b = (s.batch || s.syllabus || '').toLowerCase();
+        if (sch.includes('cbse') || b.includes('cbse')) return true;
+        if (sch.includes('state') || b.includes('state')) return false;
     }
+    if (CBSE_STUDENT_ROLLS.has(r)) return true;
     return false;
 }
 
@@ -77,6 +84,24 @@ async function sendExpoPushNotification({ title, message, targetClass = 'All', t
             return 0;
         }
 
+        const liveBoardMap = new Map();
+        try {
+            const { data: stuRows } = await sb.from('students').select('roll_no, board, batch, school');
+            if (Array.isArray(stuRows)) {
+                stuRows.forEach(st => {
+                    const r = (st.roll_no || '').trim().toUpperCase();
+                    if (!r) return;
+                    const brd = (st.board || '').trim().toUpperCase();
+                    const bch = (st.batch || '').toLowerCase();
+                    const sch = (st.school || '').toLowerCase();
+                    const isCbse = brd === 'CBSE' || (!brd && (bch.includes('cbse') || sch.includes('cbse')));
+                    liveBoardMap.set(r, isCbse);
+                    if (isCbse) CBSE_STUDENT_ROLLS.add(r);
+                    else if (brd === 'STATE SYLLABUS') CBSE_STUDENT_ROLLS.delete(r);
+                });
+            }
+        } catch (_) { }
+
         // Filter by targetSyllabus if specified (CBSE vs State Syllabus vs Both)
         let eligibleRows = rows;
         if (targetSyllabus && targetSyllabus !== 'Both' && targetSyllabus !== 'All') {
@@ -86,7 +111,8 @@ async function sendExpoPushNotification({ title, message, targetClass = 'All', t
                 if (r.class === 'teacher' || (r.roll_no && r.roll_no.toUpperCase().startsWith('FAC-'))) {
                     return true;
                 }
-                const studentIsCbse = _isStudentCbse(r.roll_no);
+                const rollKey = (r.roll_no || '').trim().toUpperCase();
+                const studentIsCbse = liveBoardMap.has(rollKey) ? liveBoardMap.get(rollKey) : _isStudentCbse(rollKey);
                 return isTargetCbse ? studentIsCbse : !studentIsCbse;
             });
         }
@@ -136,7 +162,7 @@ async function sendExpoPushNotification({ title, message, targetClass = 'All', t
                 is_read: false,
                 type: 'schedule',
             });
-        } catch (_) {}
+        } catch (_) { }
 
         return uniqueTokens.length;
     } catch (pushErr) {
@@ -152,15 +178,15 @@ function cleanApprovedTitle(rawTitle) {
     // Extract class if formatted as [Class X] or [PENDING APPROVAL - Class X]
     let classTag = '';
     const classMatch = t.match(/\[(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i)
-                    || t.match(/\[PENDING APPROVAL\s*-\s*(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i);
+        || t.match(/\[PENDING APPROVAL\s*-\s*(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i);
     if (classMatch) {
         classTag = classMatch[1];
     }
 
     // Strip all pending approval tags anywhere in the title
     t = t.replace(/\[PENDING APPROVAL[^\]]*\]/gi, '')
-         .replace(/\[Test Alert\]/gi, '')
-         .replace(/\[Exam Alert\]/gi, '');
+        .replace(/\[Test Alert\]/gi, '')
+        .replace(/\[Exam Alert\]/gi, '');
 
     // Strip class tag from title body so we can format cleanly
     if (classTag) {
@@ -223,7 +249,7 @@ function setupMasterHubRealtime() {
     }
 
     if (_realtimeChannel) {
-        try { _realtimeChannel.unsubscribe(); } catch (e) {}
+        try { _realtimeChannel.unsubscribe(); } catch (e) { }
     }
 
     try {
@@ -324,7 +350,7 @@ async function initMasterHub() {
             if (typeof loadAdminOpinions === 'function') loadAdminOpinions();
         });
         broadcastTabLink.addEventListener('click', function () {
-            setTimeout(function() {
+            setTimeout(function () {
                 loadActiveBroadcasts();
                 if (typeof loadAdminOpinions === 'function') loadAdminOpinions();
             }, 100);
@@ -384,7 +410,7 @@ async function refreshMasterData(isRealtime) {
                 try {
                     const d = JSON.parse(localStorage.getItem('deleted_students') || '[]');
                     if (Array.isArray(d)) d.forEach(x => deletedSet.add(String(x).toUpperCase().trim()));
-                } catch (_) {}
+                } catch (_) { }
 
                 students = dbStudents
                     .filter(s => {
@@ -393,27 +419,27 @@ async function refreshMasterData(isRealtime) {
                         return !deletedSet.has(roll) && !deletedSet.has(sId);
                     })
                     .map(s => {
-                    const roll = s.roll_no || s.rollNo || s.id || '';
-                    const cleanRoll = String(roll).toUpperCase().trim();
-                    const feeRec = feeMap.get(cleanRoll);
-                    const sClass = s.class || s.class_name || '10';
-                    const stdFee = getStandardClassFee(sClass);
-                    const actualFee = feeRec ? (Number(feeRec.current_due) || stdFee) : (Number(s.monthly_fee || s.amount || s.fee) || stdFee);
+                        const roll = s.roll_no || s.rollNo || s.id || '';
+                        const cleanRoll = String(roll).toUpperCase().trim();
+                        const feeRec = feeMap.get(cleanRoll);
+                        const sClass = s.class || s.class_name || '10';
+                        const stdFee = getStandardClassFee(sClass);
+                        const actualFee = feeRec ? (Number(feeRec.current_due) || stdFee) : (Number(s.monthly_fee || s.amount || s.fee) || stdFee);
 
-                    return {
-                        rollNo: roll,
-                        name: s.name || '',
-                        class: sClass,
-                        phone: s.phone || '',
-                        fee: actualFee,
-                        amount: actualFee,
-                        subjects: Array.isArray(s.subjects) ? s.subjects : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()) : []),
-                        school: s.school || 'EduHome Campus',
-                        pin: s.pin || '1234',
-                        joiningDate: s.joining_date || s.joiningDate || '',
-                        status: s.status || 'Active'
-                    };
-                });
+                        return {
+                            rollNo: roll,
+                            name: s.name || '',
+                            class: sClass,
+                            phone: s.phone || '',
+                            fee: actualFee,
+                            amount: actualFee,
+                            subjects: Array.isArray(s.subjects) ? s.subjects : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()) : []),
+                            school: s.school || 'EduHome Campus',
+                            pin: s.pin || '1234',
+                            joiningDate: s.joining_date || s.joiningDate || '',
+                            status: s.status || 'Active'
+                        };
+                    });
             }
         } catch (e) {
             console.warn('[MasterHub] Error querying students from Supabase:', e);
@@ -453,7 +479,7 @@ async function refreshMasterData(isRealtime) {
     originalStudents = JSON.parse(JSON.stringify(uniqueStudents));
 
     // Save cleaned list so localStorage is permanently up to date
-    try { localStorage.setItem('students', JSON.stringify(uniqueStudents)); } catch (e) {}
+    try { localStorage.setItem('students', JSON.stringify(uniqueStudents)); } catch (e) { }
 
     renderMasterGrid(currentStudents);
     await updateFeeSummary();
@@ -494,7 +520,7 @@ function renderMasterGrid(list) {
         const sClass = s.class || s.class_name || '10';
         const phone = s.phone || '';
         const fee = s.amount || s.monthly_fee || s.monthlyFee || '';
-        const subjects = Array.isArray(s.subjects) ? s.subjects.join(', ') : (s.subjects || '');
+        const subjects = Array.isArray(s.subjects) && s.subjects.length > 0 ? s.subjects.join(', ') : (typeof s.subjects === 'string' && s.subjects ? s.subjects : '');
         const school = s.school || 'EduHome Campus';
         const pin = s.pin || '1234';
         const joining = s.joiningDate || s.joining_date || '';
@@ -591,7 +617,7 @@ function deleteGridRow(idx) {
                 deletedList.push(normId);
                 localStorage.setItem('deleted_students', JSON.stringify(deletedList));
             }
-        } catch (_) {}
+        } catch (_) { }
 
         currentStudents.splice(idx, 1);
         renderMasterGrid(currentStudents);
@@ -687,7 +713,7 @@ async function saveAllMasterChanges() {
                     }
                 });
             }
-        } catch (_) {}
+        } catch (_) { }
     } catch (err) {
         console.error('[MasterHub] saveAllMasterChanges error:', err);
         showGridStatusAlert('❌ Sync error: ' + (err.message || err), 'danger');
@@ -785,7 +811,7 @@ async function handlePublishAnnouncement(e) {
                 message: msg,
                 targetClass: target
             });
-        } catch (_) {}
+        } catch (_) { }
 
         const pushSummary = pushedCount > 0 ? (' (Sent push to ' + pushedCount + ' registered phone' + (pushedCount > 1 ? 's' : '') + ')') : '';
         alert('✅ Announcement broadcasted!' + pushSummary + ' All student and teacher apps will see it immediately.');
@@ -867,7 +893,7 @@ async function handlePublishTestAlert(e) {
                     message: `Class: ${className} | Subject: ${subject} | Date: ${examDate}`,
                     time_label: 'Just now'
                 });
-            } catch (ne) {}
+            } catch (ne) { }
 
             // 3. Try to write to academic_alerts table if present
             try {
@@ -881,7 +907,7 @@ async function handlePublishTestAlert(e) {
                     published: true,
                     created_at: new Date().toISOString()
                 });
-            } catch (ae) {}
+            } catch (ae) { }
         }
 
         // Send live lock-screen push notification to students in this class
@@ -1091,7 +1117,7 @@ async function loadActiveBroadcasts() {
                     html += '</div>';
                 }
 
-                                if (regularAnns.length > 0) {
+                if (regularAnns.length > 0) {
                     html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-bullhorn mr-1 text-primary"></i>Live Community Announcements (' + regularAnns.length + ')</h6>';
                     regularAnns.forEach(a => {
                         const dateStr = a.created_at ? new Date(a.created_at).toLocaleString() : '';
@@ -1119,7 +1145,7 @@ async function loadActiveBroadcasts() {
                             + '</div>';
                     });
                 }
-                                if (examAlerts.length > 0) {
+                if (examAlerts.length > 0) {
                     html += '<h6 class="font-weight-bold text-muted mt-3 mb-2"><i class="fas fa-calendar-alt mr-1 text-danger"></i>Active Exam / Test Alerts (' + examAlerts.length + ')</h6>';
                     examAlerts.forEach(a => {
                         const dateStr = a.created_at ? new Date(a.created_at).toLocaleString() : '';
@@ -1335,7 +1361,7 @@ window.requestApproveAnnouncement = async function (id, btn, e) {
                         subject: subject,
                         date_str: examDateIso
                     }).ilike('title', '%' + cleanTitle.replace(/^\[[^\]]+\]\s*/, '') + '%');
-                } catch (_) {}
+                } catch (_) { }
             } catch (clsErr) {
                 console.warn('[MasterHub] Error syncing approved test to timetable:', clsErr);
             }
@@ -1658,14 +1684,14 @@ window.confirmAndExecuteRejectAnnouncement = async function () {
                 status: 'rejected',
                 rejected_at: new Date().toISOString()
             }).ilike('title', '%' + cleanTitle.replace(/^\[[^\]]+\]\s*/, '') + '%');
-        } catch (_) {}
+        } catch (_) { }
 
         // 4. Remove any pending or scheduled test slot from classes table
         try {
             const details = _extractExamDetailsFromItem(item);
             await _deleteExamSlotsFromClasses(sb, details);
             await _purgeOrphanedTestPaperClasses(sb);
-        } catch (_) {}
+        } catch (_) { }
 
         // 5. Send Supabase Realtime broadcast so student/faculty devices sync immediately
         try {
@@ -1690,7 +1716,7 @@ window.confirmAndExecuteRejectAnnouncement = async function () {
                 event: 'classes_changed',
                 payload
             });
-        } catch (_) {}
+        } catch (_) { }
 
         // 6. Close modal
         window.closeRejectAnnouncementModal();
@@ -1732,7 +1758,7 @@ window.requestDeleteAnnouncement = async function (id, btnElement, evt) {
         try {
             const { data } = await sb.from('announcements').select('*').eq('id', id).maybeSingle();
             item = data;
-        } catch (_) {}
+        } catch (_) { }
     }
 
     const details = _extractExamDetailsFromItem(item || { id });
@@ -1831,7 +1857,7 @@ window.confirmAndExecuteDeleteAnnouncement = async function () {
         // 3. Delete from notifications table if present
         try {
             await sb.from('notifications').delete().eq('id', id);
-        } catch (_) {}
+        } catch (_) { }
 
         // 4. Purge orphan test paper rows
         if (typeof _purgeOrphanedTestPaperClasses === 'function') {
@@ -1947,7 +1973,7 @@ window.confirmAndExecuteClearAllAnnouncements = async function () {
         // 2. Delete test paper classes from timetable
         try {
             await sb.from('classes').delete().or('time.ilike.%Test Paper%,status.ilike.%TP%');
-        } catch (_) {}
+        } catch (_) { }
 
         // 3. Purge orphaned test paper classes if helper exists
         if (typeof _purgeOrphanedTestPaperClasses === 'function') {
@@ -1960,7 +1986,7 @@ window.confirmAndExecuteClearAllAnnouncements = async function () {
             await sb.channel('student_dashboard_realtime').send({ type: 'broadcast', event: 'exam_deleted', payload: { all: true } });
             await sb.channel('student_dashboard_realtime').send({ type: 'broadcast', event: 'classes_changed', payload: { all: true } });
             await sb.channel('teacher_classes_realtime').send({ type: 'broadcast', event: 'classes_changed', payload: { all: true } });
-        } catch (_) {}
+        } catch (_) { }
 
         window.closeClearAllAnnouncementsModal();
         showBroadcastStatus('All announcements and exam alerts removed successfully.');
@@ -2163,14 +2189,14 @@ window.requestFeeCycleGeneration = function () {
         try {
             students = JSON.parse(localStorage.getItem('students')) || [];
             if (students.length > 0) currentStudents = students;
-        } catch (e) {}
+        } catch (e) { }
     }
     if (!students || students.length === 0) {
         if (typeof getStudents === 'function') {
             try {
                 students = getStudents() || [];
                 if (students.length > 0) currentStudents = students;
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 
@@ -2205,14 +2231,14 @@ async function _executeMonthlyFeeCycleGeneration() {
         try {
             students = JSON.parse(localStorage.getItem('students')) || [];
             if (students.length > 0) currentStudents = students;
-        } catch (e) {}
+        } catch (e) { }
     }
     if (!students || students.length === 0) {
         if (typeof getStudents === 'function') {
             try {
                 students = getStudents() || [];
                 if (students.length > 0) currentStudents = students;
-            } catch (e) {}
+            } catch (e) { }
         }
     }
 
@@ -2339,7 +2365,7 @@ async function _executeMonthlyFeeCycleGeneration() {
         originalStudents = JSON.parse(JSON.stringify(students));
         try {
             localStorage.setItem('students', JSON.stringify(students));
-        } catch (e) {}
+        } catch (e) { }
 
         renderMasterGrid(students);
         await updateFeeSummary();
@@ -2511,7 +2537,7 @@ window.requestBulkMarkPaid = function () {
 
     let targetStudents = currentStudents || [];
     if (!targetStudents || targetStudents.length === 0) {
-        try { targetStudents = JSON.parse(localStorage.getItem('students')) || []; } catch(e){}
+        try { targetStudents = JSON.parse(localStorage.getItem('students')) || []; } catch (e) { }
     }
     const targetClass = classSelect ? classSelect.value : 'all';
     if (targetClass !== 'all') {
@@ -2804,7 +2830,7 @@ async function testCloudHealth() {
     // 1. Google Sheets Check
     if (typeof _sheetsReady === 'function' && _sheetsReady()) {
         try {
-            if (shBox) shBox.innerHTML = '<span class="text-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i>Connected to Google Sheets API</span><br><small class="text-muted">' + (SHEETS_API_URL.slice(0, 45) + '...') + '</small>';
+            if (shBox) shBox.innerHTML = '<span class="text-success font-weight-bold"><i class="fas fa-check-circle mr-1"></i>Connected to Google Sheets API</span><br><small class="text-muted">Secured via Netlify Server Proxy</small>';
             if (navSh) {
                 navSh.className = 'badge badge-cloud badge-cloud-green mr-2';
                 navSh.innerHTML = '<i class="fas fa-file-excel mr-1"></i>Sheets: Ready';
@@ -3015,8 +3041,8 @@ function renderMaterialsTable(materials) {
     tbody.innerHTML = materials.map((m, idx) => {
         const subBadgeColor = (m.subject || '').toLowerCase().includes('chem') ? 'success'
             : (m.subject || '').toLowerCase().includes('phys') ? 'primary'
-            : (m.subject || '').toLowerCase().includes('math') ? 'warning'
-            : (m.subject || '').toLowerCase().includes('comp') ? 'info' : 'secondary';
+                : (m.subject || '').toLowerCase().includes('math') ? 'warning'
+                    : (m.subject || '').toLowerCase().includes('comp') ? 'info' : 'secondary';
 
         const dateStr = m.created_at ? new Date(m.created_at).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }) : '—';
         const safeTitle = (m.title || 'Untitled').replace(/"/g, '&quot;');
@@ -3029,11 +3055,11 @@ function renderMaterialsTable(materials) {
             '<td><small class="text-muted">' + (m.size || '1.5 MB') + '</small></td>' +
             '<td><small class="text-muted">' + dateStr + '</small></td>' +
             '<td class="text-center">' +
-                '<button class="btn btn-outline-danger btn-sm py-1 px-2" onclick="deleteStudyMaterial(\'' + m.id + '\', \'' + safeTitle + '\')" title="Delete Material">' +
-                    '<i class="fas fa-trash-alt mr-1"></i>Delete' +
-                '</button>' +
+            '<button class="btn btn-outline-danger btn-sm py-1 px-2" onclick="deleteStudyMaterial(\'' + m.id + '\', \'' + safeTitle + '\')" title="Delete Material">' +
+            '<i class="fas fa-trash-alt mr-1"></i>Delete' +
+            '</button>' +
             '</td>' +
-        '</tr>';
+            '</tr>';
     }).join('');
 }
 
@@ -3085,7 +3111,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
 
 // ─── EDIT & APPROVE EXAM / ANNOUNCEMENT MODAL ─────────────────────────
-window.openEditApprovalModal = async function(id, btn, e) {
+window.openEditApprovalModal = async function (id, btn, e) {
     if (e) { e.preventDefault(); e.stopPropagation(); }
     const sb = _getMasterHubSupabase();
     if (!sb) { alert('Supabase client not ready. Please refresh.'); return; }
@@ -3210,7 +3236,7 @@ window.openEditApprovalModal = async function(id, btn, e) {
     const rawTitle = item.title || '';
     const desc = item.description || '';
     const classMatch = rawTitle.match(/\[(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i)
-                    || rawTitle.match(/\[PENDING APPROVAL\s*-\s*(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i);
+        || rawTitle.match(/\[PENDING APPROVAL\s*-\s*(Class\s*\d{1,2}(?:-[A-Za-z0-9]+)?|All Classes)\]/i);
     const subMatch = rawTitle.match(/\(([^)]+)\)/) || desc.match(/Subject:\s*([^\n|]+)/i);
     const cleanTitle = cleanApprovedTitle(rawTitle).replace(/^\[[^\]]+\]\s*/g, '').replace(/\([^)]+\)/g, '').trim();
 
@@ -3312,7 +3338,7 @@ window.openEditApprovalModal = async function(id, btn, e) {
     }
 };
 
-window.closeEditApprovalModal = function() {
+window.closeEditApprovalModal = function () {
     if (typeof $ !== 'undefined' && typeof $('#editApprovalModal').modal === 'function') {
         $('#editApprovalModal').modal('hide');
     }
@@ -3326,7 +3352,7 @@ window.closeEditApprovalModal = function() {
     if (backdrop) backdrop.remove();
 };
 
-window.submitEditedApproval = async function(e) {
+window.submitEditedApproval = async function (e) {
     if (e) e.preventDefault();
     const id = document.getElementById('edit_approval_id').value;
     const targetClass = document.getElementById('edit_approval_class').value;
@@ -3357,7 +3383,7 @@ window.submitEditedApproval = async function(e) {
             const parts = examDate.split('-');
             const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
             friendlyExamDate = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-        } catch (_) {}
+        } catch (_) { }
 
         // 1. Update announcement with edited metadata without [PENDING APPROVAL]
         const fullTitle = `[${targetClass}] [Test Alert] ${title} (${subject})`;
@@ -3404,7 +3430,7 @@ window.submitEditedApproval = async function(e) {
                 subject: subject,
                 date_str: examDate
             }).ilike('title', '%' + title + '%');
-        } catch (_) {}
+        } catch (_) { }
 
         // Hide modal
         window.closeEditApprovalModal();
@@ -3441,9 +3467,9 @@ async function loadAdminOpinions(retryCount = 0) {
     }
 
     const sb = (typeof _getUniversalSupabaseClient === 'function' ? _getUniversalSupabaseClient() : null) ||
-               (typeof _getMasterHubSupabase === 'function' ? _getMasterHubSupabase() : null) ||
-               (typeof _getSafeAdminSupabase === 'function' ? _getSafeAdminSupabase() : null) ||
-               (typeof _getSupabaseClient === 'function' ? _getSupabaseClient() : null);
+        (typeof _getMasterHubSupabase === 'function' ? _getMasterHubSupabase() : null) ||
+        (typeof _getSafeAdminSupabase === 'function' ? _getSafeAdminSupabase() : null) ||
+        (typeof _getSupabaseClient === 'function' ? _getSupabaseClient() : null);
 
     if (!sb) {
         if (retryCount < 4) {
@@ -3568,7 +3594,7 @@ function renderFilteredAdminOpinions(opinions) {
 }
 window.renderFilteredAdminOpinions = renderFilteredAdminOpinions;
 
-window.filterAdminOpinions = function() {
+window.filterAdminOpinions = function () {
     const searchInput = document.getElementById('adminOpinionSearchInput');
     const statusSelect = document.getElementById('adminOpinionStatusFilter');
 
@@ -3675,7 +3701,7 @@ function closeDeleteOpinionModal() {
     if (window.$ && typeof window.$.fn.modal === 'function') {
         try {
             $('#deleteOpinionConfirmModal').modal('hide');
-        } catch (e) {}
+        } catch (e) { }
     }
     if (modalEl) {
         modalEl.style.display = 'none';
@@ -3737,8 +3763,8 @@ async function confirmAndExecuteDeleteOpinion() {
 
     // 1. Immediate Optimistic UI Removal from DOM
     const targetElement = document.getElementById(trRowId) ||
-                          document.getElementById('admin-op-row-' + rowId) ||
-                          document.getElementById('admin-op-row-' + jsonId);
+        document.getElementById('admin-op-row-' + rowId) ||
+        document.getElementById('admin-op-row-' + jsonId);
     if (targetElement) {
         targetElement.style.transition = 'opacity 0.2s ease, transform 0.2s ease';
         targetElement.style.opacity = '0';
@@ -3794,9 +3820,9 @@ async function executePermanentOpinionDelete(rowId, jsonId, rollNo) {
 
     // A) Direct Supabase client deletion
     const sb = (typeof _getUniversalSupabaseClient === 'function' ? _getUniversalSupabaseClient() : null) ||
-               (typeof _getMasterHubSupabase === 'function' ? _getMasterHubSupabase() : null) ||
-               (typeof _getSafeAdminSupabase === 'function' ? _getSafeAdminSupabase() : null) ||
-               (typeof _getSupabaseClient === 'function' ? _getSupabaseClient() : null);
+        (typeof _getMasterHubSupabase === 'function' ? _getMasterHubSupabase() : null) ||
+        (typeof _getSafeAdminSupabase === 'function' ? _getSafeAdminSupabase() : null) ||
+        (typeof _getSupabaseClient === 'function' ? _getSupabaseClient() : null);
 
     if (sb) {
         try {
@@ -3857,7 +3883,7 @@ async function executePermanentOpinionDelete(rowId, jsonId, rollNo) {
 window.executePermanentOpinionDelete = executePermanentOpinionDelete;
 
 // Event delegation for delete buttons
-document.addEventListener('click', function(e) {
+document.addEventListener('click', function (e) {
     const btn = e.target.closest('.delete-admin-opinion-btn');
     if (btn) {
         e.preventDefault();
@@ -4363,7 +4389,7 @@ window.handleSaveEditedAnnouncement = async function (e) {
                 const parts = examDate.split('-');
                 const d = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
                 friendlyExamDate = d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', year: 'numeric' });
-            } catch (_) {}
+            } catch (_) { }
         }
 
         // Construct combined time slot if both start & end exist
@@ -4561,7 +4587,7 @@ window.openViewAnnouncementModal = async function (id, btn, e) {
         try {
             const { data } = await sb.from('announcements').select('*').eq('id', id).maybeSingle();
             if (data) item = data;
-        } catch (_) {}
+        } catch (_) { }
     }
     if (!item) {
         alert('Could not load announcement details. Please refresh the page.');
@@ -4735,7 +4761,7 @@ window.switchToEditFromViewModal = function () {
     const id = window._currentlyViewedAnnouncementId;
     window.closeViewAnnouncementModal();
     if (id) {
-        setTimeout(function() {
+        setTimeout(function () {
             window.openEditAnnouncementModal(id);
         }, 200);
     }

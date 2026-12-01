@@ -7,9 +7,22 @@
 //  - The mobile app (Student & Faculty) reads from Supabase and gets real-time updates!
 // ==============================================================================
 
-/** Returns true if Sheets API config is available */
+const SHEETS_PROXY_URL = '/.netlify/functions/sheets-proxy';
+
+function _getAuthToken() {
+    try {
+        var raw = localStorage.getItem('eduHome_auth');
+        if (!raw) return '';
+        var s = JSON.parse(raw);
+        return (s && s.token) ? s.token : '';
+    } catch (e) {
+        return '';
+    }
+}
+
+/** Returns true if Sheets proxy & admin session are available */
 function _sheetsReady() {
-    return typeof SHEETS_API_URL !== 'undefined' && SHEETS_API_URL && SHEETS_API_URL !== '';
+    return Boolean(_getAuthToken());
 }
 
 /** Supabase Client Singleton */
@@ -44,12 +57,15 @@ function _fetchWithTimeout(url, options, timeoutMs) {
     });
 }
 
-/** Helper: make a GET request to the Apps Script web app */
+/** Helper: make a GET request via the authenticated Netlify Sheets proxy */
 async function _sheetsGet(action, timeoutMs) {
-    if (!_sheetsReady()) return null;
+    var token = _getAuthToken();
+    if (!token) return null;
     try {
-        var url = SHEETS_API_URL + '?action=' + action + '&token=' + encodeURIComponent(SHEETS_SECRET || '');
-        var res = await _fetchWithTimeout(url, {}, timeoutMs || 15000);
+        var url = SHEETS_PROXY_URL + '?action=' + encodeURIComponent(action);
+        var res = await _fetchWithTimeout(url, {
+            headers: { 'Authorization': 'Bearer ' + token }
+        }, timeoutMs || 15000);
         if (!res.ok) {
             console.error('[Sheets] GET ' + action + ' failed:', res.status, res.statusText);
             return null;
@@ -70,23 +86,26 @@ async function _sheetsGet(action, timeoutMs) {
     }
 }
 
-/** Helper: make a POST request to the Apps Script web app */
+/** Helper: make a POST request via the authenticated Netlify Sheets proxy */
 async function _sheetsPost(body, timeoutMs) {
-    if (!_sheetsReady()) return null;
+    var token = _getAuthToken();
+    if (!token) return null;
     try {
-        body.token = SHEETS_SECRET || '';
-        var res = await _fetchWithTimeout(SHEETS_API_URL, {
+        var res = await _fetchWithTimeout(SHEETS_PROXY_URL, {
             method: 'POST',
-            headers: { 'Content-Type': 'text/plain' },
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': 'Bearer ' + token
+            },
             body: JSON.stringify(body)
         }, timeoutMs || 15000);
         if (!res.ok) {
-            console.error('[Sheets] POST ' + body.action + ' failed:', res.status, res.statusText);
+            console.error('[Sheets] POST ' + (body.action || '?') + ' failed:', res.status, res.statusText);
             return null;
         }
         var json = await res.json();
         if (!json.ok) {
-            console.error('[Sheets] POST ' + body.action + ' error:', json.error);
+            console.error('[Sheets] POST ' + (body.action || '?') + ' error:', json.error);
             return null;
         }
         return json;
@@ -106,8 +125,8 @@ window.sb_debug = async function () {
     var out = [];
 
     // 1. Google Sheets Config
-    out.push('📊 SHEETS_API_URL = ' + (typeof SHEETS_API_URL !== 'undefined' ? SHEETS_API_URL : '❌ UNDEFINED'));
-    out.push('🔑 SHEETS_SECRET  = ' + (typeof SHEETS_SECRET !== 'undefined' ? '***' + SHEETS_SECRET.slice(-4) : '❌ UNDEFINED'));
+    out.push('📊 SHEETS_PROXY   = ' + SHEETS_PROXY_URL + ' (Server-side protected)');
+    out.push('🔑 ADMIN_SESSION  = ' + (_getAuthToken() ? '✅ Authenticated' : '❌ Not signed in'));
 
     // 2. Supabase Config
     out.push('⚡ SUPABASE_URL    = ' + (typeof SUPABASE_URL !== 'undefined' ? SUPABASE_URL : '❌ UNDEFINED'));
@@ -116,14 +135,13 @@ window.sb_debug = async function () {
     // 3. Test Sheets Ping
     if (_sheetsReady()) {
         try {
-            var url = SHEETS_API_URL + '?action=ping&token=' + encodeURIComponent(SHEETS_SECRET || '');
-            var res = await _fetchWithTimeout(url, {}, 10000);
-            out.push('📡 Sheets Ping: ' + res.status + ' ' + res.statusText);
+            var ping = await _sheetsGet('ping', 10000);
+            out.push(ping ? '📡 Sheets Ping: 200 OK' : '❌ Sheets Ping Failed');
         } catch (e) {
             out.push('❌ Sheets Ping Failed: ' + e.message);
         }
     } else {
-        out.push('⚠️ Google Sheets not configured.');
+        out.push('⚠️ Google Sheets not ready (sign in first).');
     }
 
     // 4. Test Supabase Ping
@@ -216,48 +234,84 @@ window.sb_loadFromCloud = async function () {
             ]);
 
             if (!stuRes.error && Array.isArray(stuRes.data) && stuRes.data.length > 0) {
-                let deletedSet = new Set();
+                // Clear any roll numbers present in Supabase from the local deleted_students blacklist
+                const presentRolls = new Set();
+                stuRes.data.forEach(r => {
+                    if (r.roll_no) presentRolls.add(String(r.roll_no).toUpperCase().trim());
+                    if (r.id) presentRolls.add(String(r.id).toUpperCase().trim());
+                });
                 try {
-                    const d = JSON.parse(localStorage.getItem('deleted_students') || '[]');
-                    if (Array.isArray(d)) d.forEach(x => deletedSet.add(String(x).toUpperCase().trim()));
+                    let dList = JSON.parse(localStorage.getItem('deleted_students') || '[]');
+                    if (Array.isArray(dList) && dList.length > 0) {
+                        const cleaned = dList.filter(d => !presentRolls.has(String(d).toUpperCase().trim()));
+                        if (cleaned.length !== dList.length) {
+                            localStorage.setItem('deleted_students', JSON.stringify(cleaned));
+                        }
+                    }
                 } catch (_) {}
 
-                const localStudents = (typeof getStudents === 'function') ? getStudents() : (JSON.parse(localStorage.getItem('students')) || []);
-                const localMap = new Map((localStudents || []).map(l => [String(l.id || l.rollNo).toUpperCase().trim(), l]));
+                const activeStuData = stuRes.data;
 
-                const activeStuData = stuRes.data.filter(r => {
-                    const rRoll = String(r.roll_no || '').toUpperCase().trim();
-                    const rId = String(r.id || '').toUpperCase().trim();
-                    return !deletedSet.has(rRoll) && !deletedSet.has(rId);
-                });
+                // Build fee map first to assist fallback subjects / fee standard if needed
+                const feeMap = new Map();
+                if (!feeRes.error && Array.isArray(feeRes.data)) {
+                    feeRes.data.forEach(f => { if (f.roll_no) feeMap.set(String(f.roll_no).toUpperCase().trim(), f); });
+                }
+                window._supabaseFeeMap = feeMap;
 
+                // Supabase is the sole source of truth: construct student objects directly from Supabase columns,
+                // never merging stale local cache over database rows. Missing students are completely dropped from cache.
                 loadedStudents = activeStuData.map(r => {
                     const roll = String(r.roll_no || r.id).trim();
-                    const local = localMap.get(roll.toUpperCase());
-                    const sClass = String(r.class_name || (local ? local.class : '10')).replace('Class ', '').trim();
-                    const sSyl = r.board || ((r.batch && /cbse/i.test(r.batch)) ? 'CBSE' : (local?.syllabus || 'State Syllabus'));
-                    let initSubjects = (local && Array.isArray(local.subjects) && local.subjects.length > 0) ? [...local.subjects] : [];
+                    const fr = feeMap.get(roll.toUpperCase());
+
+                    const sClass = String(r.class_name || '').replace('Class ', '').trim();
+                    const sBoard = r.board || (r.batch && /cbse/i.test(r.batch) ? 'CBSE' : '');
+                    const sSyl = sBoard;
+
+                    // Subjects resolution: 1. students.subjects column -> 2. loyalty_months.__enrolled_subjects (mobile bridge) -> 3. empty array []
+                    let finalSubjects = null;
                     if (r.subjects) {
-                        initSubjects = Array.isArray(r.subjects) ? r.subjects : String(r.subjects).split(',').map(s => s.trim()).filter(Boolean);
+                        finalSubjects = Array.isArray(r.subjects) ? r.subjects : String(r.subjects).split(',').map(s => s.trim()).filter(Boolean);
                     }
+                    if ((!finalSubjects || finalSubjects.length === 0) && fr) {
+                        if (Array.isArray(fr.loyalty_months)) {
+                            const subTag = fr.loyalty_months.find(x => x && typeof x === 'object' && ('__enrolled_subjects' in x || 'subjects' in x));
+                            if (subTag) {
+                                const found = subTag.__enrolled_subjects || subTag.subjects;
+                                finalSubjects = Array.isArray(found) ? found : String(found || '').split(',').map(s => s.trim()).filter(Boolean);
+                            }
+                        }
+                    }
+                    if (!finalSubjects) finalSubjects = [];
+
+                    // Monthly fee: from students.monthly_fee column (numeric), with fallback to loyalty_months tag if column was empty
+                    let resolvedFee = (r.monthly_fee !== null && r.monthly_fee !== undefined) ? Number(r.monthly_fee) : null;
+                    if (resolvedFee === null && fr) {
+                        if (Array.isArray(fr.loyalty_months)) {
+                            const tag = fr.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
+                            if (tag && (tag.__monthly_fee || tag.fee_standard)) resolvedFee = Number(tag.__monthly_fee || tag.fee_standard);
+                        } else if (fr.loyalty_months && typeof fr.loyalty_months === 'object') {
+                            if (fr.loyalty_months.__monthly_fee || fr.loyalty_months.fee_standard) resolvedFee = Number(fr.loyalty_months.__monthly_fee || fr.loyalty_months.fee_standard);
+                        }
+                    }
+
                     return {
-                        ...(local || {}),
                         id: roll,
                         rollNo: roll,
-                        name: r.name || (local ? local.name : 'Student'),
+                        name: r.name || '',
                         class: sClass,
+                        board: sBoard,
                         syllabus: sSyl,
-                        board: r.board || sSyl,
-                        batch: r.batch || (local ? local.batch : `Class ${sClass} (${sSyl})`),
-                        school: r.school || (local ? local.school : 'EduHome Campus'),
-                        phone: r.phone || (local ? local.phone : ''),
-                        joiningDate: r.joining_date || (local ? (local.joiningDate || local.joining_date) : '2026-01-15'),
-                        joining_date: r.joining_date || (local ? (local.joining_date || local.joiningDate) : '2026-01-15'),
-                        amount: (r.monthly_fee !== null && r.monthly_fee !== undefined && Number(r.monthly_fee) > 0)
-                            ? String(r.monthly_fee)
-                            : ((local && local.amount) ? String(local.amount) : ''),
-                        subjects: initSubjects,
-                        pin: r.pin || (local ? local.pin : '')
+                        batch: r.batch || `Class ${sClass} (${sSyl})`,
+                        school: r.school || '',
+                        phone: r.phone || '',
+                        joiningDate: r.joining_date || '',
+                        joining_date: r.joining_date || '',
+                        monthly_fee: resolvedFee,
+                        amount: resolvedFee !== null ? String(resolvedFee) : '',
+                        subjects: finalSubjects,
+                        pin: r.pin || ''
                     };
                 });
             }
@@ -265,46 +319,15 @@ window.sb_loadFromCloud = async function () {
             if (!feeRes.error && Array.isArray(feeRes.data) && loadedStudents) {
                 const feesObj = {};
                 const feeRows = feeRes.data;
-                const feeMap = new Map();
-                feeRows.forEach(f => { if (f.roll_no) feeMap.set(String(f.roll_no).toUpperCase().trim(), f); });
-                window._supabaseFeeMap = feeMap;
+                const feeMap = window._supabaseFeeMap || new Map();
 
                 loadedStudents.forEach(st => {
                     const rollKey = String(st.rollNo || st.id).toUpperCase().trim();
                     const fr = feeMap.get(rollKey);
                     if (fr) {
-                        let cloudFee = '';
-                        if (Array.isArray(fr.loyalty_months)) {
-                            const tag = fr.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
-                            if (tag) cloudFee = String(tag.__monthly_fee || tag.fee_standard);
-                        } else if (fr.loyalty_months && typeof fr.loyalty_months === 'object') {
-                            cloudFee = String(fr.loyalty_months.__monthly_fee || fr.loyalty_months.fee_standard || '');
-                        }
-                        if (!cloudFee && Array.isArray(fr.recent_payments)) {
-                            const p = fr.recent_payments.find(x => x && Number(x.amount) > 0 && Number(x.amount) < 15000 && x.status !== 'pending_verification');
-                            if (p) cloudFee = String(p.amount);
-                        }
-                        if (cloudFee) {
-                            st.amount = cloudFee;
-                        } else {
-                            st.amount = st.amount || '';
-                        }
-                        // Priority cloud subjects extraction: fr.subjects column OR loyalty_months.__enrolled_subjects
-                        let feeEnrolledSubs = null;
-                        if (fr.subjects) {
-                            feeEnrolledSubs = Array.isArray(fr.subjects) ? fr.subjects : String(fr.subjects).split(',').map(s => s.trim()).filter(Boolean);
-                        } else if (Array.isArray(fr.loyalty_months)) {
-                            const subTag = fr.loyalty_months.find(x => x && typeof x === 'object' && ('__enrolled_subjects' in x || 'subjects' in x));
-                            if (subTag) {
-                                const found = subTag.__enrolled_subjects || subTag.subjects;
-                                feeEnrolledSubs = Array.isArray(found) ? found : String(found || '').split(',').map(s => s.trim()).filter(Boolean);
-                            }
-                        }
-                        if (feeEnrolledSubs && feeEnrolledSubs.length > 0) {
-                            st.subjects = feeEnrolledSubs;
-                        }
                         const payments = Array.isArray(fr.recent_payments) ? fr.recent_payments : [];
-                        const subs = (Array.isArray(st.subjects) && st.subjects.length > 0) ? st.subjects : ['General'];
+                        const subs = (Array.isArray(st.subjects) && st.subjects.length > 0) ? st.subjects : [];
+                        if (subs.length === 0) return;
                         const isCleared = (Number(fr.current_due) === 0 || fr.due_date === 'All Cleared' || fr.status === 'paid');
 
                         // Map all approved payments
@@ -372,51 +395,17 @@ window.sb_loadFromCloud = async function () {
         return { ok: false, msg: 'No remote student records found.' };
     }
 
-    // Deduplicate and consolidate loaded students by canonical rollNo or name
-    const masterMapByName = new Map();
-    const masterMapByRoll = new Map();
-    if (typeof MASTER_STUDENTS_ROSTER !== 'undefined' && Array.isArray(MASTER_STUDENTS_ROSTER)) {
-        MASTER_STUDENTS_ROSTER.forEach(m => {
-            if (m.name) masterMapByName.set(m.name.toLowerCase().trim(), m);
-            if (m.rollNo) masterMapByRoll.set(m.rollNo.toUpperCase().trim(), m);
-            if (m.id) masterMapByRoll.set(m.id.toUpperCase().trim(), m);
-        });
-    }
-
+    // Clean deduplication by canonical rollNo without static roster revival
     const dedupMap = new Map();
     loadedStudents.forEach(st => {
-        const normName = (st.name || '').toLowerCase().trim();
-        const rawRoll = (st.rollNo || st.roll_no || st.id || '').toUpperCase().trim();
-        const master = masterMapByRoll.get(rawRoll) || masterMapByName.get(normName);
-
-        const canonicalRoll = master ? (master.rollNo || master.id) : (rawRoll && !rawRoll.match(/^\d{13}$/) ? rawRoll : normName);
+        const canonicalRoll = String(st.rollNo || st.roll_no || st.id || '').toUpperCase().trim();
         if (!canonicalRoll) return;
 
         if (!dedupMap.has(canonicalRoll)) {
-            const sClass = String(st.class || (master ? master.class : '10')).replace('Class ', '').trim();
-            const sSyl = st.syllabus || (st.batch && /cbse/i.test(st.batch) ? 'CBSE' : (master && master.syllabus ? master.syllabus : 'State Syllabus'));
-            dedupMap.set(canonicalRoll, {
-                ...st,
-                id: st.id || (master ? (master.rollNo || master.id) : canonicalRoll),
-                rollNo: st.rollNo || st.roll_no || (master ? master.rollNo : canonicalRoll),
-                name: (st.name || (master ? master.name : 'Student')).trim(),
-                class: sClass,
-                syllabus: sSyl,
-                batch: st.batch || (master ? master.batch : `Class ${sClass} (${sSyl})`),
-                school: st.school || (master ? master.school : 'EduHome Campus'),
-                phone: st.phone || (master ? master.phone : ''),
-                pin: st.pin || (master ? master.pin : ''),
-                joiningDate: st.joiningDate || (master ? master.joiningDate : '2026-01-15'),
-                amount: (st.amount && st.amount !== '') ? String(st.amount) : (master ? String(master.amount) : '3000'),
-                subjects: (st.subjects && Array.isArray(st.subjects) && st.subjects.length > 0)
-                    ? st.subjects
-                    : ((localMap.get(canonicalRoll.toUpperCase()) && Array.isArray(localMap.get(canonicalRoll.toUpperCase()).subjects) && localMap.get(canonicalRoll.toUpperCase()).subjects.length > 0)
-                        ? localMap.get(canonicalRoll.toUpperCase()).subjects
-                        : (master && master.subjects ? master.subjects : ['General Tuition']))
-            });
+            dedupMap.set(canonicalRoll, st);
         } else {
             const existing = dedupMap.get(canonicalRoll);
-            if ((!existing.amount || existing.amount === '-') && st.amount) existing.amount = String(st.amount);
+            if (!existing.amount && st.amount) existing.amount = String(st.amount);
             if ((!existing.subjects || existing.subjects.length === 0) && st.subjects && st.subjects.length > 0) existing.subjects = st.subjects;
             if (!existing.phone && st.phone) existing.phone = st.phone;
             if (!existing.pin && st.pin) existing.pin = st.pin;
@@ -425,7 +414,7 @@ window.sb_loadFromCloud = async function () {
 
     loadedStudents = Array.from(dedupMap.values());
 
-    // Save to LocalStorage
+    // Save to LocalStorage as silent offline cache
     localStorage.setItem('students', JSON.stringify(loadedStudents));
     if (loadedFees && Object.keys(loadedFees).length > 0) {
         localStorage.setItem('fees', JSON.stringify(loadedFees));
@@ -433,9 +422,9 @@ window.sb_loadFromCloud = async function () {
 
     return {
         ok: true,
+        source: 'supabase',
         students: loadedStudents,
-        fees: loadedFees || (JSON.parse(localStorage.getItem('fees')) || {}),
-        msg: 'Synced ' + loadedStudents.length + ' students from Supabase cloud.'
+        feesCount: loadedFees ? Object.keys(loadedFees).length : 0
     };
 };
 
@@ -465,15 +454,19 @@ window.sb_saveStudent = async function (student) {
     const sb = _getSupabaseClient();
     if (sb) {
         try {
-            const rawClass = String(student.class || student.class_name || '10').trim();
-            const className = rawClass.toLowerCase().startsWith('class') ? rawClass : 'Class ' + rawClass;
-            const name = (student.name || 'Student').trim();
+            const rawClass = String(student.class || student.class_name || '').trim();
+            const className = rawClass ? (rawClass.toLowerCase().startsWith('class') ? rawClass : 'Class ' + rawClass) : '';
+            const name = (student.name || '').trim();
             const nameParts = name.split(' ');
             const avatar = (nameParts.length > 1 ? nameParts[0][0] + nameParts[1][0] : name.slice(0, 2)).toUpperCase();
             const phone = _cleanPhone(student.phone);
             const subjectsList = Array.isArray(student.subjects) ? student.subjects : (student.subjects ? [student.subjects] : []);
             const subjectsStr = subjectsList.join(', ');
             const joiningDate = student.joiningDate || student.joining_date || new Date().toLocaleDateString('en-GB', { day: '2-digit', month: 'short', year: 'numeric' });
+
+            // A. Update or Insert student WITHOUT clobbering existing PIN
+            // Write subjects, board, monthly_fee, school, and joining_date directly to students table
+            const stuBoard = student.board || student.syllabus || (student.school === 'CBSE' || /cbse/i.test(student.batch || '') ? 'CBSE' : '');
             const cleanJoiningDate = (() => {
                 const jd = student.joiningDate || student.joining_date;
                 if (!jd) return null;
@@ -489,22 +482,6 @@ window.sb_saveStudent = async function (student) {
                 return null;
             })();
 
-            // A. Update or Insert student WITHOUT clobbering existing PIN
-            const stuBoard = (() => {
-                let syl = student.board || student.syllabus;
-                if (!syl) {
-                    if (student.school === 'CBSE' || (student.batch && /cbse/i.test(student.batch) && !/state/i.test(student.batch))) {
-                        syl = 'CBSE';
-                    } else if (student.batch && /both/i.test(student.batch)) {
-                        syl = 'Both';
-                    } else if (student.batch && /cbse/i.test(student.batch)) {
-                        syl = 'CBSE';
-                    } else {
-                        syl = 'State Syllabus';
-                    }
-                }
-                return syl;
-            })();
             const stuPayload = {
                 name: name,
                 class_name: className,
@@ -515,7 +492,9 @@ window.sb_saveStudent = async function (student) {
                 })(),
                 board: stuBoard,
                 monthly_fee: (monthlyFee > 0 && monthlyFee < 20000) ? monthlyFee : null,
-                school: student.school ? String(student.school).trim() : null,
+                school: student.school || null,
+                joining_date: cleanJoiningDate,
+                subjects: subjectsList,
                 avatar: avatar,
                 phone: phone,
                 streak: student.streak || 0,
@@ -523,27 +502,9 @@ window.sb_saveStudent = async function (student) {
                 tests_completed: student.tests_completed || 0,
                 top_percent: student.top_percent || 0
             };
-            if (cleanJoiningDate && window._supabaseHasJoiningDateColumn !== false) {
-                stuPayload.joining_date = cleanJoiningDate;
-            }
-            if (window._supabaseHasSubjectsColumn === true) {
-                stuPayload.subjects = subjectsStr;
-            }
 
             // Check if student exists in Supabase
             const { data: existingStu } = await sb.from('students').select('id, pin').eq('roll_no', rollNo).maybeSingle();
-            const stripMissingStudentColumn = (errObj) => {
-                const msg = String((errObj && errObj.message) || '').toLowerCase();
-                for (const col of ['joining_date', 'board', 'monthly_fee', 'school', 'subjects']) {
-                    if (msg.includes(col) && col in stuPayload) {
-                        delete stuPayload[col];
-                        if (col === 'joining_date') window._supabaseHasJoiningDateColumn = false;
-                        if (col === 'subjects') window._supabaseHasSubjectsColumn = false;
-                        return true;
-                    }
-                }
-                return false;
-            };
             let stuError = null;
             if (existingStu) {
                 // UPDATE: Only update PIN if explicitly provided and valid 4-digits; NEVER overwrite with default 1234
@@ -553,9 +514,6 @@ window.sb_saveStudent = async function (student) {
                     stuPayload.pin = String(Math.floor(1000 + Math.random() * 9000));
                 }
                 let res = await sb.from('students').update(stuPayload).eq('roll_no', rollNo);
-                while (res.error && _isMissingColumnError(res.error) && stripMissingStudentColumn(res.error)) {
-                    res = await sb.from('students').update(stuPayload).eq('roll_no', rollNo);
-                }
                 stuError = res.error;
             } else {
                 // INSERT: New student - use provided pin or generate random 4-digit PIN
@@ -564,17 +522,14 @@ window.sb_saveStudent = async function (student) {
                     ? String(student.pin).trim()
                     : String(Math.floor(1000 + Math.random() * 9000));
                 let res = await sb.from('students').insert(stuPayload);
-                while (res.error && _isMissingColumnError(res.error) && stripMissingStudentColumn(res.error)) {
-                    res = await sb.from('students').insert(stuPayload);
-                }
                 stuError = res.error;
             }
 
             if (stuError) {
                 console.warn('[DualSync] Supabase students error:', stuError.message);
             } else {
-                console.log('[DualSync] Student upserted in Supabase:', rollNo);
-                // Keep local storage in 100% lockstep with saved student
+                console.log('[DualSync] Student saved to Supabase ✓:', rollNo);
+                // Keep local storage in lockstep as offline cache
                 try {
                     const storedList = JSON.parse(localStorage.getItem('students') || '[]');
                     const normRollNo = String(rollNo).toUpperCase().trim();
@@ -582,21 +537,22 @@ window.sb_saveStudent = async function (student) {
                         const sRoll = String(s.rollNo || s.roll_no || s.id || '').toUpperCase().trim();
                         return sRoll === normRollNo;
                     });
-                    const savedJoinDate = cleanJoiningDate || joiningDate || student.joiningDate || (idx >= 0 ? (storedList[idx].joiningDate || storedList[idx].joining_date || '') : '');
                     const updatedObj = {
                         ...(idx >= 0 ? storedList[idx] : {}),
                         id: rollNo,
                         rollNo: rollNo,
                         name: stuPayload.name,
                         class: rawClass.replace('Class ', '').trim(),
-                        syllabus: student.syllabus || (student.school === 'CBSE' || /cbse/i.test(stuPayload.batch) ? 'CBSE' : 'State Syllabus'),
+                        board: stuBoard,
+                        syllabus: stuBoard,
                         batch: stuPayload.batch,
-                        school: student.school || (idx >= 0 ? storedList[idx].school : 'EduHome Campus'),
+                        school: stuPayload.school || '',
                         phone: stuPayload.phone,
                         pin: stuPayload.pin || (existingStu && existingStu.pin) || (student.pin || ''),
-                        joiningDate: savedJoinDate,
-                        joining_date: savedJoinDate,
-                        amount: String(student.amount != null ? student.amount : (idx >= 0 ? storedList[idx].amount : '')),
+                        joiningDate: cleanJoiningDate || '',
+                        joining_date: cleanJoiningDate || '',
+                        monthly_fee: stuPayload.monthly_fee,
+                        amount: String(monthlyFee || ''),
                         subjects: subjectsList
                     };
                     if (idx >= 0) {
@@ -646,9 +602,7 @@ window.sb_saveStudent = async function (student) {
                     loyalty_months: loyalty,
                     recent_payments: []
                 };
-                if (window._supabaseHasSubjectsColumn === true) {
-                    insertFeePayload.subjects = subjectsStr;
-                }
+                /* subjects column excluded from fees_records; persisted in loyalty_months */
                 let { error: feeError } = await sb.from('fees_records').upsert(insertFeePayload, { onConflict: 'roll_no' });
                 if (feeError && _isMissingColumnError(feeError)) {
                     delete insertFeePayload.subjects;
@@ -671,9 +625,7 @@ window.sb_saveStudent = async function (student) {
                     loyalty_months: loyalty,
                     updated_at: new Date().toISOString()
                 };
-                if (window._supabaseHasSubjectsColumn === true) {
-                    updateFeePayload.subjects = subjectsStr;
-                }
+                /* subjects column excluded from fees_records; persisted in loyalty_months */
                 let { error: feeError } = await sb.from('fees_records').update(updateFeePayload).eq('roll_no', rollNo);
                 if (feeError && _isMissingColumnError(feeError)) {
                     delete updateFeePayload.subjects;
@@ -767,13 +719,31 @@ window.sb_deleteStudent = async function (id) {
     const sid = String(id || '').trim();
     if (!sid) return false;
 
-    // 0. Blacklist ID in localStorage deleted_students
+    // 0. Scrub from local cache & blacklist ID in deleted_students
     try {
         let deletedList = JSON.parse(localStorage.getItem('deleted_students') || '[]');
         if (!deletedList.includes(sid.toUpperCase())) {
             deletedList.push(sid.toUpperCase());
             localStorage.setItem('deleted_students', JSON.stringify(deletedList));
         }
+        // Purge student immediately from localStorage cache
+        const cached = JSON.parse(localStorage.getItem('students') || '[]');
+        const filtered = cached.filter(s => {
+            const rRoll = String(s.rollNo || s.roll_no || s.id || '').toUpperCase().trim();
+            return rRoll !== sid.toUpperCase();
+        });
+        localStorage.setItem('students', JSON.stringify(filtered));
+
+        // Purge fee cache keys matching this student
+        const feesCache = JSON.parse(localStorage.getItem('fees') || '{}');
+        let feeChanged = false;
+        Object.keys(feesCache).forEach(k => {
+            if (k.startsWith(sid + '_') || k.toUpperCase().startsWith(sid.toUpperCase() + '_')) {
+                delete feesCache[k];
+                feeChanged = true;
+            }
+        });
+        if (feeChanged) localStorage.setItem('fees', JSON.stringify(feesCache));
     } catch (_) {}
 
     // 1. Delete from Sheets
@@ -1164,14 +1134,14 @@ window.sb_migrateFromLocalStorage = async function () {
                 const nameParts = name.split(' ');
                 const avatar = (nameParts.length > 1 ? nameParts[0][0] + nameParts[1][0] : name.slice(0, 2)).toUpperCase();
                 const phone = typeof _cleanPhone === 'function' ? _cleanPhone(s.phone) : String(s.phone || '');
-                const syl = s.syllabus || (s.school === 'CBSE' || (s.batch && /cbse/i.test(s.batch)) ? 'CBSE' : 'State Syllabus');
+                const syl = s.board || s.syllabus || (s.school === 'CBSE' || (s.batch && /cbse/i.test(s.batch)) ? 'CBSE' : '');
                 let batch = s.batch || '';
                 if (!batch || batch === className) batch = `${className} (${syl})`;
                 else if (!batch.includes(syl)) batch = `${batch} (${syl})`;
 
                 const subsList = (Array.isArray(s.subjects) && s.subjects.length > 0)
                     ? s.subjects
-                    : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()).filter(Boolean) : ['General Tuition']);
+                    : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()).filter(Boolean) : []);
 
                 return {
                     roll_no: rollNo,
@@ -1218,7 +1188,7 @@ window.sb_migrateFromLocalStorage = async function () {
                 if (!roll) return;
                 const subs = (Array.isArray(s.subjects) && s.subjects.length > 0)
                     ? s.subjects
-                    : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()).filter(Boolean) : ['General']);
+                    : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()).filter(Boolean) : []);
                 const curMonthName = now.toLocaleString('en-US', { month: 'long' });
                 const curYearStr = String(now.getFullYear());
                 const isOctPaid = subs.length > 0 && subs.every(sub => 
@@ -1227,7 +1197,7 @@ window.sb_migrateFromLocalStorage = async function () {
                     feesRaw[s.id + '_' + sub + '_' + curMonthName + ' ' + curYearStr] === 'Paid' || 
                     feesRaw[roll + '_' + sub + '_' + curMonthName + ' ' + curYearStr] === 'Paid'
                 );
-                const monthlyFee = Number(s.amount) || 4000;
+                const monthlyFee = Number(s.monthly_fee !== null && s.monthly_fee !== undefined ? s.monthly_fee : s.amount) || 0;
                 const rollKey = String(roll).toUpperCase().trim();
                 const existingRec = existingFeeMap.get(rollKey);
 

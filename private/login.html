@@ -383,23 +383,13 @@
 
     <script src="js/config.js"></script>
     <script>
-        // Constants (from config.js or fallback)
-        const SALT = (typeof AUTH_SALT !== 'undefined') ? AUTH_SALT : 'eduhome_secure_salt_2026';
-        const HASH = (typeof AUTH_HASH !== 'undefined') ? AUTH_HASH : '3d53125c9a7a917a82edebb7060ab5b802a7cd92a0ffec38e651437e8384c0d0';
+        const AUTH_ENDPOINT = '/.netlify/functions/admin-auth';
         const STORAGE_KEY = 'eduHome_auth';
         const LOCKOUT_KEY = 'eduHome_lockout';
         const MAX_ATTEMPTS = (typeof AUTH_MAX_ATTEMPTS !== 'undefined') ? AUTH_MAX_ATTEMPTS : 5;
         const LOCKOUT_DURATION_MS = (typeof AUTH_LOCKOUT_MS !== 'undefined') ? AUTH_LOCKOUT_MS : (15 * 60 * 1000);
 
         let countdownTimer = null;
-
-        // Standard SHA-256 via Web Crypto
-        async function sha256Hex(text) {
-            const data = new TextEncoder().encode(text);
-            const hashBuffer = await crypto.subtle.digest('SHA-256', data);
-            const hashArray = Array.from(new Uint8Array(hashBuffer));
-            return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-        }
 
         // Toggle Password Visibility
         function togglePinVisibility() {
@@ -432,18 +422,24 @@
                 banner.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Security check failed. Please sign in again.';
             }
 
-            // Check if already authenticated with valid signature
+            // Check if already authenticated with valid server-signed token
             try {
                 const raw = localStorage.getItem(STORAGE_KEY);
                 if (raw) {
                     const session = JSON.parse(raw);
-                    if (session && session.authenticated && session.expiresAt && session.sig) {
+                    if (session && session.authenticated && session.expiresAt && session.token) {
                         if (Date.now() < session.expiresAt) {
-                            const expectedSig = await sha256Hex(SALT + '|' + session.createdAt + '|' + session.expiresAt + '|' + HASH);
-                            if (session.sig === expectedSig) {
-                                // Valid session! Redirect to index
-                                window.location.replace('index.html');
-                                return;
+                            const res = await fetch(AUTH_ENDPOINT, {
+                                method: 'POST',
+                                headers: { 'Content-Type': 'application/json' },
+                                body: JSON.stringify({ action: 'verify', token: session.token })
+                            });
+                            if (res.ok) {
+                                const data = await res.json();
+                                if (data && data.valid) {
+                                    window.location.replace('index.html');
+                                    return;
+                                }
                             }
                         }
                     }
@@ -541,29 +537,26 @@
             submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Verifying...';
 
             try {
-                // Compute SHA-256 of salt + entered PIN
-                const computedHash = await sha256Hex(SALT + enteredPin);
+                const remember = rememberCheck.checked;
+                const res = await fetch(AUTH_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'login', pin: enteredPin, remember: remember })
+                });
 
-                if (computedHash === HASH) {
-                    // ✅ SUCCESSFUL AUTHENTICATION
+                const data = await res.json().catch(() => ({}));
+
+                if (res.ok && data && data.ok && data.token) {
+                    // ✅ SUCCESSFUL SERVER-VERIFIED AUTHENTICATION
                     localStorage.removeItem(LOCKOUT_KEY);
-
-                    const remember = rememberCheck.checked;
-                    const now = Date.now();
-                    // 60 days if remembered, 24 hours if not
-                    const durationMs = remember ? (60 * 24 * 60 * 60 * 1000) : (24 * 60 * 60 * 1000);
-                    const expiresAt = now + durationMs;
-
-                    // Generate Cryptographic Signature
-                    const signature = await sha256Hex(SALT + '|' + now + '|' + expiresAt + '|' + HASH);
 
                     const sessionData = {
                         authenticated: true,
-                        role: 'faculty_admin',
-                        createdAt: now,
-                        expiresAt: expiresAt,
+                        role: data.role || 'faculty_admin',
+                        createdAt: data.createdAt,
+                        expiresAt: data.expiresAt,
                         remember: remember,
-                        sig: signature
+                        token: data.token
                     };
 
                     localStorage.setItem(STORAGE_KEY, JSON.stringify(sessionData));
