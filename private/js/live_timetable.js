@@ -198,6 +198,7 @@
             const timeSlot = parts[0] || 'Scheduled';
             let faculty = '';
             let sessionType = '';
+            let board = '';
             for (let i = 1; i < parts.length; i++) {
                 const p = parts[i];
                 const pl = p.toLowerCase();
@@ -207,22 +208,29 @@
                     sessionType = 'QuestionBank';
                 } else if (pl === 'regular' || pl.includes('regular class')) {
                     sessionType = 'Regular';
+                } else if (pl === 'cbse' || pl === 'cbse only') {
+                    board = 'CBSE';
+                } else if (pl === 'state' || pl === 'state syllabus' || pl === 'state only') {
+                    board = 'State Syllabus';
+                } else if (pl === 'both') {
+                    board = 'Both';
                 } else {
                     faculty = p;
                 }
             }
-            return { time: timeSlot, faculty, sessionType };
+            return { time: timeSlot, faculty, sessionType, board };
         }
-        return { time: rawTime.trim(), faculty: '', sessionType: '' };
+        return { time: rawTime.trim(), faculty: '', sessionType: '', board: '' };
     }
 
-    // Extract base status, faculty ID, and session type
+    // Extract base status, faculty ID, session type, and board
     function _parseStatus(rawStatus) {
-        if (!rawStatus) return { status: 'upcoming', facultyId: '', sessionType: '' };
+        if (!rawStatus) return { status: 'upcoming', facultyId: '', sessionType: '', board: '' };
         const parts = rawStatus.split(':').map(p => p.trim()).filter(Boolean);
         const baseStatus = parts[0] || 'upcoming';
         let facultyId = '';
         let sessionType = '';
+        let board = '';
         for (let i = 1; i < parts.length; i++) {
             const p = parts[i];
             const pl = p.toLowerCase();
@@ -234,9 +242,13 @@
                 sessionType = 'QuestionBank';
             } else if (pl === 'regular') {
                 sessionType = 'Regular';
+            } else if (pl === 'cbse') {
+                board = 'CBSE';
+            } else if (pl === 'state' || pl === 'state syllabus') {
+                board = 'State';
             }
         }
-        return { status: baseStatus, facultyId, sessionType };
+        return { status: baseStatus, facultyId, sessionType, board };
     }
 
     // ── Load Assigned Teachers from Supabase / localStorage ───────────────
@@ -820,18 +832,18 @@
                 </div>
 
                 <!-- Footer Summary Bar with Smart Cleanup Actions -->
-                <div class="p-3 border-top d-flex flex-wrap justify-content-between align-items-center" style="background:#f8fafc; font-size:0.85rem; gap:10px;">
+                <div class="p-3 border-top d-flex flex-wrap justify-content-between align-items-center live-footer-bar" style="background:#f8fafc; font-size:0.85rem; gap:10px;">
                     <div class="text-muted mb-1 mb-sm-0">
                         Showing <strong>${filtered.length}</strong> of <strong>${_liveClasses.length}</strong> class session(s) in cloud database.
                     </div>
-                    <div class="d-flex flex-wrap align-items-center" style="gap:8px;">
+                    <div class="d-flex flex-wrap align-items-center live-footer-actions" style="gap:8px;">
                         ${filtered.length > 0 ? `
-                            <button type="button" class="btn btn-sm btn-outline-danger font-weight-bold shadow-sm" id="clearFilterClassesBtn" onclick="window.clearCurrentFilterClasses('${containerId}', this)" style="border-radius:8px; padding:6px 14px;">
+                            <button type="button" class="btn btn-sm btn-outline-danger font-weight-bold shadow-sm" id="clearFilterClassesBtn" onclick="window.clearCurrentFilterClasses('${containerId}', this)" style="border-radius:8px; padding:8px 14px; touch-action:manipulation;">
                                 <i class="fas fa-trash-alt mr-1"></i> Clear Visible (${filtered.length})
                             </button>
                         ` : ''}
-                        <button type="button" class="btn btn-sm btn-danger font-weight-bold shadow-sm" id="purgePastClassesBtn" onclick="window.clearPastClasses('${containerId}', this)" style="border-radius:8px; padding:6px 14px;">
-                            <i class="fas fa-broom mr-1"></i> Purge Past Classes (${_liveClasses.filter(c => c && c.class_date && c.class_date < todayStr).length})
+                        <button type="button" class="btn btn-sm btn-danger font-weight-bold shadow-sm" id="purgePastClassesBtn" onclick="window.clearPastClasses('${containerId}', this)" style="border-radius:8px; padding:8px 14px; touch-action:manipulation;">
+                            <i class="fas fa-broom mr-1"></i> Purge Past Classes (${_liveClasses.filter(c => c && ((c.class_date && c.class_date < todayStr) || String(c.status || '').toLowerCase().includes('completed'))).length})
                         </button>
                     </div>
                 </div>
@@ -1350,17 +1362,27 @@
             // 2. Broadcast announcement if requested
             if (doBroadcast) {
                 try {
-                    await sb.from('announcements').insert({
-                        title: `🔄 Schedule Update: ${classGrade} - ${subject}`,
-                        description: `Class scheduled for ${_friendlyDate(classDate)} has been updated: Time is ${timeStr}${facultyName ? ' with ' + facultyName : ''}. Check your mobile app schedule.`,
+                    const sylSuffix = targetSyl && targetSyl !== 'Both' ? ' (' + targetSyl + ')' : '';
+                    const boardDesc = (targetSyl || 'Both') + ' Board';
+                    const annPayload = {
+                        title: `🔄 Schedule Update: ${classGrade} - ${subject}${sylSuffix}`,
+                        description: `Class scheduled for ${_friendlyDate(classDate)} has been updated: Time is ${timeStr}${facultyName ? ' with ' + facultyName : ''} (${boardDesc}). Check your mobile app schedule.`,
+                        icon: 'calendar',
+                        icon_bg: '#E0F2FE',
+                        icon_color: '#0284C7',
+                        time_label: 'Just now',
                         author: facultyName || 'Center Admin',
                         tag: 'Timetable',
                         important: true
-                    });
+                    };
+                    const { error: annErr } = await sb.from('announcements').insert(annPayload);
+                    if (annErr) {
+                        const { author, tag, ...cleanAnn } = annPayload;
+                        await sb.from('announcements').insert(cleanAnn);
+                    }
 
                     // Dispatch push notification to students of this class and syllabus
                     if (typeof sendExpoPushNotification === 'function') {
-                        const sylSuffix = targetSyl && targetSyl !== 'Both' ? ' (' + targetSyl + ')' : '';
                         await sendExpoPushNotification({
                             title: `🔄 Schedule Update: ${classGrade} - ${subject}${sylSuffix}`,
                             message: `Class date: ${_friendlyDate(classDate)} | Time: ${timeStr}${facultyName ? ' with ' + facultyName : ''}`,
@@ -1390,6 +1412,9 @@
                     syllabus: targetSyl
                 };
             }
+
+            // Broadcast to mobile app so student & faculty phones refresh immediately
+            await _broadcastClassesChange();
 
             window.closeEditClassModal();
             _showToast(classId ? 'Class session updated successfully in Supabase!' : 'New class session scheduled and published live to mobile app!');
@@ -1443,14 +1468,20 @@
             : '';
 
         const timeParts = [timeInfo.time];
+        const boardPart = timeInfo.board || (statusInfo.board === 'State' ? 'State Syllabus' : statusInfo.board);
+        if (boardPart === 'CBSE' || boardPart === 'State Syllabus') timeParts.push(boardPart);
         if (sessionTag) timeParts.push(sessionTag);
         if (facultyName) timeParts.push(facultyName);
         const newTime = timeParts.join(' • ');
 
         const baseStat = statusInfo.status || 'upcoming';
-        const newStatus = statusTag
-            ? `${baseStat}:${statusTag}${facultyId ? ':' + facultyId : ''}`
-            : (facultyId ? `${baseStat}:${facultyId}` : `${baseStat}:fac`);
+        const sylStat = statusInfo.board || (timeInfo.board === 'CBSE' ? 'CBSE' : timeInfo.board === 'State Syllabus' ? 'State' : '');
+        const newStatus = [
+            baseStat,
+            sylStat,
+            statusTag,
+            facultyId || 'fac'
+        ].filter(Boolean).join(':');
 
         try {
             const { error } = await sb.from('classes').update({
@@ -1463,6 +1494,7 @@
             item.time = newTime;
             item.status = newStatus;
 
+            await _broadcastClassesChange();
             _showToast(`Assigned ${facultyName} to ${item.class_grade || item.roll_no} ${item.subject}!`);
             renderPlatform(containerId);
         } catch (err) {
@@ -1511,14 +1543,20 @@
                     : '';
 
                 const timeParts = [timeInfo.time];
+                const boardPart = timeInfo.board || (statusInfo.board === 'State' ? 'State Syllabus' : statusInfo.board);
+                if (boardPart === 'CBSE' || boardPart === 'State Syllabus') timeParts.push(boardPart);
                 if (sessionTag) timeParts.push(sessionTag);
                 if (assigned.name) timeParts.push(assigned.name);
                 const newTime = timeParts.join(' • ');
 
                 const baseStat = statusInfo.status || 'upcoming';
-                const newStatus = statusTag
-                    ? `${baseStat}:${statusTag}:${assigned.id}`
-                    : `${baseStat}:${assigned.id}`;
+                const sylStat = statusInfo.board || (timeInfo.board === 'CBSE' ? 'CBSE' : timeInfo.board === 'State Syllabus' ? 'State' : '');
+                const newStatus = [
+                    baseStat,
+                    sylStat,
+                    statusTag,
+                    assigned.id
+                ].filter(Boolean).join(':');
                 itemsToUpdate.push({
                     id: item.id,
                     oldName: timeInfo.faculty || '(None)',
@@ -1562,6 +1600,7 @@
                 }
             }
 
+            await _broadcastClassesChange();
             _showToast(`✅ Successfully synced & assigned official teachers to ${updatedCount} session(s)!`);
             renderPlatform(containerId);
         } catch (err) {
@@ -1615,6 +1654,7 @@
 
             // Remove from local list
             _liveClasses = _liveClasses.filter(c => c.id !== classId);
+            await _broadcastClassesChange();
             _showToast('Class deleted from mobile app database.');
             renderPlatform(containerId);
             updateBadgeCounters();
@@ -1642,6 +1682,7 @@
                 _liveClasses[idx].published = newStatus;
             }
 
+            await _broadcastClassesChange();
             _showToast(newStatus ? 'Class is now LIVE on mobile app!' : 'Class is now HIDDEN from mobile app.');
             renderPlatform(containerId);
             updateBadgeCounters();
@@ -1649,6 +1690,67 @@
             alert('Failed to toggle class status: ' + (err.message || err));
         }
     };
+
+    // ── Mobile-Safe In-Page Confirmation Modal (avoids blocked window.confirm on mobile) ──
+    function _openTimetableConfirmModal({ title, message, confirmLabel, onConfirm }) {
+        let modal = document.getElementById('timetableConfirmModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'timetableConfirmModal';
+            modal.style.cssText = 'display:none; position:fixed; top:0; left:0; right:0; bottom:0; width:100%; height:100%; background:rgba(15, 23, 42, 0.65); z-index:999999; align-items:center; justify-content:center; padding:16px;';
+            modal.innerHTML = `
+                <div style="background:#ffffff; border-radius:14px; width:100%; max-width:420px; box-shadow:0 25px 50px -12px rgba(0,0,0,0.3); overflow:hidden;">
+                    <div style="background:#dc2626; color:#ffffff; padding:14px 18px; display:flex; justify-content:space-between; align-items:center;">
+                        <h6 class="mb-0 font-weight-bold" id="ttConfirmTitle" style="font-size:1rem;">Confirm Action</h6>
+                        <button type="button" id="ttConfirmCloseX" style="background:none; border:none; color:#ffffff; font-size:1.4rem; line-height:1; padding:0 4px; cursor:pointer;">&times;</button>
+                    </div>
+                    <div style="padding:18px; font-size:0.92rem; color:#334155; line-height:1.5;" id="ttConfirmBody"></div>
+                    <div style="padding:12px 18px 18px; display:flex; gap:10px; justify-content:flex-end;">
+                        <button type="button" class="btn btn-light border font-weight-bold" id="ttConfirmCancelBtn" style="flex:1; min-height:44px; border-radius:8px; touch-action:manipulation;">Cancel</button>
+                        <button type="button" class="btn btn-danger font-weight-bold" id="ttConfirmOkBtn" style="flex:1; min-height:44px; border-radius:8px; touch-action:manipulation;">Confirm</button>
+                    </div>
+                </div>
+            `;
+            document.body.appendChild(modal);
+        }
+
+        const titleEl = document.getElementById('ttConfirmTitle');
+        const bodyEl = document.getElementById('ttConfirmBody');
+        const okBtn = document.getElementById('ttConfirmOkBtn');
+        const cancelBtn = document.getElementById('ttConfirmCancelBtn');
+        const closeX = document.getElementById('ttConfirmCloseX');
+
+        if (titleEl) titleEl.textContent = title || 'Confirm Action';
+        if (bodyEl) bodyEl.innerHTML = message || '';
+        if (okBtn) okBtn.textContent = confirmLabel || 'Confirm';
+
+        const closeModal = () => {
+            modal.style.display = 'none';
+        };
+
+        cancelBtn.onclick = closeModal;
+        closeX.onclick = closeModal;
+        modal.onclick = (e) => {
+            if (e.target === modal) closeModal();
+        };
+        okBtn.onclick = async () => {
+            closeModal();
+            if (typeof onConfirm === 'function') {
+                await onConfirm();
+            }
+        };
+
+        modal.style.display = 'flex';
+    }
+
+    async function _deleteClassIdsInBatches(sb, ids) {
+        const BATCH_SIZE = 50;
+        for (let i = 0; i < ids.length; i += BATCH_SIZE) {
+            const chunk = ids.slice(i, i + BATCH_SIZE);
+            const { error } = await sb.from('classes').delete().in('id', chunk);
+            if (error) throw error;
+        }
+    }
 
     // ── Clear Past Classes (All classes scheduled before today) ───────────────
     window.clearPastClasses = async function (containerId, btn) {
@@ -1665,51 +1767,51 @@
 
         if (toPurge.length === 0) {
             _showToast('No past or completed classes found to clean up.', true);
-            alert('No past or completed classes found to clean up.');
             return;
         }
 
-        if (!confirm(`⚠️ Purge ${toPurge.length} past / completed class session(s) scheduled before today (${todayStr})?\n\nThis will remove them from the Mobile App cloud database permanently.`)) {
-            return;
-        }
+        _openTimetableConfirmModal({
+            title: 'Purge Past Classes',
+            message: `Purge <strong>${toPurge.length}</strong> past / completed class session(s) scheduled before today (<strong>${todayStr}</strong>)?<br><br><span class="text-muted small">This will remove them from the Mobile App cloud database permanently.</span>`,
+            confirmLabel: `Yes, Purge (${toPurge.length})`,
+            onConfirm: async () => {
+                const sb = _getSb();
+                if (!sb) {
+                    _showToast('Supabase database client not available.', true);
+                    return;
+                }
 
-        const sb = _getSb();
-        if (!sb) {
-            alert('Supabase database client not available.');
-            return;
-        }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Purging...';
+                }
 
-        if (btn) {
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Purging...';
-        }
+                try {
+                    const purgeIds = toPurge.map(c => c.id).filter(Boolean);
+                    if (purgeIds.length === 0) return;
 
-        try {
-            const purgeIds = toPurge.map(c => c.id).filter(Boolean);
-            if (purgeIds.length === 0) return;
+                    await _deleteClassIdsInBatches(sb, purgeIds);
 
-            // Delete targeted class IDs from Supabase
-            const { error } = await sb.from('classes').delete().in('id', purgeIds);
-            if (error) throw error;
+                    const purgeIdSet = new Set(purgeIds);
+                    _liveClasses = _liveClasses.filter(c => !purgeIdSet.has(c.id));
 
-            const purgeIdSet = new Set(purgeIds);
-            _liveClasses = _liveClasses.filter(c => !purgeIdSet.has(c.id));
+                    // Broadcast to mobile app
+                    await _broadcastClassesChange();
 
-            // Broadcast to mobile app
-            await _broadcastClassesChange();
-
-            _showToast(`Successfully purged ${purgeIds.length} past class session(s).`);
-            renderPlatform(containerId);
-            updateBadgeCounters();
-        } catch (err) {
-            console.error('[LiveTimetable] Purge error:', err);
-            alert('Failed to purge classes: ' + (err.message || err));
-        } finally {
-            if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-broom mr-1"></i> Purge Past Classes';
+                    _showToast(`Successfully purged ${purgeIds.length} past class session(s).`);
+                    renderPlatform(containerId);
+                    updateBadgeCounters();
+                } catch (err) {
+                    console.error('[LiveTimetable] Purge error:', err);
+                    _showToast('Failed to purge classes: ' + (err.message || err), true);
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-broom mr-1"></i> Purge Past Classes';
+                    }
+                }
             }
-        }
+        });
     };
 
     // ── Clear Visible Classes for Active Filter (e.g. Yesterday, Today, or specific date) ──
@@ -1755,46 +1857,48 @@
         else if (_activeFilterDate === 'tomorrow') scopeLabel = `TOMORROW (${tomorrowStr})`;
         else if (_activeFilterDate === 'custom' && _activeCustomDate) scopeLabel = `DATE (${_activeCustomDate})`;
 
-        if (!confirm(`⚠️ Delete all ${toClear.length} class session(s) scheduled for ${scopeLabel} from the Mobile App database?\n\nThis will remove them immediately from student & faculty dashboards.`)) {
-            return;
-        }
+        _openTimetableConfirmModal({
+            title: 'Clear Visible Classes',
+            message: `Delete all <strong>${toClear.length}</strong> class session(s) scheduled for <strong>${scopeLabel}</strong> from the Mobile App database?<br><br><span class="text-muted small">This will remove them immediately from student &amp; faculty dashboards.</span>`,
+            confirmLabel: `Yes, Delete (${toClear.length})`,
+            onConfirm: async () => {
+                const sb = _getSb();
+                if (!sb) {
+                    _showToast('Supabase client not ready.', true);
+                    return;
+                }
 
-        const sb = _getSb();
-        if (!sb) {
-            alert('Supabase client not ready.');
-            return;
-        }
+                if (btn) {
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Deleting...';
+                }
 
-        if (btn) {
-            btn.disabled = true;
-            btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Deleting...';
-        }
+                try {
+                    const clearIds = toClear.map(c => c.id).filter(Boolean);
+                    if (clearIds.length === 0) return;
 
-        try {
-            const clearIds = toClear.map(c => c.id).filter(Boolean);
-            if (clearIds.length === 0) return;
+                    await _deleteClassIdsInBatches(sb, clearIds);
 
-            const { error } = await sb.from('classes').delete().in('id', clearIds);
-            if (error) throw error;
+                    const idSet = new Set(clearIds);
+                    _liveClasses = _liveClasses.filter(c => !idSet.has(c.id));
 
-            const idSet = new Set(clearIds);
-            _liveClasses = _liveClasses.filter(c => !idSet.has(c.id));
+                    // Broadcast to mobile app
+                    await _broadcastClassesChange();
 
-            // Broadcast to mobile app
-            await _broadcastClassesChange();
-
-            _showToast(`Successfully deleted ${clearIds.length} class(es) from mobile app.`);
-            renderPlatform(containerId);
-            updateBadgeCounters();
-        } catch (err) {
-            console.error('[LiveTimetable] Clear error:', err);
-            alert('Failed to clear classes: ' + (err.message || err));
-        } finally {
-            if (btn) {
-                btn.disabled = false;
-                btn.innerHTML = '<i class="fas fa-trash-alt mr-1"></i> Clear Visible Schedule';
+                    _showToast(`Successfully deleted ${clearIds.length} class(es) from mobile app.`);
+                    renderPlatform(containerId);
+                    updateBadgeCounters();
+                } catch (err) {
+                    console.error('[LiveTimetable] Clear error:', err);
+                    _showToast('Failed to clear classes: ' + (err.message || err), true);
+                } finally {
+                    if (btn) {
+                        btn.disabled = false;
+                        btn.innerHTML = '<i class="fas fa-trash-alt mr-1"></i> Clear Visible Schedule';
+                    }
+                }
             }
-        }
+        });
     };
 
     // ── Filter Handlers ─────────────────────────────────────────────────
