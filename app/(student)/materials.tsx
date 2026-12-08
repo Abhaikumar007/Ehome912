@@ -44,6 +44,7 @@ import {
   CLASS_11_PYQ_DATA,
   CLASS_11_SUBJECTS_LIST,
 } from '../../constants/class11PyqData';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 // Map icon names to valid Ionicons
 const getSubjectIonIcon = (iconName: string): any => {
@@ -509,7 +510,7 @@ export default function MaterialsScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />
@@ -560,8 +561,8 @@ export default function MaterialsScreen() {
               <View style={styles.heroBanner}>
                 <View style={styles.heroBadgeRow}>
                   <View style={styles.betaBadge}>
-                    <Ionicons name="sparkles" size={12} color="#fff" />
-                    <Text style={styles.betaBadgeText}>BETA RELEASE</Text>
+                    <Ionicons name="library" size={12} color="#fff" />
+                    <Text style={styles.betaBadgeText}>OFFICIAL ARCHIVE</Text>
                   </View>
                   <View style={styles.feeClearedPill}>
                     <Ionicons name="checkmark-circle" size={12} color="#10B981" />

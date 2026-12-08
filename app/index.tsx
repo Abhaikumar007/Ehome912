@@ -6,6 +6,7 @@ import { DataService } from '../lib/dataService';
 import { AppStorage } from '../lib/storage';
 import { hasTeacherSession } from '../lib/teacherRoster';
 import { getAuthSession } from '../lib/securityAuth';
+import { getSplashLottieSource, isDecemberSeason } from '../constants/seasonalTheme';
 
 const { width } = Dimensions.get('window');
 
@@ -63,13 +64,16 @@ export default function Index() {
     }
   };
 
+  const isDecember = isDecemberSeason();
+  const splashBg = isDecember ? '#FFFFFF' : '#F8F9FB';
+
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
-      <View style={styles.container}>
-        <StatusBar barStyle="dark-content" backgroundColor="#F8F9FB" translucent />
+      <View style={[styles.container, { backgroundColor: splashBg }]}>
+        <StatusBar barStyle="dark-content" backgroundColor={splashBg} translucent />
         <LottieView
           ref={animationRef}
-          source={require('../assets/splash.json')}
+          source={getSplashLottieSource()}
           autoPlay
           loop={false}
           speed={1.15}

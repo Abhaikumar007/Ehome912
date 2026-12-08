@@ -11,6 +11,8 @@ import { Colors } from '../constants/colors';
 import { useAuth } from '../lib/authContext';
 import { loginTeacher } from '../lib/teacherRoster';
 import { ActivityIndicator } from 'react-native';
+import { getAppLogoSource } from '../constants/seasonalTheme';
+import { SeasonalSnowOverlay } from '../components/SeasonalSnowOverlay';
 
 const { width } = Dimensions.get('window');
 
@@ -100,7 +102,7 @@ export default function LoginScreen() {
         {/* Logo */}
         <View style={styles.logoWrap}>
           <Image
-            source={require('../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={styles.logoImage}
             resizeMode="contain"
           />
@@ -231,6 +233,7 @@ export default function LoginScreen() {
           </TouchableOpacity>
         </View>
       </ScrollView>
+      <SeasonalSnowOverlay />
     </KeyboardAvoidingView>
   );
 }

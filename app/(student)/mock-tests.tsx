@@ -9,6 +9,7 @@ import { useRouter } from 'expo-router';
 import { Colors } from '../../constants/colors';
 import { useAuth } from '../../lib/authContext';
 import { DataService } from '../../lib/dataService';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 type FilterType = 'All' | 'Upcoming' | 'Evaluated';
 
@@ -71,7 +72,7 @@ export default function MockTestsScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />

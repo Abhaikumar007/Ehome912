@@ -12,6 +12,8 @@ import { useAuth } from '../../lib/authContext';
 import { DataService, compareClassTimes, resolveSessionType, resolveClassTargetSyllabus, isStudentEnrolledInSubject, parseDateToIso } from '../../lib/dataService';
 import { todaysClasses as defaultClasses, attendanceData as defaultAtt, feesData as defaultFees } from '../../constants/mockData';
 import { supabase } from '../../lib/supabase';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
+import { SeasonalSnowOverlay, DecemberGreetingStrip } from '../../components/SeasonalSnowOverlay';
 
 const { width } = Dimensions.get('window');
 
@@ -569,7 +571,7 @@ export default function DashboardScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />
@@ -623,6 +625,7 @@ export default function DashboardScreen() {
           />
         }
       >
+        <DecemberGreetingStrip />
         {/* Greeting */}
         <View style={styles.greetRow}>
           <View style={{ flex: 1 }}>
@@ -1307,6 +1310,7 @@ export default function DashboardScreen() {
           </View>
         </View>
       </Modal>
+      <SeasonalSnowOverlay />
     </SafeAreaView>
   );
 }

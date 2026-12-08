@@ -9,6 +9,7 @@ import { Colors } from '../../constants/colors';
 import { useAuth } from '../../lib/authContext';
 import { DataService } from '../../lib/dataService';
 import { supabase } from '../../lib/supabase';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 const defaultNotifs = [
   {
@@ -152,7 +153,7 @@ export default function NotificationsScreen() {
       <View style={styles.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 30, height: 30, borderRadius: 6 }}
             resizeMode="contain"
           />

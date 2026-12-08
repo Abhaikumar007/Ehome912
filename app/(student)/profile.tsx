@@ -12,6 +12,7 @@ import { studentData, progressData } from '../../constants/mockData';
 import { useAuth } from '../../lib/authContext';
 import { DataService, formatStudentDisplayClassAndSyllabus } from '../../lib/dataService';
 import { checkAndApplyUpdates } from '../../lib/updateService';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 const menuItems = [
   { icon: 'person-outline',       title: 'Personal Details',    sub: 'Name, class, contact info',      color: Colors.primary,  bg: Colors.primaryLight },
@@ -188,7 +189,7 @@ export default function ProfileScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />

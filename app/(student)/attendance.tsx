@@ -9,6 +9,7 @@ import { Colors } from '../../constants/colors';
 import { attendanceData as defaultAtt } from '../../constants/mockData';
 import { DataService, parseDateToIso, isStudentEnrolledInSubject, formatStudentDisplayClassAndSyllabus } from '../../lib/dataService';
 import { useAuth } from '../../lib/authContext';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 type AttStatus = 'present' | 'absent';
 
@@ -171,7 +172,7 @@ export default function AttendanceScreen() {
       <View style={styles.topBar}>
         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 32, height: 32, borderRadius: 6 }}
             resizeMode="contain"
           />

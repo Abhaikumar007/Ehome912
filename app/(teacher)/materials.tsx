@@ -9,6 +9,7 @@ import { useRouter } from 'expo-router';
 import * as DocumentPicker from 'expo-document-picker';
 import { Colors } from '../../constants/colors';
 import { DataService } from '../../lib/dataService';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 interface UploadedFile {
   name: string;
@@ -179,7 +180,7 @@ export default function TeacherMaterialsScreen() {
       <View style={styles.topHeader}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={styles.headerLogoImg}
             resizeMode="contain"
           />

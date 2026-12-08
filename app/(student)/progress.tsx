@@ -7,6 +7,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useRouter } from 'expo-router';
 import { Colors } from '../../constants/colors';
 import { useAuth } from '../../lib/authContext';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 const upcomingAnalytics = [
   {
@@ -58,7 +59,7 @@ export default function ProgressScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />

@@ -21,6 +21,7 @@ import {
   isTeacherAssignedToClass,
 } from '../../lib/teacherRoster';
 import { supabase } from '../../lib/supabase';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 interface StudentRoster {
   id: string;
@@ -1026,7 +1027,7 @@ export default function FacultyAttendanceScreen() {
       <View style={styles.topHeader}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />
@@ -1037,13 +1038,6 @@ export default function FacultyAttendanceScreen() {
         </View>
 
         <View style={styles.headerRight}>
-          <View style={styles.facultyPill}>
-            <Ionicons name="school" size={13} color="#0284C7" />
-            <Text style={styles.facultyPillText} numberOfLines={1}>
-              {activeTeacher ? activeTeacher.name.split(' ')[0] + ' ' + (activeTeacher.name.split(' ')[1] || '') : 'Faculty'}
-            </Text>
-          </View>
-
           <TouchableOpacity
             style={styles.batchSelector}
             onPress={() => setClassModalVisible(true)}

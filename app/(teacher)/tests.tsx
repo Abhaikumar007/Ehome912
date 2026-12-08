@@ -13,6 +13,7 @@ import { EDUSYNC_STUDENTS } from '../../lib/studentsRoster';
 import { getActiveTeacher, hasTeacherSession, subscribeToActiveTeacher, TeacherProfile, getInitials, isStudentEnrolledInSubject } from '../../lib/teacherRoster';
 import { supabase } from '../../lib/supabase';
 import DatePickerModal from '../../components/DatePickerModal';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 interface TestStudent {
   id: string;
@@ -636,7 +637,7 @@ export default function TeacherTestsScreen() {
       <View style={styles.topHeader}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={styles.headerLogoImg}
             resizeMode="contain"
           />

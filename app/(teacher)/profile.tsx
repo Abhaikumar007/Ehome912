@@ -22,6 +22,7 @@ import {
 import * as ImagePicker from 'expo-image-picker';
 import { supabase } from '../../lib/supabase';
 import { checkAndApplyUpdates } from '../../lib/updateService';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 const FACULTY_AVATAR_PRESETS = [
   { id: '👨‍🏫', label: 'Teacher', bg: '#0284C7' },
@@ -195,7 +196,7 @@ export default function TeacherProfileScreen() {
       <View style={styles.topHeader}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={styles.headerLogoImg}
             resizeMode="contain"
           />

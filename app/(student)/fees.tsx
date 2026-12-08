@@ -12,6 +12,7 @@ import { feesData as defaultFees } from '../../constants/mockData';
 import { DataService } from '../../lib/dataService';
 import { useAuth } from '../../lib/authContext';
 import { supabase } from '../../lib/supabase';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
 
 export interface UpiAppConfig {
   label: string;
@@ -376,7 +377,7 @@ export default function FeesScreen() {
       <View style={styles.header}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />

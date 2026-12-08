@@ -24,6 +24,8 @@ import {
   isStudentEnrolledInSubject,
 } from '../../lib/teacherRoster';
 import { registerForPushNotifications } from '../../lib/notificationService';
+import { getAppLogoSource } from '../../constants/seasonalTheme';
+import { SeasonalSnowOverlay, DecemberGreetingStrip } from '../../components/SeasonalSnowOverlay';
 
 export interface TeacherSessionInfo {
   type: 'Regular' | 'QuestionBank' | 'TP';
@@ -866,7 +868,7 @@ export default function TeacherHomeScreen() {
       <View style={styles.topHeader}>
         <View style={styles.headerLeft}>
           <Image
-            source={require('../../assets/eduhome.png')}
+            source={getAppLogoSource()}
             style={{ width: 34, height: 34, borderRadius: 8 }}
             resizeMode="contain"
           />
@@ -929,6 +931,7 @@ export default function TeacherHomeScreen() {
           />
         }
       >
+        <DecemberGreetingStrip />
         {/* Welcome Banner */}
         <View style={styles.welcomeCard}>
           <View style={{ flex: 1 }}>
@@ -2143,6 +2146,7 @@ export default function TeacherHomeScreen() {
         </View>
       </Modal>
 
+      <SeasonalSnowOverlay />
     </SafeAreaView>
   );
 }
