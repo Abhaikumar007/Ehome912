@@ -1,4 +1,4 @@
-const CACHE_NAME = "eduhome-lab-v4";
+const CACHE_NAME = "eduhome-lab-v5";
 const ASSETS = [
   "./",
   "./index.html",

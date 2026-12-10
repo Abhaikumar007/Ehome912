@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#0284c7" />
   <link rel="manifest" href="../manifest.json" />
   <title>EduHome Chemistry Virtual Lab - Volumetric Analysis (Beta Version)</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -168,10 +168,13 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="app.js?v=5"></script>
   <script>
+    if ("caches" in window) {
+      caches.keys().then((keys) => keys.forEach((k) => { if (k !== "eduhome-lab-v5") caches.delete(k); })).catch(() => {});
+    }
     if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("../sw.js").catch(() => {});
+      navigator.serviceWorker.register("../sw.js?v=5").catch(() => {});
     }
   </script>
 </body>
