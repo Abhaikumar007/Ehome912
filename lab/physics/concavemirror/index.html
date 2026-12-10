@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Concave Mirror – Focal Length by Five Methods | Kerala Plus Two Physics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --primary: #0369a1; --primary-soft: #e0f2fe;
+      --ok: #059669; --ok-soft: #d1fae5; --warn: #d97706; --warn-soft: #fef3c7;
+      --err: #dc2626; --err-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --surface: #111b2e; --surface-2: #17233b; --border: #2a3a58;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8; --primary-soft: #0c2b47;
+      --ok: #34d399; --ok-soft: #064e3b; --warn: #fbbf24; --warn-soft: #451a03;
+      --err: #f87171; --err-soft: #450a0a;
+    }
+    [data-theme="contrast"] {
+      --bg: #000; --surface: #0a0a0a; --surface-2: #141414; --border: #fff;
+      --text: #fff; --muted: #e5e7eb; --primary: #facc15; --primary-soft: #262000;
+      --ok: #4ade80; --ok-soft: #052e16; --warn: #fb923c; --warn-soft: #431407;
+      --err: #f87171; --err-soft: #450a0a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; line-height: 1.4;
+    }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.48rem 0.85rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.45rem; position: sticky; top: 0; z-index: 40;
+    }
+    .brand h1 { font-size: 0.96rem; font-weight: 800; color: var(--primary); }
+    .brand p { font-size: 0.7rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 0.34rem 0.62rem; border-radius: 8px; font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; min-height: 30px; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-sm { padding: 0.22rem 0.48rem; font-size: 0.7rem; min-height: 26px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    input, select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.25rem 0.4rem; font-size: 0.74rem;
+    }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { border: none; background: var(--surface-2); color: var(--muted); padding: 0.26rem 0.52rem; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .seg button.active { background: var(--primary); color: #fff; }
+    .chip { font-size: 0.7rem; font-weight: 600; padding: 0.18rem 0.48rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+    .hidden { display: none !important; }
+
+    .teacher-bar {
+      background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca;
+      padding: 0.35rem 0.85rem; font-size: 0.74rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0.85rem;
+    }
+    .mobile-tabs { display: none; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .mobile-tabs button { flex: 1; padding: 0.5rem; border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+    .mobile-tabs button.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+    .workspace {
+      flex: 1; display: grid; grid-template-columns: 270px minmax(0, 1fr);
+      gap: 0.75rem; padding: 0.75rem; max-width: 1700px; width: 100%; margin: 0 auto;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel h2 { font-size: 0.84rem; font-weight: 700; padding: 0.55rem 0.75rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .panel-steps { position: sticky; top: 58px; max-height: calc(100vh - 76px); overflow-y: auto; }
+    .main-col { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+    .step-list { list-style: none; padding: 0.45rem; display: flex; flex-direction: column; gap: 0.32rem; }
+    .step-item {
+      padding: 0.42rem 0.52rem; border-radius: 8px; border: 1px solid transparent;
+      font-size: 0.73rem; cursor: pointer; display: flex; gap: 0.4rem;
+    }
+    .step-item.active { background: var(--primary-soft); border-color: var(--primary); font-weight: 600; }
+    .step-item.done .step-badge { background: var(--ok); color: #fff; }
+    .step-badge {
+      width: 19px; height: 19px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.66rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .bench-toolbar {
+      padding: 0.42rem 0.65rem; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+    }
+    .bench-grid {
+      display: grid; grid-template-columns: minmax(0, 1fr) 235px; gap: 0.55rem; padding: 0.5rem;
+      background: #e2e8f0; align-items: stretch;
+    }
+    [data-theme="dark"] .bench-grid { background: #0f172a; }
+    #benchCanvas {
+      width: 100%; height: auto; aspect-ratio: 860 / 390; border-radius: 10px;
+      touch-action: none; display: block; box-shadow: 0 8px 22px rgba(15,23,42,0.16);
+    }
+    .side-viewers { display: flex; flex-direction: column; gap: 0.45rem; }
+    .viewer-box {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.4rem; display: flex; flex-direction: column; gap: 0.25rem;
+    }
+    .viewer-box h4 { font-size: 0.71rem; font-weight: 700; color: var(--primary); }
+    .bench-controls {
+      padding: 0.42rem 0.65rem; border-top: 1px solid var(--border); background: var(--surface);
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.4rem;
+    }
+
+    .notebook-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 0.65rem; padding: 0.65rem;
+    }
+    .nb-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .nb-card h3 { font-size: 0.8rem; font-weight: 700; color: var(--primary); }
+    .nb-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; font-size: 0.73rem; }
+    .nb-row input { width: 112px; }
+    table.nb-tbl { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+    table.nb-tbl th, table.nb-tbl td { border: 1px solid var(--border); padding: 0.2rem; text-align: center; }
+    table.nb-tbl input { width: 100%; min-width: 44px; padding: 0.14rem; text-align: center; font-size: 0.7rem; }
+    .feedback { font-size: 0.73rem; padding: 0.42rem 0.55rem; border-radius: 8px; display: none; line-height: 1.4; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .feedback.warn { background: var(--warn-soft); color: var(--warn); }
+    .feedback.err { background: var(--err-soft); color: var(--err); }
+    .viva-q { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem; font-size: 0.73rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .viva-q label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+    @media (max-width: 1060px) {
+      .workspace { grid-template-columns: 1fr; }
+      .panel-steps { position: static; max-height: none; }
+      .bench-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 760px) {
+      .mobile-tabs { display: flex; }
+      .panel-steps, .panel-bench, .panel-nb { display: none; }
+      .tab-active { display: flex !important; }
+      .notebook-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .mobile-tabs, .panel-steps, .bench-toolbar, .bench-controls, .no-print { display: none !important; }
+      .workspace { display: block; }
+      .panel-nb { display: flex !important; border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="appTitle">🪞 Concave Mirror – Focal Length (Five Methods)</h1>
+      <p id="appSub">Kerala Plus Two Physics Practical • Optical Bench Simulator</p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mLearn" class="active" type="button">Learn</button>
+        <button id="mPractice" type="button">Practice</button>
+        <button id="mExam" type="button">Exam</button>
+      </div>
+      <span id="examTimerChip" class="chip hidden">⏱ 00:00</span>
+      <label class="chip" style="display:flex;align-items:center;gap:0.25rem;">
+        <span>Seed:</span>
+        <input id="seedInput" type="text" value="MIR-307" style="width:76px;padding:0.12rem 0.28rem;" aria-label="Bench Seed" />
+      </label>
+      <button id="newBenchBtn" class="btn btn-sm btn-primary" type="button">🎲 New Bench</button>
+      <button id="langBtn" class="btn btn-sm" type="button">🌐 ML</button>
+      <button id="themeBtn" class="btn btn-sm" type="button">🌓</button>
+      <button id="teacherBtn" class="btn btn-sm" type="button">👩‍🏫 Teacher</button>
+      <button id="muteBtn" class="btn btn-sm" type="button">🔊</button>
+      <button id="printBtn" class="btn btn-sm" type="button">🖨️ Print</button>
+    </div>
+  </header>
+
+  <div id="teacherBar" class="teacher-bar hidden">
+    <span>TEACHER REVEAL:</span>
+    <span id="tTrueR">True R = —</span>
+    <span id="tTrueF">True f = —</span>
+    <span id="tOffset">Pole Offset = —</span>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="Mobile Sections">
+    <button class="active" data-mtab="bench" type="button">Bench</button>
+    <button data-mtab="steps" type="button">Steps</button>
+    <button data-mtab="nb" type="button">Notebook &amp; Graphs</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- LEFT: Guided Workflow -->
+    <aside class="panel panel-steps" id="panelSteps" aria-label="Workflow Steps">
+      <h2><span id="stepsTitle">📋 Workflow</span> <span id="progChip" class="chip" style="float:right;">0/9</span></h2>
+      <ul id="stepList" class="step-list"></ul>
+    </aside>
+
+    <!-- CENTER + BOTTOM: Optical Bench + Lab Notebook -->
+    <div class="main-col">
+      <section class="panel panel-bench tab-active" id="panelBench" aria-label="Optical Bench">
+        <div class="bench-toolbar">
+          <button id="modeDistBtn" class="btn btn-sm" type="button">🌳 Distant Object (M1)</button>
+          <button id="modeNormBtn" class="btn btn-sm" type="button">🎯 Normal Incidence (M2)</button>
+          <button id="modeUVBtn" class="btn btn-sm active" type="button">💡 u–v Lamp (M3–5)</button>
+          <button id="apertureBtn" class="btn btn-sm" type="button" title="Card with small hole reduces spherical aberration">🕳️ Aperture Stop: OFF</button>
+          <button id="raysBtn" class="btn btn-sm" type="button">〰️ Rays</button>
+          <label style="font-size:0.71rem;display:flex;align-items:center;gap:0.25rem;">
+            <span>Mirror Tilt:</span>
+            <input id="tiltRange" type="range" min="-5" max="5" step="0.5" value="0" style="width:68px;padding:0;" aria-label="Mirror Tilt" />
+            <span id="tiltLbl">0°</span>
+          </label>
+          <label style="font-size:0.71rem;display:flex;align-items:center;gap:0.25rem;">
+            <span>Parallax:</span>
+            <input id="parallaxRange" type="range" min="-2" max="2" step="0.5" value="0" style="width:62px;padding:0;" aria-label="Scale Parallax" />
+          </label>
+        </div>
+
+        <div class="bench-grid">
+          <canvas id="benchCanvas" width="860" height="390" tabindex="0" aria-label="Interactive Concave Mirror Bench"></canvas>
+          <div class="side-viewers">
+            <div class="viewer-box">
+              <h4>📺 Screen / Card Image View</h4>
+              <canvas id="screenViewCanvas" width="215" height="145" style="width:100%;border-radius:6px;background:#0f172a;border:1px solid var(--border);"></canvas>
+              <div id="focusStatus" style="font-size:0.69rem;color:var(--muted);">Slide screen/object to focus.</div>
+            </div>
+            <div class="viewer-box">
+              <h4>🔍 Scale Magnifier (Drag on Bench)</h4>
+              <canvas id="magCanvas" width="215" height="92" style="width:100%;border-radius:6px;background:#fffbeb;border:1px solid var(--border);"></canvas>
+              <div style="font-size:0.67rem;color:var(--muted);">Read Mirror, Object &amp; Screen marks and subtract for u, v.</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="bench-controls">
+          <span class="chip">Tip: Drag Mirror, Object, Screen, or Orange Magnifier (Arrow keys move selected stand)</span>
+          <span id="selectedChip" class="chip">Selected: Screen (use ← / →)</span>
+        </div>
+      </section>
+
+      <!-- LAB NOTEBOOK & GRAPHS -->
+      <section class="panel panel-nb" id="panelNb" aria-label="Lab Notebook">
+        <h2><span id="nbTitle">📓 Lab Notebook &amp; Graphs (Fill Manually)</span></h2>
+        <div class="notebook-grid">
+          <!-- Method 1 -->
+          <div class="nb-card">
+            <h3>1. Method 1 – Distant Object (Rough f)</h3>
+            <div style="font-size:0.71rem;color:var(--muted);">Aim: Determine focal length f of a concave mirror by 5 methods. Formula: <code>1/f = 1/v + 1/u</code> (magnitudes).</div>
+            <table class="nb-tbl">
+              <thead><tr><th>Trial</th><th>Mirror Pos (cm)</th><th>Screen Pos (cm)</th><th>f = |Mir−Scr| (cm)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><input id="m1m_0" type="number" step="0.1"/></td><td><input id="m1s_0" type="number" step="0.1"/></td><td><input id="m1f_0" type="number" step="0.1"/></td></tr>
+                <tr><td>2</td><td><input id="m1m_1" type="number" step="0.1"/></td><td><input id="m1s_1" type="number" step="0.1"/></td><td><input id="m1f_1" type="number" step="0.1"/></td></tr>
+                <tr><td>3</td><td><input id="m1m_2" type="number" step="0.1"/></td><td><input id="m1s_2" type="number" step="0.1"/></td><td><input id="m1f_2" type="number" step="0.1"/></td></tr>
+              </tbody>
+            </table>
+            <div class="nb-row"><span>Mean Rough f (cm):</span><input id="m1MeanF" type="number" step="0.1" /></div>
+            <button id="checkM1Btn" class="btn btn-sm btn-primary no-print" type="button">Check Method 1</button>
+            <div id="fbM1" class="feedback"></div>
+          </div>
+
+          <!-- Method 2: Normal Incidence -->
+          <div class="nb-card">
+            <h3>2. Method 2 – Normal Incidence (u = v = R)</h3>
+            <div style="font-size:0.71rem;color:var(--muted);">Place object near C, tilt mirror slightly (~1.5°) until image is SAME SIZE beside object.</div>
+            <table class="nb-tbl">
+              <thead><tr><th>Trial</th><th>R = |Mir−Obj| (cm)</th><th>f = R/2 (cm)</th></tr></thead>
+              <tbody>
+                <tr><td>1</td><td><input id="m2r_0" type="number" step="0.1"/></td><td><input id="m2f_0" type="number" step="0.1"/></td></tr>
+                <tr><td>2</td><td><input id="m2r_1" type="number" step="0.1"/></td><td><input id="m2f_1" type="number" step="0.1"/></td></tr>
+                <tr><td>3</td><td><input id="m2r_2" type="number" step="0.1"/></td><td><input id="m2f_2" type="number" step="0.1"/></td></tr>
+              </tbody>
+            </table>
+            <div class="nb-row"><span>Mean f = R/2 (cm):</span><input id="m2MeanF" type="number" step="0.01" /></div>
+            <div class="nb-row"><span>Why must u &gt; f in Method 3?</span>
+              <select id="qWhyGtF">
+                <option value="">Select reason...</option>
+                <option value="real">For u ≤ f, no real image forms on the screen</option>
+                <option value="dark">Mirror turns black</option>
+              </select>
+            </div>
+            <button id="checkM2Btn" class="btn btn-sm btn-primary no-print" type="button">Check Normal Incidence</button>
+            <div id="fbM2" class="feedback"></div>
+          </div>
+
+          <!-- Method 3: u-v Table -->
+          <div class="nb-card">
+            <h3>3. Method 3 – u–v Table (u from ~1.5f to 3f)</h3>
+            <div style="overflow-x:auto;">
+              <table class="nb-tbl">
+                <thead><tr><th>#</th><th>u (cm)</th><th>v (cm)</th><th>f = uv/(u+v)</th><th>1/u (cm⁻¹)</th><th>1/v (cm⁻¹)</th></tr></thead>
+                <tbody id="uvBody"></tbody>
+              </table>
+            </div>
+            <div class="nb-row"><span>Mean f (cm):</span><input id="m3MeanCm" type="number" step="0.01" /></div>
+            <div class="nb-row"><span>Mean f (m):</span><input id="m3MeanM" type="number" step="0.0001" placeholder="e.g. 0.104" /></div>
+            <button id="checkM3Btn" class="btn btn-sm btn-primary no-print" type="button">Check u–v Table</button>
+            <div id="fbM3" class="feedback"></div>
+          </div>
+
+          <!-- Method 4: u-v Graph -->
+          <div class="nb-card">
+            <h3>4. Method 4 – u vs v Graph (Same Scale!)</h3>
+            <div class="nb-row"><span>Scale (1 div = ? cm on X &amp; Y):</span><input id="g4ScaleX" type="number" step="1" value="5" style="width:65px;" /> <input id="g4ScaleY" type="number" step="1" value="5" style="width:65px;" /></div>
+            <div style="display:flex;gap:0.25rem;flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-sm active" data-g4="plot" type="button">📍 Plot (u,v)</button>
+              <button class="btn btn-sm" data-g4="45" type="button">📐 45° Line</button>
+              <button class="btn btn-sm" id="g4Clear" type="button">Clear</button>
+            </div>
+            <canvas id="g4Canvas" width="380" height="270" style="width:100%;border:1px solid var(--border);border-radius:8px;background:#fff;touch-action:none;"></canvas>
+            <div class="nb-row"><span>OA (cm):</span><input id="m4OA" type="number" step="0.1" /></div>
+            <div class="nb-row"><span>OB (cm):</span><input id="m4OB" type="number" step="0.1" /></div>
+            <div class="nb-row"><span>f = (OA + OB)/4 (cm):</span><input id="m4F" type="number" step="0.01" /></div>
+            <button id="checkM4Btn" class="btn btn-sm btn-primary no-print" type="button">Check u–v Graph</button>
+            <div id="fbM4" class="feedback"></div>
+          </div>
+
+          <!-- Method 5: 1/u - 1/v Graph -->
+          <div class="nb-card">
+            <h3>5. Method 5 – 1/u vs 1/v Graph (Equal Scales!)</h3>
+            <div class="nb-row"><span>Scale (1 div = ? cm⁻¹ on X &amp; Y):</span><input id="g5ScaleX" type="number" step="0.01" value="0.02" style="width:65px;" /> <input id="g5ScaleY" type="number" step="0.01" value="0.02" style="width:65px;" /></div>
+            <div style="display:flex;gap:0.25rem;flex-wrap:wrap;" class="no-print">
+              <button class="btn btn-sm active" data-g5="plot" type="button">📍 Plot (1/u,1/v)</button>
+              <button class="btn btn-sm" data-g5="line" type="button">📏 Straight Line</button>
+              <button class="btn btn-sm" id="g5Clear" type="button">Clear</button>
+            </div>
+            <canvas id="g5Canvas" width="380" height="270" style="width:100%;border:1px solid var(--border);border-radius:8px;background:#fff;touch-action:none;"></canvas>
+            <div class="nb-row"><span>OA (cm⁻¹):</span><input id="m5OA" type="number" step="0.001" /></div>
+            <div class="nb-row"><span>OB (cm⁻¹):</span><input id="m5OB" type="number" step="0.001" /></div>
+            <div class="nb-row"><span>f = 2/(OA + OB) (cm):</span><input id="m5F" type="number" step="0.01" /></div>
+            <button id="checkM5Btn" class="btn btn-sm btn-primary no-print" type="button">Check 1/u–1/v Graph</button>
+            <div id="fbM5" class="feedback"></div>
+          </div>
+
+          <!-- Comparison + Viva -->
+          <div class="nb-card">
+            <h3>6. Comparison of All 5 Methods &amp; Viva</h3>
+            <table class="nb-tbl">
+              <thead><tr><th>Method</th><th>f (cm)</th><th>f (×10⁻² m)</th></tr></thead>
+              <tbody>
+                <tr><td>1. Distant Object</td><td><input id="cmp1c" type="number" step="0.01"/></td><td><input id="cmp1m" type="number" step="0.01"/></td></tr>
+                <tr><td>2. Normal Incidence</td><td><input id="cmp2c" type="number" step="0.01"/></td><td><input id="cmp2m" type="number" step="0.01"/></td></tr>
+                <tr><td>3. u–v Formula</td><td><input id="cmp3c" type="number" step="0.01"/></td><td><input id="cmp3m" type="number" step="0.01"/></td></tr>
+                <tr><td>4. u–v Graph</td><td><input id="cmp4c" type="number" step="0.01"/></td><td><input id="cmp4m" type="number" step="0.01"/></td></tr>
+                <tr><td>5. 1/u–1/v Graph</td><td><input id="cmp5c" type="number" step="0.01"/></td><td><input id="cmp5m" type="number" step="0.01"/></td></tr>
+              </tbody>
+            </table>
+            <button id="checkCompBtn" class="btn btn-sm btn-primary no-print" type="button">Compare All 5 Methods</button>
+            <div id="fbComp" class="feedback"></div>
+            <div id="vivaBox" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.3rem;"></div>
+            <button id="checkVivaBtn" class="btn btn-sm btn-primary no-print" type="button">Submit Viva</button>
+            <div id="fbViva" class="feedback"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // EXPERIMENT CONFIG + DETERMINISTIC SEEDED PHYSICS
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+
+    const EXPERIMENT_CONFIG = {
+      steps: [
+        { en: "Identify mirror, object card & screen", ml: "ഉപകരണങ്ങൾ തിരിച്ചറിയുക" },
+        { en: "Method 1: Distant object (3 trials → rough f)", ml: "രീതി 1: വിദൂര വസ്തു (rough f)" },
+        { en: "Method 2: Normal incidence (tilt ~1.5° → R, f=R/2)", ml: "രീതി 2: നോർമൽ ഇൻസിഡൻസ് (R)" },
+        { en: "Choose u > f (1.5f to 3f)", ml: "u > f തിരഞ്ഞെടുക്കുക" },
+        { en: "Method 3: u–v table (5+ rows, f in cm & m)", ml: "രീതി 3: u–v പട്ടിക" },
+        { en: "Method 4: u–v graph (45° line → OA, OB)", ml: "രീതി 4: u–v ഗ്രാഫ്" },
+        { en: "Method 5: 1/u–1/v graph (intercepts OA, OB)", ml: "രീതി 5: 1/u–1/v ഗ്രാഫ്" },
+        { en: "Compare all 5 f values (< 5% spread)", ml: "5 രീതികളും താരതമ്യം ചെയ്യുക" },
+        { en: "Precautions & 5-question Viva", ml: "മുൻകരുതലുകളും വൈവയും" }
+      ],
+      viva: [
+        { q: "Why is focal length f = R/2 for a spherical concave mirror of small aperture?", opts: ["From paraxial geometry, reflected rays meet halfway between pole P and centre of curvature C", "Because light slows down inside the mirror", "Only true for convex mirrors"], ans: 0 },
+        { q: "Why does placing a small aperture stop in front of the mirror sharpen the image?", opts: ["It blocks marginal rays that cause spherical aberration", "It increases brightness", "It changes the glass refractive index"], ans: 0 },
+        { q: "In the New Cartesian sign convention, what is the sign of focal length f of a concave mirror?", opts: ["Negative (−), since focus lies in front of the mirror", "Positive (+)", "Zero"], ans: 0 },
+        { q: "What happens when the object is at u = f and at u = 2f?", opts: ["At u = f image is at infinity; at u = 2f real inverted same-size image forms at v = 2f", "Both form virtual images", "No reflection occurs"], ans: 0 },
+        { q: "Why is the real image formed by a concave mirror inverted?", opts: ["Rays from the top of the object cross the principal axis after reflection and meet below it", "Because the mirror is upside down", "Due to diffraction"], ans: 0 }
+      ],
+      generateHiddenState(seedStr) {
+        const rng = mulberry32(hashSeed(seedStr || "MIR-307"));
+        const trueR = +(18.0 + rng() * 8.0).toFixed(2); // 18 - 26 cm
+        const trueF = +(trueR / 2).toFixed(2);
+        const offsetCm = +((rng() < 0.5 ? -1 : 1) * (0.06 + rng() * 0.14)).toFixed(2);
+        return { seedStr, trueR, trueF, offsetCm };
+      }
+    };
+
+    let hidden = EXPERIMENT_CONFIG.generateHiddenState("MIR-307");
+    const lab = {
+      lang: "en", mode: "learn", step: 0, done: new Set(),
+      benchMode: "uv", // "dist" | "norm" | "uv"
+      apertureStop: false, showRays: false, tiltDeg: 0, parallax: 0,
+      mirrorX: 88.0, objX: 66.0, screenX: 55.0, magX: 75.0,
+      selected: "screen", muted: false, teacherReveal: false,
+      g4Tool: "plot", g4Pts: [], g4Show45: false,
+      g5Tool: "plot", g5Pts: [], g5Line: [{ x: 45, y: 70 }, { x: 240, y: 235 }]
+    };
+
+    let actx = null;
+    function beep(freq = 640, dur = 0.03) {
+      if (lab.muted) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!actx && AC) actx = new AC();
+      if (!actx) return;
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.01);
+    }
+
+    function computeOptics() {
+      const poleTrue = lab.mirrorX + hidden.offsetCm;
+      const sphShift = lab.apertureStop ? 0 : -0.35;
+      const fEff = hidden.trueF + sphShift;
+      const abBlur = lab.apertureStop ? 0 : 1.5;
+      const astigBlur = Math.abs(lab.tiltDeg) > 2.8 ? (Math.abs(lab.tiltDeg) - 2.8) * 2.2 : 0;
+
+      if (lab.benchMode === "dist") {
+        const imgX = poleTrue - fEff;
+        const defocus = Math.abs(lab.screenX - imgX);
+        return { type: "dist", imgX, defocus, blur: defocus * 1.4 + abBlur + astigBlur, mag: 0.35 };
+      }
+      const uTrue = poleTrue - lab.objX;
+      if (uTrue <= fEff + 0.15) {
+        return { type: uTrue < fEff - 0.15 ? "virtual" : "infinity", uTrue, blur: 16, defocus: 16, mag: 1 };
+      }
+      const vTrue = (uTrue * fEff) / (uTrue - fEff);
+      const imgX = poleTrue - vTrue;
+      const mag = vTrue / uTrue;
+      if (lab.benchMode === "norm") {
+        // Image forms on the object card itself! Needs slight tilt (~1-2.5 deg) so image sits beside hole
+        const defocus = Math.abs(lab.objX - imgX);
+        const tiltOk = Math.abs(lab.tiltDeg) >= 0.8;
+        return { type: "norm", imgX, defocus, blur: defocus * 1.4 + abBlur + astigBlur, mag, tiltOk };
+      }
+      const defocus = Math.abs(lab.screenX - imgX);
+      return { type: "uv", uTrue, vTrue, imgX, defocus, blur: defocus * 1.4 + abBlur + astigBlur, mag };
+    }
+
+    // =========================================================================
+    // BENCH, SCREEN VIEW & MAGNIFIER RENDERERS
+    // =========================================================================
+    const benchCanvas = document.getElementById("benchCanvas");
+    const bctx = benchCanvas.getContext("2d");
+    const cmToPx = (cm) => 30 + (cm / 100) * 800;
+    const pxToCm = (px) => Math.max(0, Math.min(100, ((px - 30) / 800) * 100));
+
+    function drawBench() {
+      bctx.clearRect(0, 0, 860, 390);
+      const wall = bctx.createLinearGradient(0, 0, 0, 290);
+      wall.addColorStop(0, "#f8fafc"); wall.addColorStop(1, "#e2e8f0");
+      bctx.fillStyle = wall; bctx.fillRect(0, 0, 860, 290);
+      const wood = bctx.createLinearGradient(0, 290, 0, 390);
+      wood.addColorStop(0, "#d6ab7d"); wood.addColorStop(1, "#8c5f36");
+      bctx.fillStyle = wood; bctx.fillRect(0, 290, 860, 100);
+
+      // Metre scale 0-100 cm
+      bctx.fillStyle = "#fef3c7"; bctx.strokeStyle = "#92400e"; bctx.lineWidth = 1.5;
+      bctx.fillRect(26, 298, 808, 32); bctx.strokeRect(26, 298, 808, 32);
+      bctx.fillStyle = "#0f172a"; bctx.font = "bold 9px Inter";
+      for (let cm = 0; cm <= 100; cm += 1) {
+        const x = cmToPx(cm);
+        const maj = cm % 10 === 0, med = cm % 5 === 0;
+        bctx.beginPath(); bctx.moveTo(x, 298); bctx.lineTo(x, 298 + (maj ? 14 : med ? 10 : 5)); bctx.stroke();
+        if (maj) bctx.fillText(String(cm), x - 5, 324);
+      }
+
+      const opt = computeOptics();
+      const oy = 180;
+      const mx = cmToPx(lab.mirrorX);
+
+      // Concave Mirror on right
+      bctx.fillStyle = lab.selected === "mirror" ? "#0284c7" : "#334155";
+      bctx.fillRect(mx - 18, 282, 36, 12);
+      bctx.fillRect(mx - 4, 224, 8, 60);
+      bctx.save();
+      bctx.translate(mx, oy);
+      bctx.rotate((lab.tiltDeg * Math.PI) / 180);
+      bctx.strokeStyle = "#0369a1"; bctx.lineWidth = 6;
+      bctx.beginPath(); bctx.arc(-50, 0, 56, -0.78, 0.78); bctx.stroke();
+      bctx.strokeStyle = "#e0f2fe"; bctx.lineWidth = 2.5;
+      bctx.beginPath(); bctx.arc(-50, 0, 54, -0.76, 0.76); bctx.stroke();
+      if (lab.apertureStop) {
+        bctx.fillStyle = "#475569";
+        bctx.fillRect(-10, -52, 6, 34); bctx.fillRect(-10, 18, 6, 34);
+      }
+      bctx.restore();
+      bctx.strokeStyle = "#dc2626"; bctx.lineWidth = 2;
+      bctx.beginPath(); bctx.moveTo(mx, 294); bctx.lineTo(mx, 304); bctx.stroke();
+
+      // Object / Screen depending on benchMode
+      if (lab.benchMode === "dist") {
+        // Distant window on left + receiving screen in front of mirror
+        bctx.fillStyle = "#bae6fd"; bctx.strokeStyle = "#475569"; bctx.lineWidth = 2;
+        bctx.fillRect(14, 70, 52, 150); bctx.strokeRect(14, 70, 52, 150);
+        bctx.fillStyle = "#15803d"; bctx.beginPath(); bctx.arc(40, 135, 16, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = "#78350f"; bctx.fillRect(37, 150, 6, 30);
+      } else {
+        const ox = cmToPx(lab.objX);
+        bctx.fillStyle = lab.selected === "obj" ? "#d97706" : "#334155";
+        bctx.fillRect(ox - 16, 282, 32, 12);
+        bctx.fillRect(ox - 4, 232, 8, 52);
+        bctx.fillStyle = "#fef08a"; bctx.strokeStyle = "#475569"; bctx.lineWidth = 2;
+        bctx.fillRect(ox - 6, 125, 12, 110); bctx.strokeRect(ox - 6, 125, 12, 110);
+        bctx.strokeStyle = "#dc2626"; bctx.lineWidth = 2;
+        bctx.beginPath(); bctx.moveTo(ox, 294); bctx.lineTo(ox, 304); bctx.stroke();
+      }
+
+      if (lab.benchMode !== "norm") {
+        const sx = cmToPx(lab.screenX);
+        bctx.fillStyle = lab.selected === "screen" ? "#059669" : "#334155";
+        bctx.fillRect(sx - 16, 282, 32, 12);
+        bctx.fillRect(sx - 4, 232, 8, 52);
+        bctx.fillStyle = "#ffffff"; bctx.strokeStyle = "#475569"; bctx.lineWidth = 2;
+        bctx.fillRect(sx - 7, 120, 14, 115); bctx.strokeRect(sx - 7, 120, 14, 115);
+        bctx.strokeStyle = "#dc2626"; bctx.lineWidth = 2;
+        bctx.beginPath(); bctx.moveTo(sx, 294); bctx.lineTo(sx, 304); bctx.stroke();
+      }
+
+      // Optional Ray Diagram (Learn / Practice mode only)
+      if (lab.showRays && lab.mode !== "exam" && (opt.type === "uv" || opt.type === "dist" || opt.type === "norm")) {
+        const startX = lab.benchMode === "dist" ? 66 : cmToPx(lab.objX);
+        bctx.strokeStyle = "rgba(234, 179, 8, 0.55)"; bctx.lineWidth = 1.8;
+        bctx.beginPath(); bctx.moveTo(startX, oy - 22); bctx.lineTo(mx, oy - 22); bctx.lineTo(cmToPx(opt.imgX), oy + 22 * Math.min(2, opt.mag)); bctx.stroke();
+        bctx.beginPath(); bctx.moveTo(startX, oy + 22); bctx.lineTo(mx, oy + 22); bctx.lineTo(cmToPx(opt.imgX), oy - 22 * Math.min(2, opt.mag)); bctx.stroke();
+      }
+
+      // Draggable Magnifier
+      const magPx = cmToPx(lab.magX);
+      bctx.strokeStyle = "#ea580c"; bctx.lineWidth = 3;
+      bctx.beginPath(); bctx.arc(magPx, 314, 18, 0, Math.PI * 2); bctx.stroke();
+      bctx.fillStyle = "rgba(255, 255, 255, 0.25)"; bctx.fill();
+      bctx.beginPath(); bctx.moveTo(magPx + 13, 327); bctx.lineTo(magPx + 25, 342); bctx.stroke();
+
+      drawScreenView(opt);
+      drawMagnifier();
+    }
+
+    function drawScreenView(opt) {
+      const c = document.getElementById("screenViewCanvas"), s = c.getContext("2d");
+      s.clearRect(0, 0, 215, 145);
+      s.fillStyle = "#0f172a"; s.fillRect(0, 0, 215, 145);
+      const st = document.getElementById("focusStatus");
+
+      if (opt.type === "infinity") {
+        s.fillStyle = "rgba(254, 240, 138, 0.25)"; s.beginPath(); s.arc(107, 72, 60, 0, Math.PI * 2); s.fill();
+        st.textContent = "Blank bright patch (u ≈ f: image at infinity).";
+        return;
+      }
+      if (opt.type === "virtual") {
+        s.fillStyle = "rgba(254, 240, 138, 0.14)"; s.beginPath(); s.arc(107, 72, 65, 0, Math.PI * 2); s.fill();
+        st.textContent = "No real image forms when u < f.";
+        return;
+      }
+      if (opt.type === "norm" && !opt.tiltOk) {
+        st.textContent = "Tilt mirror slightly (~1–2°) so reflected image falls beside the object hole!";
+        return;
+      }
+
+      const blurPx = Math.min(16, opt.blur);
+      s.save();
+      s.filter = `blur(${blurPx.toFixed(1)}px)`;
+      const sc = Math.max(0.35, Math.min(1.8, opt.mag));
+      s.translate(opt.type === "norm" ? 132 : 107, 72);
+      s.scale(sc, -sc);
+      if (opt.type === "dist") {
+        s.fillStyle = "#38bdf8"; s.fillRect(-45, -35, 90, 70);
+        s.fillStyle = "#78350f"; s.fillRect(-4, -30, 8, 32);
+        s.fillStyle = "#16a34a"; s.beginPath(); s.arc(0, 12, 22, 0, Math.PI * 2); s.fill();
+      } else {
+        s.fillStyle = "#fef08a"; s.beginPath(); s.arc(0, 0, 24, 0, Math.PI * 2); s.fill();
+        s.strokeStyle = "#92400e"; s.lineWidth = 2;
+        for (let i = -18; i <= 18; i += 8) {
+          s.beginPath(); s.moveTo(i, -20); s.lineTo(i, 20); s.stroke();
+          s.beginPath(); s.moveTo(-20, i); s.lineTo(20, i); s.stroke();
+        }
+        s.strokeStyle = "#dc2626"; s.lineWidth = 3;
+        s.beginPath(); s.moveTo(0, -12); s.lineTo(0, 12); s.lineTo(-5, 6); s.stroke();
+      }
+      s.restore();
+      st.textContent = opt.defocus < 0.6 ? (lab.apertureStop ? "✨ Razor-sharp focus!" : "Focused (try Aperture Stop for sharper edges!)") : "Blurred — adjust position to focus.";
+    }
+
+    function drawMagnifier() {
+      const c = document.getElementById("magCanvas"), z = c.getContext("2d");
+      z.clearRect(0, 0, 215, 92);
+      const centerCm = lab.magX + lab.parallax * 0.12;
+      const pxPerCm = 34;
+      z.fillStyle = "#0f172a"; z.font = "bold 9px Inter";
+      for (let mm = Math.floor(centerCm - 3) * 10; mm <= Math.ceil(centerCm + 3) * 10; mm++) {
+        const cm = mm / 10;
+        const x = 107 + (cm - centerCm) * pxPerCm;
+        if (x < 2 || x > 213) continue;
+        const maj = mm % 10 === 0, med = mm % 5 === 0;
+        z.beginPath(); z.moveTo(x, 0); z.lineTo(x, maj ? 34 : med ? 24 : 14); z.stroke();
+        if (maj) z.fillText(`${cm.toFixed(0)}`, x - 5, 48);
+      }
+      const drawMark = (posCm, lbl, col) => {
+        const x = 107 + (posCm - lab.magX) * pxPerCm;
+        if (x >= 4 && x <= 210) {
+          z.strokeStyle = col; z.lineWidth = 2.5;
+          z.beginPath(); z.moveTo(x, 0); z.lineTo(x, 66); z.stroke();
+          z.fillStyle = col; z.fillText(lbl, x - 12, 82);
+        }
+      };
+      drawMark(lab.mirrorX, "Mir", "#0284c7");
+      if (lab.benchMode !== "dist") drawMark(lab.objX, "Obj", "#d97706");
+      if (lab.benchMode !== "norm") drawMark(lab.screenX, "Scr", "#059669");
+    }
+
+    function setupBenchPointer() {
+      let drag = null;
+      const toLog = (ev) => {
+        const r = benchCanvas.getBoundingClientRect();
+        return { x: (ev.clientX - r.left) * (860 / r.width), y: (ev.clientY - r.top) * (390 / r.height) };
+      };
+      benchCanvas.addEventListener("pointerdown", (ev) => {
+        const p = toLog(ev);
+        if (p.y > 286 && Math.hypot(p.x - cmToPx(lab.magX), p.y - 314) < 28) drag = "mag";
+        else if (lab.benchMode !== "norm" && Math.abs(p.x - cmToPx(lab.screenX)) < 24) { drag = "screen"; lab.selected = "screen"; }
+        else if (lab.benchMode !== "dist" && Math.abs(p.x - cmToPx(lab.objX)) < 24) { drag = "obj"; lab.selected = "obj"; }
+        else if (Math.abs(p.x - cmToPx(lab.mirrorX)) < 26) { drag = "mirror"; lab.selected = "mirror"; }
+        document.getElementById("selectedChip").textContent = `Selected: ${lab.selected} (use ← / →)`;
+        if (drag) benchCanvas.setPointerCapture(ev.pointerId);
+      });
+      benchCanvas.addEventListener("pointermove", (ev) => {
+        if (!drag) return;
+        const cm = Math.round(pxToCm(toLog(ev).x) * 10) / 10;
+        if (drag === "mag") lab.magX = cm;
+        if (drag === "mirror") lab.mirrorX = Math.max(30, Math.min(96, cm));
+        if (drag === "obj") lab.objX = Math.max(5, Math.min(lab.mirrorX - 3, cm));
+        if (drag === "screen") lab.screenX = Math.max(5, Math.min(lab.mirrorX - 3, cm));
+        drawBench();
+      });
+      benchCanvas.addEventListener("pointerup", () => { if (drag) { drag = null; beep(520, 0.02); } });
+      benchCanvas.addEventListener("keydown", (ev) => {
+        if (ev.key !== "ArrowLeft" && ev.key !== "ArrowRight") return;
+        ev.preventDefault();
+        const d = ev.key === "ArrowRight" ? 0.2 : -0.2;
+        if (lab.selected === "mirror") lab.mirrorX = Math.max(30, Math.min(96, +(lab.mirrorX + d).toFixed(1)));
+        else if (lab.selected === "obj") lab.objX = Math.max(5, Math.min(lab.mirrorX - 3, +(lab.objX + d).toFixed(1)));
+        else lab.screenX = Math.max(5, Math.min(lab.mirrorX - 3, +(lab.screenX + d).toFixed(1)));
+        drawBench();
+      });
+    }
+
+    // =========================================================================
+    // GRAPHS (Method 4 u-v & Method 5 1/u-1/v)
+    // =========================================================================
+    function setupGraphs() {
+      const g4 = document.getElementById("g4Canvas"), c4 = g4.getContext("2d");
+      const draw4 = () => {
+        c4.clearRect(0, 0, 380, 270);
+        c4.strokeStyle = "#e2e8f0"; c4.lineWidth = 1;
+        for (let x = 40; x <= 360; x += 20) { c4.beginPath(); c4.moveTo(x, 15); c4.lineTo(x, 240); c4.stroke(); }
+        for (let y = 15; y <= 240; y += 20) { c4.beginPath(); c4.moveTo(40, y); c4.lineTo(360, y); c4.stroke(); }
+        c4.strokeStyle = "#0f172a"; c4.lineWidth = 2;
+        c4.beginPath(); c4.moveTo(40, 15); c4.lineTo(40, 240); c4.lineTo(360, 240); c4.stroke();
+        c4.fillStyle = "#0f172a"; c4.font = "bold 9px Inter"; c4.fillText("u (cm) →", 315, 260); c4.fillText("v (cm)", 6, 22);
+        const sx = parseFloat(document.getElementById("g4ScaleX").value) || 5, sy = parseFloat(document.getElementById("g4ScaleY").value) || 5;
+        for (let i = 1; i <= 8; i++) c4.fillText(String(i * sx), 40 + i * 40 - 6, 253);
+        for (let j = 1; j <= 5; j++) c4.fillText(String(j * sy), 12, 240 - j * 40 + 3);
+        if (lab.g4Show45) { c4.strokeStyle = "#059669"; c4.setLineDash([5, 4]); c4.beginPath(); c4.moveTo(40, 240); c4.lineTo(265, 15); c4.stroke(); c4.setLineDash([]); }
+        const sorted = [...lab.g4Pts].sort((a, b) => a.x - b.x);
+        if (sorted.length > 1) { c4.strokeStyle = "#0284c7"; c4.lineWidth = 2; c4.beginPath(); c4.moveTo(sorted[0].x, sorted[0].y); sorted.slice(1).forEach((p) => c4.lineTo(p.x, p.y)); c4.stroke(); }
+        lab.g4Pts.forEach((p) => { c4.fillStyle = "#dc2626"; c4.beginPath(); c4.arc(p.x, p.y, 4, 0, Math.PI * 2); c4.fill(); });
+      };
+      g4.addEventListener("pointerdown", (ev) => {
+        const r = g4.getBoundingClientRect();
+        lab.g4Pts.push({ x: (ev.clientX - r.left) * (380 / r.width), y: (ev.clientY - r.top) * (270 / r.height) });
+        draw4();
+      });
+      document.getElementById("g4Clear").addEventListener("click", () => { lab.g4Pts = []; lab.g4Show45 = false; draw4(); });
+      document.querySelectorAll("[data-g4]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-g4]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); if (b.dataset.g4 === "45") { lab.g4Show45 = true; draw4(); }
+      }));
+      ["g4ScaleX", "g4ScaleY"].forEach((id) => document.getElementById(id).addEventListener("input", draw4));
+      draw4();
+
+      const g5 = document.getElementById("g5Canvas"), c5 = g5.getContext("2d");
+      let dragH = -1;
+      const draw5 = () => {
+        c5.clearRect(0, 0, 380, 270);
+        c5.strokeStyle = "#e2e8f0"; c5.lineWidth = 1;
+        for (let x = 40; x <= 360; x += 20) { c5.beginPath(); c5.moveTo(x, 15); c5.lineTo(x, 240); c5.stroke(); }
+        for (let y = 15; y <= 240; y += 20) { c5.beginPath(); c5.moveTo(40, y); c5.lineTo(360, y); c5.stroke(); }
+        c5.strokeStyle = "#0f172a"; c5.lineWidth = 2;
+        c5.beginPath(); c5.moveTo(40, 15); c5.lineTo(40, 240); c5.lineTo(360, 240); c5.stroke();
+        c5.fillStyle = "#0f172a"; c5.font = "bold 9px Inter"; c5.fillText("1/u (cm⁻¹) →", 300, 260); c5.fillText("1/v", 6, 22);
+        const sx = parseFloat(document.getElementById("g5ScaleX").value) || 0.02, sy = parseFloat(document.getElementById("g5ScaleY").value) || 0.02;
+        for (let i = 1; i <= 8; i++) c5.fillText((i * sx).toFixed(2), 40 + i * 40 - 10, 253);
+        for (let j = 1; j <= 5; j++) c5.fillText((j * sy).toFixed(2), 8, 240 - j * 40 + 3);
+        c5.strokeStyle = "#0284c7"; c5.lineWidth = 2;
+        c5.beginPath(); c5.moveTo(lab.g5Line[0].x, lab.g5Line[0].y); c5.lineTo(lab.g5Line[1].x, lab.g5Line[1].y); c5.stroke();
+        lab.g5Line.forEach((h) => { c5.fillStyle = "#0284c7"; c5.beginPath(); c5.arc(h.x, h.y, 5.5, 0, Math.PI * 2); c5.fill(); });
+        lab.g5Pts.forEach((p) => { c5.fillStyle = "#dc2626"; c5.beginPath(); c5.arc(p.x, p.y, 4, 0, Math.PI * 2); c5.fill(); });
+      };
+      const to5 = (ev) => { const r = g5.getBoundingClientRect(); return { x: (ev.clientX - r.left) * (380 / r.width), y: (ev.clientY - r.top) * (270 / r.height) }; };
+      g5.addEventListener("pointerdown", (ev) => {
+        const p = to5(ev);
+        if (lab.g5Tool === "line") dragH = lab.g5Line.findIndex((h) => Math.hypot(h.x - p.x, h.y - p.y) < 16);
+        else lab.g5Pts.push(p);
+        draw5();
+      });
+      g5.addEventListener("pointermove", (ev) => {
+        if (dragH < 0) return;
+        const p = to5(ev);
+        lab.g5Line[dragH] = { x: Math.max(40, Math.min(360, p.x)), y: Math.max(15, Math.min(240, p.y)) };
+        draw5();
+      });
+      g5.addEventListener("pointerup", () => { dragH = -1; });
+      document.getElementById("g5Clear").addEventListener("click", () => { lab.g5Pts = []; draw5(); });
+      document.querySelectorAll("[data-g5]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-g5]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); lab.g5Tool = b.dataset.g5;
+      }));
+      ["g5ScaleX", "g5ScaleY"].forEach((id) => document.getElementById(id).addEventListener("input", draw5));
+      draw5();
+    }
+
+    function showFb(id, type, msg) {
+      const el = document.getElementById(id); el.className = `feedback show ${type}`; el.textContent = msg;
+    }
+
+    function renderSteps() {
+      document.getElementById("stepList").innerHTML = EXPERIMENT_CONFIG.steps.map((s, i) => `
+        <li class="step-item ${i === lab.step ? "active" : ""} ${lab.done.has(i) ? "done" : ""}" onclick="lab.step=${i};renderSteps();">
+          <span class="step-badge">${lab.done.has(i) ? "✓" : i + 1}</span>
+          <span>${s[lab.lang]}</span>
+        </li>`).join("");
+      document.getElementById("progChip").textContent = `${lab.done.size}/${EXPERIMENT_CONFIG.steps.length}`;
+    }
+
+    function init() {
+      let uvRows = "";
+      for (let i = 0; i < 5; i++) {
+        uvRows += `<tr><td>${i + 1}</td><td><input id="u_${i}" type="number" step="0.1"/></td><td><input id="v_${i}" type="number" step="0.1"/></td><td><input id="f3_${i}" type="number" step="0.01"/></td><td><input id="iu_${i}" type="number" step="0.001"/></td><td><input id="iv_${i}" type="number" step="0.001"/></td></tr>`;
+      }
+      document.getElementById("uvBody").innerHTML = uvRows;
+      document.getElementById("vivaBox").innerHTML = EXPERIMENT_CONFIG.viva.map((v, i) => `
+        <div class="viva-q"><div><strong>Q${i + 1}.</strong> ${v.q}</div>
+        ${v.opts.map((o, oi) => `<label><input type="radio" name="viva_${i}" value="${oi}"/> ${o}</label>`).join("")}</div>`).join("");
+
+      renderSteps();
+      setupBenchPointer();
+      setupGraphs();
+      drawBench();
+
+      const setBenchMode = (m) => {
+        lab.benchMode = m;
+        ["modeDistBtn", "modeNormBtn", "modeUVBtn"].forEach((id) => document.getElementById(id).classList.remove("active"));
+        document.getElementById(m === "dist" ? "modeDistBtn" : m === "norm" ? "modeNormBtn" : "modeUVBtn").classList.add("active");
+        drawBench();
+      };
+      document.getElementById("modeDistBtn").addEventListener("click", () => setBenchMode("dist"));
+      document.getElementById("modeNormBtn").addEventListener("click", () => setBenchMode("norm"));
+      document.getElementById("modeUVBtn").addEventListener("click", () => setBenchMode("uv"));
+      document.getElementById("apertureBtn").addEventListener("click", (e) => {
+        lab.apertureStop = !lab.apertureStop;
+        e.target.textContent = `🕳️ Aperture Stop: ${lab.apertureStop ? "ON" : "OFF"}`;
+        e.target.classList.toggle("active", lab.apertureStop);
+        drawBench();
+      });
+      document.getElementById("raysBtn").addEventListener("click", (e) => {
+        lab.showRays = !lab.showRays; e.target.classList.toggle("active", lab.showRays); drawBench();
+      });
+      document.getElementById("tiltRange").addEventListener("input", (e) => {
+        lab.tiltDeg = parseFloat(e.target.value);
+        document.getElementById("tiltLbl").textContent = `${lab.tiltDeg.toFixed(1)}°`;
+        drawBench();
+      });
+      document.getElementById("parallaxRange").addEventListener("input", (e) => { lab.parallax = parseFloat(e.target.value); drawBench(); });
+
+      // Checkers
+      document.getElementById("checkM1Btn").addEventListener("click", () => {
+        const mf = parseFloat(document.getElementById("m1MeanF").value);
+        if (isNaN(mf)) { showFb("fbM1", "warn", "Enter Mean Rough f (cm)."); return; }
+        if (Math.abs(mf - hidden.trueF) > 1.2) { showFb("fbM1", "err", "Rough f differs from sharp distant focus. Measure from Mirror Pole (not edge) and keep Parallax = 0."); return; }
+        lab.done.add(0); lab.done.add(1); renderSteps(); beep(880, 0.06);
+        showFb("fbM1", "ok", "✅ Method 1 verified!");
+      });
+      document.getElementById("checkM2Btn").addEventListener("click", () => {
+        const mf = parseFloat(document.getElementById("m2MeanF").value);
+        if (document.getElementById("qWhyGtF").value !== "real") { showFb("fbM2", "warn", "Select why u must be greater than f."); return; }
+        if (isNaN(mf) || Math.abs(mf - hidden.trueF) > 1.0) { showFb("fbM2", "err", "Check Normal Incidence: tilt mirror ~1.5°, match SAME-SIZE inverted image beside object, then f = R ÷ 2."); return; }
+        lab.done.add(2); lab.done.add(3); renderSteps(); beep(880, 0.06);
+        showFb("fbM2", "ok", "✅ Method 2 (Normal Incidence) verified!");
+      });
+      document.getElementById("checkM3Btn").addEventListener("click", () => {
+        for (let i = 0; i < 5; i++) {
+          const u = parseFloat(document.getElementById(`u_${i}`).value), v = parseFloat(document.getElementById(`v_${i}`).value), f = parseFloat(document.getElementById(`f3_${i}`).value);
+          if ([u, v, f].some(isNaN)) { showFb("fbM3", "warn", `Complete Row ${i + 1}.`); return; }
+          if (Math.abs(f - (u * v) / (u + v)) > 0.35) { showFb("fbM3", "err", `Row ${i + 1}: Check f = uv/(u+v) arithmetic.`); return; }
+        }
+        const mc = parseFloat(document.getElementById("m3MeanCm").value), mm = parseFloat(document.getElementById("m3MeanM").value);
+        if (isNaN(mc) || isNaN(mm) || Math.abs(mm - mc / 100) > 0.005) { showFb("fbM3", "err", "Enter Mean f in both cm and m (m = cm ÷ 100)."); return; }
+        lab.done.add(4); renderSteps(); beep(880, 0.06);
+        showFb("fbM3", "ok", "✅ Method 3 (u–v table) verified!");
+      });
+      document.getElementById("checkM4Btn").addEventListener("click", () => {
+        if (parseFloat(document.getElementById("g4ScaleX").value) !== parseFloat(document.getElementById("g4ScaleY").value)) {
+          showFb("fbM4", "err", "Unequal axis scales! Both u and v axes must use the SAME scale."); return;
+        }
+        const oa = parseFloat(document.getElementById("m4OA").value), ob = parseFloat(document.getElementById("m4OB").value), f4 = parseFloat(document.getElementById("m4F").value);
+        if ([oa, ob, f4].some(isNaN)) { showFb("fbM4", "warn", "Enter OA, OB, and f = (OA + OB)/4."); return; }
+        if (Math.abs(f4 - (oa + ob) / 2) < 0.5) { showFb("fbM4", "err", "Did you forget '/4'? f = (OA + OB) ÷ 4!"); return; }
+        lab.done.add(5); renderSteps(); beep(880, 0.06);
+        showFb("fbM4", "ok", "✅ Method 4 (u–v graph) verified!");
+      });
+      document.getElementById("checkM5Btn").addEventListener("click", () => {
+        if (parseFloat(document.getElementById("g5ScaleX").value) !== parseFloat(document.getElementById("g5ScaleY").value)) {
+          showFb("fbM5", "err", "Use equal scales on both 1/u and 1/v axes!"); return;
+        }
+        const oa = parseFloat(document.getElementById("m5OA").value), ob = parseFloat(document.getElementById("m5OB").value), f5 = parseFloat(document.getElementById("m5F").value);
+        if ([oa, ob, f5].some(isNaN)) { showFb("fbM5", "warn", "Enter intercepts OA, OB and f = 2/(OA + OB)."); return; }
+        if (Math.abs(f5 - 2 / (oa + ob)) > 0.35) { showFb("fbM5", "err", "Check f = 2 ÷ (OA + OB) arithmetic."); return; }
+        lab.done.add(6); renderSteps(); beep(880, 0.06);
+        showFb("fbM5", "ok", "✅ Method 5 (1/u–1/v graph) verified!");
+      });
+      document.getElementById("checkCompBtn").addEventListener("click", () => {
+        const vals = [1, 2, 3, 4, 5].map((i) => parseFloat(document.getElementById(`cmp${i}c`).value));
+        if (vals.some(isNaN)) { showFb("fbComp", "warn", "Fill f (cm) for all five methods."); return; }
+        const mean = vals.reduce((a, b) => a + b, 0) / 5;
+        const spread = Math.max(...vals.map((v) => Math.abs(v - mean) / mean)) * 100;
+        const dev = (Math.abs(mean - hidden.trueF) / hidden.trueF) * 100;
+        if (spread > 5) {
+          showFb("fbComp", "warn", `One method differs by ${spread.toFixed(1)}% (> 5%) from the mean. Do not adjust your data—recheck graph scales, intercepts, or re-measure any off-line row!`);
+          return;
+        }
+        lab.done.add(7); renderSteps(); beep(880, 0.06);
+        showFb("fbComp", "ok", `✅ All 5 methods agree within 5%! Mean f = ${mean.toFixed(2)} cm (${(mean / 100).toFixed(4)} m). Deviation from true f = ${dev.toFixed(1)}%.`);
+      });
+      document.getElementById("checkVivaBtn").addEventListener("click", () => {
+        let sc = 0;
+        EXPERIMENT_CONFIG.viva.forEach((v, i) => {
+          const sel = document.querySelector(`input[name="viva_${i}"]:checked`);
+          if (sel && parseInt(sel.value, 10) === v.ans) sc++;
+        });
+        lab.done.add(8); renderSteps();
+        showFb("fbViva", "ok", `Viva Score: ${sc} / 5`);
+      });
+
+      document.getElementById("newBenchBtn").addEventListener("click", () => {
+        const s = `MIR-${Math.floor(100 + Math.random() * 900)}`;
+        document.getElementById("seedInput").value = s;
+        hidden = EXPERIMENT_CONFIG.generateHiddenState(s);
+        document.getElementById("tTrueR").textContent = `True R = ${hidden.trueR} cm`;
+        document.getElementById("tTrueF").textContent = `True f = ${hidden.trueF} cm`;
+        document.getElementById("tOffset").textContent = `Pole Offset = ${hidden.offsetCm} cm`;
+        drawBench();
+      });
+      document.getElementById("teacherBtn").addEventListener("click", () => {
+        lab.teacherReveal = !lab.teacherReveal;
+        document.getElementById("teacherBar").classList.toggle("hidden", !lab.teacherReveal);
+        document.getElementById("tTrueR").textContent = `True R = ${hidden.trueR} cm`;
+        document.getElementById("tTrueF").textContent = `True f = ${hidden.trueF} cm`;
+        document.getElementById("tOffset").textContent = `Pole Offset = ${hidden.offsetCm} cm`;
+      });
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : cur === "dark" ? "contrast" : "light");
+      });
+      document.getElementById("langBtn").addEventListener("click", (e) => {
+        lab.lang = lab.lang === "en" ? "ml" : "en";
+        e.target.textContent = lab.lang === "en" ? "🌐 ML" : "🌐 EN";
+        document.getElementById("appTitle").textContent = lab.lang === "ml" ? "🪞 അവതല ദർപ്പണം – ഫോക്കസ് ദൂരം (5 രീതികൾ)" : "🪞 Concave Mirror – Focal Length (Five Methods)";
+        renderSteps();
+      });
+      document.getElementById("muteBtn").addEventListener("click", (e) => { lab.muted = !lab.muted; e.target.textContent = lab.muted ? "🔇" : "🔊"; });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.querySelectorAll(".mobile-tabs button").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".mobile-tabs button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const t = b.dataset.mtab;
+        document.getElementById("panelBench").classList.toggle("tab-active", t === "bench");
+        document.getElementById("panelSteps").classList.toggle("tab-active", t === "steps");
+        document.getElementById("panelNb").classList.toggle("tab-active", t === "nb");
+      }));
+    }
+
+    init();
+  </script>
+</body>
+</html>
+

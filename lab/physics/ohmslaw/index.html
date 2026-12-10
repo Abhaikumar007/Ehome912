@@ -1,0 +1,1876 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ohm's Law – Resistance &amp; Resistivity | Kerala Plus Two Physics Virtual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dbe2ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-soft: #e0f2fe;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --bench-top: #d9b88f;
+      --bench-edge: #b98f5e;
+      --font: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #17233a;
+      --border: #263552;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-soft: #0c2d48;
+      --bench-top: #3e2f23;
+      --bench-edge: #2b2017;
+    }
+    [data-contrast="high"] {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #141414;
+      --border: #ffffff;
+      --text: #ffffff;
+      --muted: #e5e7eb;
+      --primary: #fde047;
+      --primary-soft: #262626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.45rem 0.85rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 0.5rem; flex-wrap: wrap; z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 0.5rem; }
+    .brand h1 { font-size: 0.94rem; font-weight: 700; line-height: 1.2; }
+    .sub-pill {
+      font-size: 0.67rem; font-weight: 700; padding: 0.13rem 0.48rem;
+      border-radius: 999px; background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .top-actions { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    select, input, textarea {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.32rem 0.48rem; font-family: inherit; font-size: 0.77rem;
+    }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 7px; padding: 0.32rem 0.6rem; font-size: 0.75rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.28rem; font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-contrast="high"] .btn-primary { color: #000; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-danger { background: #fee2e2; color: var(--danger); border-color: #fecaca; }
+    .btn-sm { padding: 0.24rem 0.46rem; font-size: 0.71rem; }
+    .btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    .progress-strip {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.3rem 0.85rem; display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; font-size: 0.73rem;
+    }
+    .prog-track { flex: 1; min-width: 110px; height: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 9%; background: var(--primary); transition: width 0.25s; }
+    .timer-badge { font-weight: 700; color: var(--warn); }
+
+    .mobile-tabs { display: none; background: var(--surface); border-bottom: 1px solid var(--border); padding: 0.35rem 0.5rem; gap: 0.4rem; }
+    .mobile-tabs button { flex: 1; justify-content: center; }
+
+    .workspace { flex: 1; display: grid; grid-template-columns: 265px 1fr; min-height: 0; }
+    .panel {
+      background: var(--surface); border-right: 1px solid var(--border);
+      overflow-y: auto; padding: 0.72rem; display: flex; flex-direction: column; gap: 0.7rem;
+    }
+    .main-col { display: flex; flex-direction: column; overflow-y: auto; min-height: 0; }
+    .panel-right {
+      border-right: none; border-top: 2px solid var(--border); overflow-y: visible;
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(335px, 1fr));
+      align-items: start; gap: 0.75rem; padding: 0.9rem 1rem 1.5rem;
+    }
+    .panel-right > h2 { grid-column: 1 / -1; }
+    .panel h2 { font-size: 0.86rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    .step-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.52rem 0.62rem; font-size: 0.76rem; line-height: 1.4; cursor: pointer;
+    }
+    .step-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .step-card.done { border-left: 4px solid var(--success); }
+    .step-title { font-weight: 700; margin-bottom: 0.18rem; display: flex; justify-content: space-between; }
+    .hint-box {
+      background: #fef9c3; color: #713f12; border: 1px solid #fde047;
+      border-radius: 8px; padding: 0.48rem 0.6rem; font-size: 0.73rem; line-height: 1.4;
+    }
+
+    .bench-area {
+      position: relative; display: flex; flex-direction: column;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bench-top) 62%, var(--bench-edge) 100%);
+      overflow: hidden; height: calc(100dvh - 88px); min-height: 500px; flex-shrink: 0;
+    }
+    .bench-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.4rem 0.6rem;
+      background: rgba(255,255,255,0.8); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border); z-index: 15; align-items: center;
+    }
+    [data-theme="dark"] .bench-toolbar { background: rgba(17,27,46,0.84); }
+    .bench-canvas-wrap {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 0.25rem; min-height: 0; overflow: hidden;
+    }
+    #benchCanvas {
+      width: auto; height: auto; max-width: 100%; max-height: 100%;
+      aspect-ratio: 900 / 540; object-fit: contain;
+      touch-action: none; cursor: crosshair; border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+    .bench-controls {
+      background: var(--surface); border-top: 1px solid var(--border);
+      padding: 0.38rem 0.65rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+    .status-chip {
+      font-size: 0.71rem; font-weight: 600; padding: 0.22rem 0.5rem;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; white-space: nowrap;
+    }
+
+    .teacher-bar {
+      background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca;
+      padding: 0.36rem 0.85rem; font-size: 0.74rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0.85rem;
+    }
+    .hidden { display: none !important; }
+
+    .nb-section {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem; display: flex; flex-direction: column; gap: 0.42rem;
+    }
+    .nb-section h3 { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
+    .nb-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.74rem; }
+    .nb-row input, .nb-row select { width: 118px; }
+    table.nb-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+    table.nb-table th, table.nb-table td { border: 1px solid var(--border); padding: 0.22rem; text-align: center; }
+    table.nb-table th { background: var(--surface); font-weight: 700; }
+    table.nb-table input { width: 100%; min-width: 46px; padding: 0.18rem; font-size: 0.71rem; text-align: center; }
+
+    .feedback { font-size: 0.73rem; line-height: 1.4; padding: 0.36rem 0.5rem; border-radius: 7px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    /* METER INSPECTOR MODAL / OVERLAY */
+    .inspector-card {
+      position: fixed; bottom: 56px; left: 280px; width: 320px; max-width: calc(100vw - 24px);
+      background: var(--surface); border: 2px solid var(--primary); border-radius: 12px;
+      box-shadow: 0 14px 36px rgba(15, 23, 42, 0.25); padding: 0.65rem; z-index: 65;
+      display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    #meterZoomCanvas { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--border); background: #fff; }
+
+    /* GRAPH & CIRCUIT DIAGRAM CANVASES */
+    #graphCanvas { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; touch-action: none; cursor: crosshair; }
+    #diagCanvas { width: 100%; max-width: 440px; height: auto; border: 1px solid var(--border); border-radius: 8px; background: #fff; touch-action: none; cursor: pointer; }
+
+    .viva-q { border-top: 1px dashed var(--border); padding-top: 0.42rem; font-size: 0.73rem; }
+    .viva-q label { display: flex; gap: 0.35rem; align-items: flex-start; margin-top: 0.2rem; cursor: pointer; }
+
+    @media (max-width: 1080px) {
+      body { height: auto; min-height: 100dvh; overflow: auto; }
+      .mobile-tabs { display: flex; }
+      .workspace { grid-template-columns: 1fr; }
+      .main-col { display: contents; }
+      .panel, .bench-area { display: none; }
+      .panel.tab-active, .bench-area.tab-active { display: flex; }
+      .panel-right.tab-active { display: flex; flex-direction: column; border-top: none; }
+      .bench-area { height: auto; min-height: 460px; }
+      .panel { border: none; max-height: none; }
+      .inspector-card { left: 12px; bottom: 12px; }
+    }
+
+    @media print {
+      .topbar, .progress-strip, .mobile-tabs, .panel-left, .bench-area, .bench-controls, .inspector-card, .no-print { display: none !important; }
+      .workspace, .main-col { display: block; overflow: visible; }
+      .panel-right { display: block !important; border: none; width: 100%; padding: 0; }
+      body { background: #fff; color: #000; height: auto; overflow: visible; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span style="font-size:1.3rem;">⚡</span>
+      <div>
+        <h1 id="appTitle">Ohm's Law – Resistance &amp; Resistivity</h1>
+        <span class="sub-pill" id="appSubtitle">Kerala Plus Two Physics Virtual Lab</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <label style="font-size:0.72rem;display:flex;align-items:center;gap:0.25rem;">
+        <span>Seed:</span>
+        <input id="seedInput" type="text" style="width:76px;" title="Shared wire seed (e.g. with Screw Gauge)" />
+      </label>
+      <select id="modeSelect" aria-label="Lab Mode">
+        <option value="learn">Learn Mode</option>
+        <option value="practice">Practice Mode</option>
+        <option value="exam">Exam Mode</option>
+      </select>
+      <button id="langBtn" class="btn" type="button">EN / ML</button>
+      <button id="themeBtn" class="btn" type="button" aria-label="Toggle Theme">🌓</button>
+      <button id="contrastBtn" class="btn" type="button" aria-label="High Contrast">👁️</button>
+      <button id="muteBtn" class="btn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button id="teacherBtn" class="btn" type="button" aria-label="Teacher Reveal">👩‍🏫</button>
+      <button id="newBenchBtn" class="btn btn-primary" type="button">🔄 New Bench</button>
+    </div>
+  </header>
+
+  <div id="teacherBar" class="teacher-bar hidden"></div>
+
+  <div class="progress-strip">
+    <span id="progLabel">Step 1 / 11</span>
+    <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    <span id="examTimer" class="timer-badge hidden">⏱ 00:00</span>
+    <span id="examScoreBadge" class="sub-pill hidden">Score: 0 / 10</span>
+    <button id="printBtn" class="btn btn-sm" type="button">🖨️ Print / Save Report</button>
+  </div>
+
+  <div class="mobile-tabs">
+    <button class="btn active" data-tab="bench" type="button">🔌 Bench</button>
+    <button class="btn" data-tab="steps" type="button">📋 Steps</button>
+    <button class="btn" data-tab="notebook" type="button">📓 Notebook &amp; Graph</button>
+  </div>
+
+  <main class="workspace">
+    <!-- LEFT: 11 GUIDED STEPS -->
+    <aside class="panel panel-left" id="panelSteps" aria-label="Guided Steps">
+      <h2><span id="stepsHeading">Guided Workflow</span></h2>
+      <div id="stepsList"></div>
+      <div id="activeHint" class="hint-box"></div>
+    </aside>
+
+    <!-- RIGHT COLUMN: FULL-WIDTH BENCH + LAB NOTEBOOK BELOW -->
+    <div class="main-col">
+      <section class="bench-area tab-active" id="panelBench" aria-label="Circuit Lab Bench">
+        <div class="bench-toolbar">
+          <button id="keyBtn" class="btn btn-sm" type="button">🔌 Key: OPEN</button>
+          <label style="font-size:0.72rem;display:flex;align-items:center;gap:0.25rem;">
+            <span>Battery (V):</span>
+            <input id="batKnobRange" type="range" min="0" max="12" step="2" value="2" style="width:76px;padding:0;" aria-label="Battery Eliminator Voltage" />
+            <strong id="batVoltLbl">2 V</strong>
+          </label>
+          <label style="font-size:0.72rem;display:flex;align-items:center;gap:0.25rem;">
+            <span>Rheostat:</span>
+            <input id="rhRange" type="range" min="0" max="100" step="1" value="100" style="width:82px;padding:0;" aria-label="Rheostat Slider" />
+          </label>
+          <button id="inspectAmmBtn" class="btn btn-sm" type="button">🔍 Read Ammeter</button>
+          <button id="inspectVoltBtn" class="btn btn-sm" type="button">🔍 Read Voltmeter</button>
+          <button id="refCircBtn" class="btn btn-sm btn-primary" type="button">📖 Circuit Diagram</button>
+          <button id="checkWiringBtn" class="btn btn-sm btn-ok" type="button">✅ Check My Wiring</button>
+          <button id="threadBtn" class="btn btn-sm" type="button">🧵 Thread Length</button>
+          <button id="clearWiresBtn" class="btn btn-sm btn-danger" type="button">✂️ Clear Wires</button>
+          <button id="undoWireBtn" class="btn btn-sm" type="button">↩️ Undo Wire</button>
+        </div>
+
+        <div class="bench-canvas-wrap">
+          <canvas id="benchCanvas" width="900" height="540" tabindex="0" aria-label="Interactive Circuit Bench"></canvas>
+          <div id="refCircuitCard" class="hidden" style="position:absolute;top:12px;right:12px;width:300px;background:rgba(255,255,255,0.96);color:#0f172a;border:1.5px solid #0369a1;border-radius:12px;padding:0.6rem;box-shadow:0 12px 30px rgba(15,23,42,0.22);z-index:25;font-size:0.71rem;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+              <strong style="color:#0369a1;">📖 Ohm's Law Circuit Diagram</strong>
+              <button id="closeRefCircBtn" class="btn btn-sm" type="button" style="padding:0.1rem 0.4rem;">✕</button>
+            </div>
+            <svg viewBox="0 0 280 155" width="100%" height="142" style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px;display:block;">
+              <!-- Main loop: Battery(top-left) -> Key -> Ammeter -> Wire -> Rheostat -> Battery -->
+              <polyline points="40,35 90,35" stroke="#dc2626" stroke-width="2" fill="none"/>
+              <polyline points="118,35 165,35" stroke="#0f172a" stroke-width="2" fill="none"/>
+              <polyline points="195,35 245,35 245,75" stroke="#0f172a" stroke-width="2" fill="none"/>
+              <polyline points="245,105 245,132 175,132" stroke="#2563eb" stroke-width="2" fill="none"/>
+              <polyline points="115,132 40,132 40,35" stroke="#0f172a" stroke-width="2" fill="none"/>
+              <!-- Battery symbol -->
+              <rect x="26" y="72" width="28" height="22" fill="#f8fafc"/>
+              <line x1="28" y1="78" x2="52" y2="78" stroke="#dc2626" stroke-width="2.5"/>
+              <line x1="34" y1="88" x2="46" y2="88" stroke="#0f172a" stroke-width="3.5"/>
+              <text x="16" y="74" font-size="9" font-weight="700" fill="#dc2626">+</text>
+              <text x="16" y="95" font-size="9" font-weight="700" fill="#0f172a">−</text>
+              <text x="8" y="108" font-size="8" font-weight="700" fill="#0f172a">Bat</text>
+              <!-- Key symbol -->
+              <circle cx="94" cy="35" r="3" fill="#0f172a"/><circle cx="114" cy="35" r="3" fill="#0f172a"/>
+              <text x="98" y="25" font-size="8" font-weight="700" fill="#0f172a">Key</text>
+              <text x="101" y="38" font-size="9" font-weight="700" fill="#059669">•</text>
+              <!-- Ammeter symbol -->
+              <circle cx="180" cy="35" r="14" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="176" y="39" font-size="11" font-weight="700" fill="#0f172a">A</text>
+              <text x="160" y="25" font-size="8" font-weight="700" fill="#dc2626">+</text>
+              <text x="196" y="25" font-size="8" font-weight="700" fill="#0f172a">−</text>
+              <!-- Nichrome Wire (R) -->
+              <polyline points="245,75 239,79 251,85 239,91 251,97 245,105" stroke="#b45309" stroke-width="2" fill="none"/>
+              <text x="255" y="92" font-size="8" font-weight="700" fill="#92400e">R</text>
+              <!-- Voltmeter in parallel across R -->
+              <polyline points="245,65 200,65 200,76" stroke="#dc2626" stroke-width="1.6" fill="none"/>
+              <polyline points="200,104 200,115 245,115" stroke="#0f172a" stroke-width="1.6" fill="none"/>
+              <circle cx="200" cy="90" r="13" fill="#fff" stroke="#0f172a" stroke-width="1.8"/>
+              <text x="196" y="94" font-size="10" font-weight="700" fill="#0f172a">V</text>
+              <text x="206" y="74" font-size="8" font-weight="700" fill="#dc2626">+</text>
+              <text x="206" y="113" font-size="8" font-weight="700" fill="#0f172a">−</text>
+              <!-- Rheostat -->
+              <rect x="115" y="124" width="60" height="14" fill="#e2e8f0" stroke="#334155" stroke-width="1.5"/>
+              <polyline points="120,131 126,126 132,136 138,126 144,136 150,126 156,136 162,126 168,131" stroke="#475569" stroke-width="1.3" fill="none"/>
+              <line x1="145" y1="112" x2="145" y2="124" stroke="#dc2626" stroke-width="2"/>
+              <polygon points="145,125 141,119 149,119" fill="#dc2626"/>
+              <text x="131" y="149" font-size="8" font-weight="700" fill="#0f172a">Rheostat</text>
+            </svg>
+            <div style="margin-top:0.35rem;line-height:1.4;color:#334155;">
+              <strong>Wire connections (Nichrome Wire fixed across V+ &amp; V−):</strong><br/>
+              1. <code>Bat +</code> → <code>A +</code> → <code>A −</code> → <code>V +</code><br/>
+              2. <code>V −</code> → <code>Rh Top</code> → <code>Rh L1</code> → <code>Key B</code> → <code>Key A</code> → <code>Bat −</code>
+            </div>
+          </div>
+          <div id="wiringToast" class="hidden" style="position:absolute;bottom:10px;left:12px;right:12px;background:rgba(15,23,42,0.92);color:#f8fafc;border-radius:10px;padding:0.5rem 0.75rem;font-size:0.76rem;font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;z-index:24;box-shadow:0 8px 24px rgba(15,23,42,0.28);">
+            <span id="wiringToastMsg"></span>
+            <button id="closeWiringToast" class="btn btn-sm" type="button" style="padding:0.1rem 0.45rem;">✕</button>
+          </div>
+        </div>
+
+        <div class="bench-controls">
+          <div class="ctrl-group">
+            <span id="circuitChip" class="status-chip">Circuit: Incomplete</span>
+            <span id="liveReadoutChip" class="status-chip" style="color:var(--primary);">I = 0.00 A | V = 0.00 V</span>
+            <span id="tidyChip" class="status-chip">Tidy: —</span>
+            <span id="tempChip" class="status-chip">Wire: 25°C</span>
+          </div>
+          <div class="ctrl-group">
+            <button id="replaceMeterBtn" class="btn btn-sm hidden btn-danger" type="button">🆕 Replace Burned Meter</button>
+            <button id="resetTripBtn" class="btn btn-sm hidden btn-danger" type="button">⚡ Reset Supply Trip</button>
+            <span id="tipChip" class="status-chip">Tip: Drag terminal → terminal to wire; click loose screws to tighten</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB NOTEBOOK & INTERACTIVE GRAPH -->
+      <aside class="panel panel-right" id="panelNotebook" aria-label="Lab Notebook">
+        <h2><span id="nbHeading">📓 Lab Notebook &amp; V–I Graph (Fill Manually)</span></h2>
+
+        <div class="nb-section">
+          <h3>1. Aim, Apparatus &amp; Circuit Diagram</h3>
+          <div style="font-size:0.72rem;line-height:1.4;">
+            <strong>Aim:</strong> <span id="txtAim">To determine the resistance and resistivity of a given nichrome wire using Ohm's law.</span><br/>
+            <strong>Formula:</strong> <code>V = IR</code>, <code>ρ = R π r² / L</code>
+          </div>
+          <canvas id="diagCanvas" width="420" height="190" aria-label="Circuit Diagram Builder"></canvas>
+          <div style="display:flex;gap:0.3rem;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm" id="diagClearBtn" type="button">Clear Diagram</button>
+            <button class="btn btn-sm btn-primary" id="checkDiagBtn" type="button">Check Diagram &amp; Circuit</button>
+          </div>
+          <div id="fbDiag" class="feedback"></div>
+        </div>
+
+        <div class="nb-section">
+          <h3>2. Meter Least Count &amp; Zero Error</h3>
+          <div class="nb-row"><span>Ammeter Range / Divs:</span><span>0–1 A (50 div)</span></div>
+          <div class="nb-row"><span>Ammeter LC (A):</span><input id="nbAmmLC" type="number" step="0.001" placeholder="0.02" /></div>
+          <div class="nb-row"><span>Ammeter ZE (div):</span><input id="nbAmmZE" type="number" step="1" placeholder="e.g. +1 or -1" /></div>
+          <div class="nb-row"><span>Voltmeter Range / Divs:</span><span>0–3 V (60 div)</span></div>
+          <div class="nb-row"><span>Voltmeter LC (V):</span><input id="nbVoltLC" type="number" step="0.001" placeholder="0.05" /></div>
+          <div class="nb-row"><span>Voltmeter ZE (div):</span><input id="nbVoltZE" type="number" step="1" placeholder="e.g. +1 or -1" /></div>
+          <button class="btn btn-sm btn-primary no-print" id="checkMetersBtn" type="button">Check Meters</button>
+          <details class="no-print" style="margin-top:0.25rem;background:var(--surface);border:1px solid var(--border);border-radius:8px;padding:0.45rem 0.6rem;font-size:0.71rem;line-height:1.45;">
+            <summary style="cursor:pointer;font-weight:700;color:var(--primary);">❓ How to calculate Least Count (LC) &amp; Zero Error (ZE)</summary>
+            <div style="margin-top:0.35rem;">
+              <strong>1. Least Count (LC)</strong> = value of 1 smallest division:<br/>
+              <code>LC = Range ÷ Total Divisions</code> (or <code>1st big mark ÷ small ticks between 0 and that mark</code>)<br/>
+              • <strong>Ammeter (0–1 A, 50 div):</strong> <code>1 A ÷ 50 = 0.02 A</code> (or <code>0.2 A ÷ 10 ticks = 0.02 A</code>)<br/>
+              • <strong>Voltmeter (0–3 V, 60 div):</strong> <code>3 V ÷ 60 = 0.05 V</code> (or <code>0.5 V ÷ 10 ticks = 0.05 V</code>)<br/>
+              <strong>2. Zero Error (ZE in div):</strong><br/>
+              With <strong>Plug Key OUT</strong> (0 current), open <strong>🔍 Read Ammeter / Voltmeter</strong> and count how many small ticks the needle is away from <code>0</code> (<code>−</code> if left of 0, <code>+</code> if right of 0). Or use <code>🪛 −1 / +1</code> to align it to <code>0</code>!
+            </div>
+          </details>
+          <div id="fbMeters" class="feedback"></div>
+        </div>
+
+        <div class="nb-section">
+          <h3>3. Observation Table (6 Readings)</h3>
+          <table class="nb-table">
+            <thead>
+              <tr><th>S.No</th><th>I (A)</th><th>V (V)</th><th>R = V/I (Ω)</th></tr>
+            </thead>
+            <tbody id="obsBody"></tbody>
+          </table>
+          <div class="nb-row"><span>Mean R (Ω):</span><input id="nbMeanR" type="number" step="0.01" placeholder="Ω" /></div>
+          <button class="btn btn-sm btn-primary no-print" id="checkTableBtn" type="button">Check Readings &amp; Mean R</button>
+          <div id="fbTable" class="feedback"></div>
+        </div>
+
+        <div class="nb-section">
+          <h3>4. Interactive V–I Graph Paper</h3>
+          <div class="nb-row"><span>X-axis (1 big div = ? A):</span><input id="gScaleX" type="number" step="0.05" value="0.1" /></div>
+          <div class="nb-row"><span>Y-axis (1 big div = ? V):</span><input id="gScaleY" type="number" step="0.1" value="0.5" /></div>
+          <div style="display:flex;gap:0.25rem;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm active" data-gtool="plot" type="button">📍 Plot Points</button>
+            <button class="btn btn-sm" data-gtool="line" type="button">📏 Best-Fit Line</button>
+            <button class="btn btn-sm" data-gtool="tri" type="button">📐 Triangle ABC</button>
+            <button class="btn btn-sm" id="gClearBtn" type="button">Clear</button>
+          </div>
+          <canvas id="graphCanvas" width="420" height="320" aria-label="Interactive V-I Graph"></canvas>
+          <div class="nb-row"><span>Graph Slope R = BC/AB (Ω):</span><input id="nbSlopeR" type="number" step="0.01" placeholder="Ω" /></div>
+          <button class="btn btn-sm btn-primary no-print" id="checkGraphBtn" type="button">Check Graph &amp; Slope</button>
+          <div id="fbGraph" class="feedback"></div>
+        </div>
+
+        <div class="nb-section">
+          <h3>5. Resistivity ρ = Rπr²/L &amp; Result</h3>
+          <div class="nb-row"><span>Wire Diameter d (mm):</span><input id="nbDiamMm" type="number" step="0.001" placeholder="from Screw Gauge" /></div>
+          <div class="nb-row"><span>Radius r (m):</span><input id="nbRadM" type="number" step="any" placeholder="e.g. 0.00025" /></div>
+          <div class="nb-row"><span>Wire Length L (m):</span><input id="nbLenM" type="number" step="0.01" placeholder="from Thread" /></div>
+          <div class="nb-row"><span>Resistivity ρ (Ω·m):</span><input id="nbRho" type="number" step="any" placeholder="e.g. 1.1e-6" /></div>
+          <button class="btn btn-sm btn-success no-print" id="checkFinalBtn" type="button">Submit &amp; Check Result</button>
+          <div id="fbFinal" class="feedback"></div>
+        </div>
+
+        <div class="nb-section">
+          <h3>6. Precautions &amp; Viva (5 Questions)</h3>
+          <div style="font-size:0.71rem;display:flex;flex-direction:column;gap:0.22rem;" id="precList">
+            <label><input type="checkbox" value="key" /> Remove key immediately after each reading to prevent heating of wire.</label>
+            <label><input type="checkbox" value="tight" /> Ensure all terminal connections are tight and neat.</label>
+            <label><input type="checkbox" value="ze" /> Correct ammeter and voltmeter readings for zero error and parallax.</label>
+            <label><input type="checkbox" value="rh" /> Start with rheostat at maximum resistance before closing the key.</label>
+          </div>
+          <div id="vivaBox"></div>
+          <button class="btn btn-sm btn-primary no-print" id="checkVivaBtn" type="button">Check Precautions &amp; Viva</button>
+          <div id="fbViva" class="feedback"></div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- ZOOMED METER INSPECTOR (Zero-Adjust Screw + Parallax Mirror + Range) -->
+  <div id="meterInspector" class="inspector-card hidden" role="dialog" aria-label="Analog Meter Zoom">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:0.78rem;font-weight:700;">
+      <span id="inspTitle">Ammeter Scale</span>
+      <button id="inspCloseBtn" class="btn btn-sm" type="button">×</button>
+    </div>
+    <canvas id="meterZoomCanvas" width="300" height="175"></canvas>
+    <div id="inspHelp" style="font-size:0.69rem;line-height:1.35;background:var(--surface-2);border:1px solid var(--border);border-radius:6px;padding:0.35rem 0.45rem;color:var(--text);"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:0.3rem;font-size:0.72rem;flex-wrap:wrap;">
+      <label>Eye Parallax: <input id="meterParallax" type="range" min="-2" max="2" step="0.5" value="0" style="width:70px;padding:0;" /></label>
+      <button id="zeroAdjMinus" class="btn btn-sm" type="button">🪛 −1</button>
+      <button id="zeroAdjPlus" class="btn btn-sm" type="button">🪛 +1</button>
+      <select id="meterRangeSel" aria-label="Meter Range"></select>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EXPERIMENT CONFIG + DETERMINISTIC SHARED BENCH SEED
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) {
+        h ^= str.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    const EXPERIMENT_CONFIG = {
+      id: "ohms-law-resistivity",
+      generateHiddenState(seedStr) {
+        const rng = mulberry32(hashSeed(seedStr));
+        const rho = +(1.05e-6 + rng() * 0.12e-6).toFixed(8); // ~1.05 - 1.17e-6 Ohm.m
+        const diamMm = +(0.38 + rng() * 0.24).toFixed(3); // 0.38 - 0.62 mm
+        const lengthM = +(0.35 + rng() * 0.45).toFixed(2); // 0.35 - 0.80 m
+        const rM = (diamMm / 2) * 1e-3;
+        const trueR = +(rho * lengthM / (Math.PI * rM * rM)).toFixed(3);
+        const ammZE = Math.floor(rng() * 5) - 2; // -2..+2 div
+        const voltZE = Math.floor(rng() * 5) - 2;
+        return { seedStr, rho, diamMm, lengthM, trueR, ammZE, voltZE };
+      },
+      steps: {
+        en: [
+          { t: "1. Apparatus & LC", d: "Inspect Ammeter (0–1 A, 50 div) & Voltmeter (0–3 V, 60 div). Compute LC = Range ÷ Divisions." },
+          { t: "2. Circuit Diagram", d: "Build the standard Ohm's law circuit diagram in the Notebook (Cell, Key, Ammeter in series, Voltmeter in parallel, Rheostat)." },
+          { t: "3. Zero Error & Rheostat", d: "Click 'Read Ammeter' / 'Read Voltmeter' to check zero error (adjust screw if desired) & slide Rheostat to Max." },
+          { t: "4. Wire the Bench", d: "Drag wires from terminal to terminal on the bench. Click loose terminals to tighten. Insert the Key last!" },
+          { t: "5. Take 6 Readings", d: "Set Battery to 2 V, close Key, vary Rheostat for 6 readings, and read both meters (align parallax!)." },
+          { t: "6. Remove Key", d: "Open the Key after your readings so the nichrome wire doesn't heat up and drift R." },
+          { t: "7. Compute R = V/I", d: "Calculate R for all 6 trials and Mean R in your notebook." },
+          { t: "8. Plot V–I Graph", d: "Choose sensible axis scales, plot points, draw Best-Fit Line, and mark Triangle ABC." },
+          { t: "9. Graph Slope", d: "Compute Slope R = BC / AB and compare with Mean R." },
+          { t: "10. Resistivity ρ", d: "Use Thread Length to measure L, enter diameter d (or from Screw Gauge), and compute ρ = Rπr²/L." },
+          { t: "11. Result & Viva", d: "Check precautions and answer the 5 viva questions." }
+        ],
+        ml: [
+          { t: "1. ഉപകരണങ്ങളും LC-യും", d: "അമ്മീറ്റർ (0–1 A, 50 div), വോൾട്ട്മീറ്റർ (0–3 V, 60 div) എന്നിവയുടെ Least Count കണ്ടെത്തുക." },
+          { t: "2. സർക്യൂട്ട് ഡയഗ്രം", d: "നോട്ട്ബുക്കിൽ ഓം നിയമ സർക്യൂട്ട് ഡയഗ്രം പൂർത്തിയാക്കുക." },
+          { t: "3. സീറോ എററും റിയോസ്റ്റാറ്റും", d: "മീറ്ററുകളുടെ സീറോ എറർ പരിശോധിച്ച് റിയോസ്റ്റാറ്റ് പരമാവധി പ്രതിരോധത്തിൽ വെക്കുക." },
+          { t: "4. ബെഞ്ചിൽ വയറിംഗ്", d: "ടെർമിനലുകൾ തമ്മിൽ വയർ ഘടിപ്പിച്ച് അയഞ്ഞ സ്ക്രൂകൾ മുറുക്കുക. അവസാനം കീ ഇടുക." },
+          { t: "5. 6 റീഡിംഗുകൾ എടുക്കുക", d: "ബാറ്ററി 2 V ആക്കി റിയോസ്റ്റാറ്റ് മാറ്റി 6 I, V റീഡിംഗുകൾ രേഖപ്പെടുത്തുക." },
+          { t: "6. കീ മാറ്റുക", d: "വയർ ചൂടാകാതിരിക്കാൻ റീഡിംഗിന് ശേഷം കീ തുറക്കുക." },
+          { t: "7. R = V/I കാണുക", d: "6 റീഡിംഗുകളിൽ നിന്നും R-ഉം ശരാശരി R-ഉം കണക്കാക്കുക." },
+          { t: "8. V–I ഗ്രാഫ് വരയ്ക്കുക", d: "അനുയോജ്യമായ സ്കെയിൽ തിരഞ്ഞെടുത്ത് പോയിന്റുകൾ പ്ലോട്ട് ചെയ്ത് ബെസ്റ്റ്-ഫിറ്റ് ലൈൻ വരയ്ക്കുക." },
+          { t: "9. ഗ്രാഫ് സ്ലോപ്പ്", d: "ത്രികോണം ABC വഴി Slope R = BC/AB കണ്ടെത്തുക." },
+          { t: "10. റസിസ്റ്റിവിറ്റി ρ", d: "നീളം L-ഉം വ്യാസം d-യും ഉപയോഗിച്ച് ρ = Rπr²/L കാണുക." },
+          { t: "11. ഫലവും വൈവയും", d: "മുൻകരുതലുകളും 5 വൈവ ചോദ്യങ്ങളും പൂർത്തിയാക്കുക." }
+        ]
+      },
+      viva: [
+        { q: "How should an ammeter and voltmeter be connected in an Ohm's law circuit?", opts: ["Both in series", "Ammeter in series, Voltmeter in parallel across the wire", "Both in parallel", "Ammeter in parallel, Voltmeter in series"], ans: 1 },
+        { q: "Why should the plug key be removed between readings?", opts: ["To save battery", "To prevent Joule heating which increases wire resistance", "To reduce zero error", "To increase current"], ans: 1 },
+        { q: "In a V–I graph (V on Y-axis, I on X-axis), what does the slope represent?", opts: ["Conductance (1/R)", "Resistance (R)", "Resistivity (ρ)", "Power"], ans: 1 },
+        { q: "If a voltmeter is accidentally connected in series, the ammeter reads:", opts: ["Very high current", "Almost zero current", "Half the supply", "Negative current"], ans: 1 },
+        { q: "Does resistivity ρ of nichrome depend on the length or radius of the wire?", opts: ["Yes, proportional to L", "Yes, inversely proportional to r²", "No, it is a material property (at constant temperature)", "Only on voltage"], ans: 2 }
+      ]
+    };
+
+    // =========================================================================
+    // WEB AUDIO (Subtle Hum, Clicks, Sparks)
+    // =========================================================================
+    class CircuitAudio {
+      constructor() { this.ctx = null; this.muted = false; this.humOsc = null; this.humGain = null; }
+      ensure() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        return this.ctx;
+      }
+      updateHum(currentA, active) {
+        if (this.muted || !active || Math.abs(currentA) < 0.01) {
+          if (this.humGain && this.ctx) this.humGain.gain.setTargetAtTime(0, this.ctx.currentTime, 0.06);
+          return;
+        }
+        if (!this.ctx) return; // start hum once user has interacted
+        if (!this.humOsc) {
+          this.humOsc = this.ctx.createOscillator();
+          this.humGain = this.ctx.createGain();
+          this.humOsc.type = "sine";
+          this.humOsc.frequency.value = 100;
+          this.humGain.gain.value = 0;
+          this.humOsc.connect(this.humGain).connect(this.ctx.destination);
+          this.humOsc.start();
+        }
+        const mag = Math.min(1, Math.abs(currentA) / 2.5);
+        this.humOsc.frequency.setTargetAtTime(95 + mag * 75, this.ctx.currentTime, 0.08);
+        this.humGain.gain.setTargetAtTime(0.012 + mag * 0.025, this.ctx.currentTime, 0.08);
+      }
+      click(freq = 640) {
+        const ctx = this.ensure(); if (!ctx) return;
+        const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "triangle"; o.frequency.setValueAtTime(freq, t);
+        o.frequency.exponentialRampToValueAtTime(180, t + 0.03);
+        g.gain.setValueAtTime(0.07, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.04);
+      }
+      spark() {
+        const ctx = this.ensure(); if (!ctx) return;
+        const t = ctx.currentTime, o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = "sawtooth"; o.frequency.setValueAtTime(150, t);
+        g.gain.setValueAtTime(0.12, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25);
+        o.connect(g).connect(ctx.destination); o.start(t); o.stop(t + 0.26);
+      }
+      chime() {
+        const ctx = this.ensure(); if (!ctx) return;
+        const t = ctx.currentTime;
+        [523, 659, 784].forEach((f, i) => {
+          const o = ctx.createOscillator(), g = ctx.createGain();
+          o.frequency.setValueAtTime(f, t + i * 0.07);
+          g.gain.setValueAtTime(0.06, t + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.07 + 0.22);
+          o.connect(g).connect(ctx.destination); o.start(t + i * 0.07); o.stop(t + i * 0.07 + 0.24);
+        });
+      }
+    }
+    const audio = new CircuitAudio();
+
+    // =========================================================================
+    // BENCH TERMINALS, STATE & REAL NODAL CIRCUIT SOLVER
+    // =========================================================================
+    const TERMINALS = [
+      { id: "bat+", label: "Bat +", x: 103, y: 173, color: "#dc2626", tight: true },
+      { id: "bat-", label: "Bat −", x: 171, y: 173, color: "#0f172a", tight: true },
+      { id: "key2", label: "Key B", x: 273, y: 120, color: "#b45309", tight: true },
+      { id: "key1", label: "Key A", x: 357, y: 120, color: "#b45309", tight: false },
+      { id: "amm+", label: "A +", x: 92, y: 428, color: "#dc2626", tight: true },
+      { id: "amm-", label: "A −", x: 182, y: 428, color: "#0f172a", tight: false },
+      { id: "volt+", label: "V +", x: 287, y: 428, color: "#dc2626", tight: true },
+      { id: "volt-", label: "V −", x: 377, y: 428, color: "#0f172a", tight: true },
+      { id: "rh_low1", label: "Rh L1", x: 462, y: 164, color: "#334155", tight: true },
+      { id: "rh_top", label: "Rh Top", x: 634, y: 52, color: "#dc2626", tight: true },
+      { id: "rh_low2", label: "Rh L2", x: 806, y: 164, color: "#334155", tight: true }
+    ];
+
+    let hidden = EXPERIMENT_CONFIG.generateHiddenState("SEED-104");
+    let lab = {
+      lang: "en", mode: "learn", currentStep: 0, completedSteps: new Set(),
+      batV: 2, keyClosed: false, rhFrac: 1.0, // 1.0 = max 25 Ohm between L1 and Top
+      wires: [], // { a: id, b: id }
+      ammRange: 1, voltRange: 3,
+      ammScrewAdj: 0, voltScrewAdj: 0,
+      ammBurned: false, voltBurned: false, supplyTripped: false,
+      ammOverloadTicks: 0, voltOverloadTicks: 0,
+      wireTemp: 25, threadMode: false, sparkTimer: 0,
+      inspectMeter: null, meterParallax: 0,
+      lastSolved: { iAmm: 0, vVolt: 0, iSupply: 0, wireCurrents: [], status: "Incomplete" },
+      // Graph state
+      gTool: "plot", gPoints: [], gLine: [{ x: 60, y: 260 }, { x: 360, y: 60 }], gTri: [],
+      // Diagram state
+      diagNodes: [
+        { id: "cell", label: "Cell", x: 70, y: 40 },
+        { id: "key", label: "Key", x: 210, y: 40 },
+        { id: "rh", label: "Rh", x: 350, y: 40 },
+        { id: "amm", label: "A", x: 70, y: 140 },
+        { id: "res", label: "R", x: 210, y: 140 },
+        { id: "volt", label: "V", x: 350, y: 140 }
+      ],
+      diagEdges: [],
+      teacherReveal: false, examTimerId: null, examSeconds: 0
+    };
+
+    // Real Nodal Analysis Solver over arbitrary student wiring (13 terminal nodes)
+    function solveCircuit() {
+      if (lab.supplyTripped) {
+        return { iAmm: 0, vVolt: 0, iSupply: 0, iWire: 0, wireCurrents: [], status: "⚡ Supply Tripped (Short!)" };
+      }
+
+      const N = TERMINALS.length;
+      const idxMap = {};
+      TERMINALS.forEach((t, i) => { idxMap[t.id] = i; });
+      const idxOf = (tid) => idxMap[tid];
+
+      const G = Array.from({ length: N }, () => new Array(N).fill(0));
+      const Ivec = new Array(N).fill(0);
+      // Tiny leakage to ground on every node so floating sub-circuits remain non-singular
+      for (let i = 0; i < N; i++) G[i][i] += 1e-9;
+
+      const addR = (t1, t2, R) => {
+        const a = idxOf(t1), b = idxOf(t2);
+        if (a === b) return;
+        const g = 1 / Math.max(1e-4, R);
+        G[a][a] += g; G[b][b] += g;
+        G[a][b] -= g; G[b][a] -= g;
+      };
+
+      // Student connecting wires (each wire has small copper resistance; loose wired terminals flicker)
+      let anyLooseWired = false;
+      const wireRes = lab.wires.map((w) => {
+        const ta = TERMINALS.find((t) => t.id === w.a);
+        const tb = TERMINALS.find((t) => t.id === w.b);
+        const loose = !ta.tight || !tb.tight;
+        if (loose) anyLooseWired = true;
+        // Loose terminal gives intermittent open / poor contact
+        const r = loose ? (Math.random() < 0.35 ? 18 : 1e8) : 0.015;
+        addR(w.a, w.b, r);
+        return r;
+      });
+
+      // Component conductances
+      addR("key1", "key2", lab.keyClosed ? 0.02 : 1e9);
+      addR("amm+", "amm-", lab.ammBurned ? 1e9 : 0.08);
+      addR("volt+", "volt-", lab.voltBurned ? 1e9 : 2000);
+      const tempFactor = 1 + 0.0004 * (lab.wireTemp - 25);
+      const rWireNow = hidden.trueR * tempFactor;
+      // Nichrome wire is physically clamped directly across Voltmeter V+ and V-
+      addR("volt+", "volt-", rWireNow);
+
+      const rL1Top = Math.max(0.15, lab.rhFrac * 25);
+      const rTopL2 = Math.max(0.15, (1 - lab.rhFrac) * 25);
+      addR("rh_low1", "rh_top", rL1Top);
+      addR("rh_top", "rh_low2", rTopL2);
+
+      // Battery Eliminator with 0.25 Ohm internal resistance (Norton equivalent)
+      const gnd = idxOf("bat-");
+      const vcc = idxOf("bat+");
+      const rBat = 0.25;
+      addR("bat+", "bat-", rBat);
+      Ivec[vcc] += lab.batV / rBat;
+      Ivec[gnd] -= lab.batV / rBat;
+
+      // Ground node constraint (V[gnd] = 0)
+      for (let j = 0; j < N; j++) G[gnd][j] = 0;
+      G[gnd][gnd] = 1;
+      Ivec[gnd] = 0;
+
+      const V = solveLinear(G, Ivec);
+      if (!V) return { iAmm: 0, vVolt: 0, iSupply: 0, iWire: 0, wireCurrents: [], status: "Circuit: Open / Floating" };
+
+      const vAmm = V[idxOf("amm+")] - V[idxOf("amm-")];
+      const iAmm = lab.ammBurned ? 0 : (vAmm / 0.08);
+      const vVolt = lab.voltBurned ? 0 : (V[idxOf("volt+")] - V[idxOf("volt-")]);
+      const iWire = (V[idxOf("volt+")] - V[idxOf("volt-")]) / rWireNow;
+      const iSupply = (lab.batV - (V[vcc] - V[gnd])) / rBat;
+      const wireCurrents = lab.wires.map((w, idx) => (V[idxOf(w.a)] - V[idxOf(w.b)]) / wireRes[idx]);
+
+      let status = "Circuit: Active";
+      if (lab.wires.length === 0) status = "Circuit: Incomplete";
+      else if (lab.batV === 0) status = "Battery at 0 V";
+      else if (!lab.keyClosed) status = "Key Open (0 A)";
+      else if (anyLooseWired) status = "⚠️ Loose Terminal (Flickering!)";
+      else if (iSupply > 6.5) { triggerShort(); status = "⚡ Short Circuit / Overload!"; }
+      else if (iAmm < -0.02 || vVolt < -0.05) status = "⚠️ Reversed Meter Polarity!";
+      else if (iAmm > lab.ammRange || vVolt > lab.voltRange) status = "⚠️ Meter Overrange!";
+      else if (Math.abs(iAmm) < 0.01 && vVolt > 0.5) status = "⚠️ Voltmeter in Series / Open Branch";
+      else if (Math.abs(iSupply) < 0.01) status = "Circuit: Open Loop";
+
+      return { iAmm, vVolt, iSupply, iWire, wireCurrents, status };
+    }
+
+    function solveLinear(A, b) {
+      const n = b.length;
+      const M = A.map((row, i) => [...row, b[i]]);
+      for (let i = 0; i < n; i++) {
+        let maxR = i;
+        for (let r = i + 1; r < n; r++) if (Math.abs(M[r][i]) > Math.abs(M[maxR][i])) maxR = r;
+        [M[i], M[maxR]] = [M[maxR], M[i]];
+        if (Math.abs(M[i][i]) < 1e-10) { M[i][i] = 1e-6; }
+        for (let r = i + 1; r < n; r++) {
+          const f = M[r][i] / M[i][i];
+          for (let c = i; c <= n; c++) M[r][c] -= f * M[i][c];
+        }
+      }
+      const x = new Array(n).fill(0);
+      for (let i = n - 1; i >= 0; i--) {
+        let s = M[i][n];
+        for (let c = i + 1; c < n; c++) s -= M[i][c] * x[c];
+        x[i] = s / M[i][i];
+      }
+      return x;
+    }
+
+    function triggerShort() {
+      lab.supplyTripped = true;
+      lab.sparkTimer = 35;
+      audio.spark();
+      document.getElementById("resetTripBtn").classList.remove("hidden");
+    }
+
+    // =========================================================================
+    // INIT & UI
+    // =========================================================================
+    const benchCanvas = document.getElementById("benchCanvas");
+    const bctx = benchCanvas.getContext("2d");
+
+    function init() {
+      document.getElementById("seedInput").value = hidden.seedStr;
+      buildObsTable();
+      buildViva();
+      renderSteps();
+      bindEvents();
+      setupBenchPointer();
+      setupGraphCanvas();
+      setupDiagramCanvas();
+      setInterval(physicsTick, 200);
+      requestAnimationFrame(drawLoop);
+    }
+
+    function physicsTick() {
+      const res = solveCircuit();
+      lab.lastSolved = res;
+      document.getElementById("circuitChip").textContent = res.status;
+
+      const readoutEl = document.getElementById("liveReadoutChip");
+      if (readoutEl) {
+        if (lab.mode === "exam") {
+          readoutEl.textContent = "Read meters on scale 🔍";
+        } else {
+          readoutEl.textContent = `I = ${res.iAmm.toFixed(2)} A | V = ${res.vVolt.toFixed(2)} V`;
+        }
+      }
+
+      // Continuous subtle current hum proportional to circuit current
+      audio.updateHum(res.iSupply, lab.keyClosed && !lab.supplyTripped);
+
+      // Joule heating (I^2 * R) + Newton cooling
+      const iW = res.iWire || 0;
+      const heatRate = iW * iW * hidden.trueR * 0.14;
+      const coolRate = (lab.wireTemp - 25) * 0.035;
+      lab.wireTemp = Math.max(25, Math.min(72, lab.wireTemp + heatRate - coolRate));
+      document.getElementById("tempChip").textContent = `Wire: ${Math.round(lab.wireTemp)}°C${lab.wireTemp > 42 ? " 🔥" : ""}`;
+
+      // Sustained meter overload burn check (~1.6 s at >135% range)
+      if (lab.keyClosed && Math.abs(res.iAmm) > lab.ammRange * 1.35) {
+        lab.ammOverloadTicks++;
+        if (lab.ammOverloadTicks >= 8 && !lab.ammBurned) {
+          lab.ammBurned = true;
+          document.getElementById("replaceMeterBtn").classList.remove("hidden");
+          audio.spark();
+        }
+      } else {
+        lab.ammOverloadTicks = 0;
+      }
+
+      if (lab.keyClosed && Math.abs(res.vVolt) > lab.voltRange * 1.35) {
+        lab.voltOverloadTicks++;
+        if (lab.voltOverloadTicks >= 8 && !lab.voltBurned) {
+          lab.voltBurned = true;
+          document.getElementById("replaceMeterBtn").classList.remove("hidden");
+          audio.spark();
+        }
+      } else {
+        lab.voltOverloadTicks = 0;
+      }
+
+      // Tidy circuit indicator
+      const totalLen = lab.wires.reduce((s, w) => {
+        const ta = TERMINALS.find((t) => t.id === w.a);
+        const tb = TERMINALS.find((t) => t.id === w.b);
+        return s + Math.hypot(ta.x - tb.x, ta.y - tb.y);
+      }, 0);
+      document.getElementById("tidyChip").textContent = lab.wires.length === 0 ? "Tidy: —" : (totalLen < 1600 ? "Tidy: Neat ✓" : "Tidy: Tangled");
+    }
+
+    function buildObsTable() {
+      let rows = "";
+      for (let i = 0; i < 6; i++) {
+        rows += `<tr><td>${i + 1}</td><td><input id="ti_${i}" type="number" step="0.01"/></td><td><input id="tv_${i}" type="number" step="0.01"/></td><td><input id="tr_${i}" type="number" step="0.01"/></td></tr>`;
+      }
+      document.getElementById("obsBody").innerHTML = rows;
+    }
+
+    function buildViva() {
+      document.getElementById("vivaBox").innerHTML = EXPERIMENT_CONFIG.viva.map((item, idx) => `
+        <div class="viva-q">
+          <div><strong>Q${idx + 1}.</strong> ${item.q}</div>
+          ${item.opts.map((o, oi) => `<label><input type="radio" name="viva_${idx}" value="${oi}"/> ${o}</label>`).join("")}
+        </div>
+      `).join("");
+    }
+
+    function renderSteps() {
+      const list = EXPERIMENT_CONFIG.steps[lab.lang];
+      document.getElementById("stepsList").innerHTML = list.map((s, idx) => `
+        <div class="step-card ${idx === lab.currentStep ? "active" : ""} ${lab.completedSteps.has(idx) ? "done" : ""}" data-step="${idx}">
+          <div class="step-title"><span>${s.t}</span><span>${lab.completedSteps.has(idx) ? "✅" : ""}</span></div>
+          <div>${s.d}</div>
+        </div>
+      `).join("");
+      document.querySelectorAll(".step-card").forEach((el) => {
+        el.addEventListener("click", () => { lab.currentStep = parseInt(el.dataset.step, 10); renderSteps(); });
+      });
+      document.getElementById("progLabel").textContent = `Step ${lab.currentStep + 1} / 11`;
+      document.getElementById("progFill").style.width = `${Math.round(((lab.currentStep + 1) / 11) * 100)}%`;
+      const hints = [
+        "Ammeter LC = 1 A ÷ 50 = 0.02 A. Voltmeter LC = 3 V ÷ 60 = 0.05 V.",
+        "Connect Cell → Key → Ammeter → Nichrome Wire → Rheostat (Top + Lower1). Voltmeter goes across Wire A & Wire B.",
+        "Click 'Read Ammeter' / 'Read Voltmeter' and use the tiny screwdriver 🪛 if you want to zero the needle.",
+        "Drag from terminal to terminal! Click loose terminals (orange ring) to tighten them. Insert Key last!",
+        "Set Battery = 2 V, close Key, move Rheostat for 6 distinct readings, and align Parallax = 0.",
+        "Click 'Key: CLOSED' to open it right after taking readings.",
+        "Compute R = V ÷ I for each row and enter Mean R.",
+        "Pick scales (e.g. 0.1 A/div, 0.5 V/div), plot points, draw Best-Fit Line, and pick 2 far points for Triangle ABC.",
+        "Slope R = ΔV / ΔI = BC / AB.",
+        "Click 'Thread Length' to measure L in metres, and compute ρ = R π r² / L.",
+        "Check all 4 precautions and answer the 5 viva questions."
+      ];
+      const hBox = document.getElementById("activeHint");
+      hBox.classList.toggle("hidden", lab.mode === "exam");
+      hBox.innerHTML = `💡 <strong>Hint:</strong> ${hints[lab.currentStep]}`;
+    }
+
+    function bindEvents() {
+      document.getElementById("newBenchBtn").addEventListener("click", () => {
+        const s = document.getElementById("seedInput").value.trim() || `SEED-${Math.floor(100 + Math.random() * 900)}`;
+        document.getElementById("seedInput").value = s;
+        hidden = EXPERIMENT_CONFIG.generateHiddenState(s);
+        lab.wires = []; lab.keyClosed = false; lab.ammBurned = false; lab.voltBurned = false; lab.supplyTripped = false;
+        document.getElementById("keyBtn").textContent = "🔌 Key: OPEN";
+        document.getElementById("replaceMeterBtn").classList.add("hidden");
+        document.getElementById("resetTripBtn").classList.add("hidden");
+        updateTeacherBar();
+      });
+      document.getElementById("modeSelect").addEventListener("change", (e) => {
+        lab.mode = e.target.value;
+        document.getElementById("panelSteps").classList.toggle("hidden", lab.mode === "exam" && window.innerWidth > 1080);
+        document.getElementById("examTimer").classList.toggle("hidden", lab.mode !== "exam");
+        document.getElementById("examScoreBadge").classList.toggle("hidden", lab.mode !== "exam");
+        renderSteps();
+      });
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lab.lang = lab.lang === "en" ? "ml" : "en";
+        document.getElementById("appTitle").textContent = lab.lang === "ml" ? "ഓം നിയമം – പ്രതിരോധവും റസിസ്റ്റിവിറ്റിയും" : "Ohm's Law – Resistance & Resistivity";
+        renderSteps();
+      });
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        document.documentElement.setAttribute("data-theme", document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+      });
+      document.getElementById("contrastBtn").addEventListener("click", () => {
+        document.documentElement.setAttribute("data-contrast", document.documentElement.getAttribute("data-contrast") === "high" ? "normal" : "high");
+      });
+      document.getElementById("muteBtn").addEventListener("click", (e) => {
+        audio.muted = !audio.muted; e.target.textContent = audio.muted ? "🔇" : "🔊";
+      });
+      document.getElementById("teacherBtn").addEventListener("click", () => {
+        lab.teacherReveal = !lab.teacherReveal; updateTeacherBar();
+      });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+      document.querySelectorAll(".mobile-tabs button").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll(".mobile-tabs button").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          const t = b.dataset.tab;
+          document.getElementById("panelBench").classList.toggle("tab-active", t === "bench");
+          document.getElementById("panelSteps").classList.toggle("tab-active", t === "steps");
+          document.getElementById("panelNotebook").classList.toggle("tab-active", t === "notebook");
+        });
+      });
+
+      document.getElementById("keyBtn").addEventListener("click", (e) => {
+        lab.keyClosed = !lab.keyClosed;
+        e.target.textContent = lab.keyClosed ? "🔌 Key: CLOSED" : "🔌 Key: OPEN";
+        e.target.classList.toggle("active", lab.keyClosed);
+        audio.click(lab.keyClosed ? 720 : 480);
+        physicsTick();
+      });
+      document.getElementById("batKnobRange").addEventListener("input", (e) => {
+        lab.batV = parseFloat(e.target.value);
+        document.getElementById("batVoltLbl").textContent = `${lab.batV} V`;
+        audio.click(540);
+        physicsTick();
+      });
+      document.getElementById("rhRange").addEventListener("input", (e) => {
+        lab.rhFrac = parseFloat(e.target.value) / 100;
+        audio.click(420);
+        physicsTick();
+      });
+      document.getElementById("refCircBtn").addEventListener("click", () => {
+        document.getElementById("refCircuitCard").classList.toggle("hidden");
+        audio.click(620);
+      });
+      document.getElementById("closeRefCircBtn").addEventListener("click", () => {
+        document.getElementById("refCircuitCard").classList.add("hidden");
+      });
+      document.getElementById("checkWiringBtn").addEventListener("click", () => {
+        const res = diagnoseBenchWiring();
+        const toast = document.getElementById("wiringToast");
+        document.getElementById("wiringToastMsg").textContent = res.msg;
+        toast.style.background = res.ok ? "rgba(6,95,70,0.95)" : "rgba(15,23,42,0.94)";
+        toast.classList.remove("hidden");
+        if (res.ok) { lab.completedSteps.add(3); renderSteps(); audio.chime(); } else { audio.click(420); }
+      });
+      document.getElementById("closeWiringToast").addEventListener("click", () => {
+        document.getElementById("wiringToast").classList.add("hidden");
+      });
+      document.getElementById("threadBtn").addEventListener("click", (e) => {
+        lab.threadMode = !lab.threadMode;
+        e.target.classList.toggle("active", lab.threadMode);
+      });
+      document.getElementById("clearWiresBtn").addEventListener("click", () => { lab.wires = []; physicsTick(); });
+      document.getElementById("undoWireBtn").addEventListener("click", () => { lab.wires.pop(); physicsTick(); });
+      document.getElementById("replaceMeterBtn").addEventListener("click", (e) => {
+        lab.ammBurned = false; lab.voltBurned = false; lab.ammOverloadTicks = 0; lab.voltOverloadTicks = 0;
+        e.target.classList.add("hidden"); audio.chime(); physicsTick();
+      });
+      document.getElementById("resetTripBtn").addEventListener("click", (e) => {
+        lab.supplyTripped = false; e.target.classList.add("hidden"); audio.click(600); physicsTick();
+      });
+
+      // Inspector controls
+      document.getElementById("inspectAmmBtn").addEventListener("click", () => openInspector("amm"));
+      document.getElementById("inspectVoltBtn").addEventListener("click", () => openInspector("volt"));
+      document.getElementById("inspCloseBtn").addEventListener("click", () => {
+        lab.inspectMeter = null; document.getElementById("meterInspector").classList.add("hidden");
+      });
+      document.getElementById("meterParallax").addEventListener("input", (e) => {
+        lab.meterParallax = parseFloat(e.target.value);
+      });
+      document.getElementById("zeroAdjMinus").addEventListener("click", () => {
+        if (lab.inspectMeter === "amm") lab.ammScrewAdj--; else lab.voltScrewAdj--;
+        audio.click(820);
+      });
+      document.getElementById("zeroAdjPlus").addEventListener("click", () => {
+        if (lab.inspectMeter === "amm") lab.ammScrewAdj++; else lab.voltScrewAdj++;
+        audio.click(820);
+      });
+
+      // Validation buttons
+      document.getElementById("checkDiagBtn").addEventListener("click", checkDiagramAndBench);
+      document.getElementById("checkMetersBtn").addEventListener("click", checkMeters);
+      document.getElementById("checkTableBtn").addEventListener("click", checkObsTable);
+      document.getElementById("checkGraphBtn").addEventListener("click", checkGraph);
+      document.getElementById("checkFinalBtn").addEventListener("click", checkFinal);
+      document.getElementById("checkVivaBtn").addEventListener("click", checkViva);
+    }
+
+    function openInspector(type) {
+      lab.inspectMeter = type;
+      document.getElementById("meterInspector").classList.remove("hidden");
+      document.getElementById("inspTitle").textContent = type === "amm" ? "Ammeter Scale (Mirror Parallax)" : "Voltmeter Scale (Mirror Parallax)";
+      const sel = document.getElementById("meterRangeSel");
+      sel.innerHTML = type === "amm"
+        ? `<option value="1">0–1 A</option><option value="3">0–3 A</option>`
+        : `<option value="3">0–3 V</option><option value="10">0–10 V</option>`;
+      sel.value = type === "amm" ? lab.ammRange : lab.voltRange;
+      sel.onchange = () => {
+        if (type === "amm") lab.ammRange = parseFloat(sel.value);
+        else lab.voltRange = parseFloat(sel.value);
+      };
+    }
+
+    function updateTeacherBar() {
+      const bar = document.getElementById("teacherBar");
+      bar.classList.toggle("hidden", !lab.teacherReveal);
+      if (lab.teacherReveal) {
+        bar.innerHTML = `
+          <span>👩‍🏫 Teacher Reveal:</span>
+          <span>True R = ${hidden.trueR.toFixed(3)} Ω</span>
+          <span>True ρ = ${hidden.rho.toExponential(3)} Ω·m</span>
+          <span>Wire d = ${hidden.diamMm} mm, L = ${hidden.lengthM} m</span>
+          <span>Amm ZE = ${hidden.ammZE} div | Volt ZE = ${hidden.voltZE} div</span>
+        `;
+      }
+    }
+
+    // =========================================================================
+    // BENCH POINTER (Wire Terminal-to-Terminal + Tighten + Direct Controls)
+    // =========================================================================
+    let activeWireDrag = null;
+    let activeRhDrag = false;
+    function setupBenchPointer() {
+      const toLog = (ev) => {
+        const r = benchCanvas.getBoundingClientRect();
+        return { x: (ev.clientX - r.left) * (900 / r.width), y: (ev.clientY - r.top) * (540 / r.height) };
+      };
+      benchCanvas.addEventListener("pointerdown", (ev) => {
+        const p = toLog(ev);
+        const hit = TERMINALS.find((t) => Math.hypot(p.x - t.x, p.y - t.y) < 17);
+        if (hit) {
+          if (!hit.tight) {
+            hit.tight = true; audio.click(900); physicsTick(); return;
+          }
+          activeWireDrag = { from: hit, x: p.x, y: p.y };
+          benchCanvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        // Drag rheostat jockey directly on bench (top-right)
+        const sx = 492 + lab.rhFrac * 284;
+        if (p.x >= sx - 24 && p.x <= sx + 24 && p.y >= 56 && p.y <= 112) {
+          activeRhDrag = true;
+          benchCanvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        // Click plug key on bench
+        if (p.x >= 255 && p.x <= 375 && p.y >= 84 && p.y <= 156) {
+          document.getElementById("keyBtn").click();
+          return;
+        }
+        // Click Battery Eliminator rotary knob
+        if (Math.hypot(p.x - 137, p.y - 118) <= 26) {
+          const nextV = lab.batV >= 12 ? 0 : lab.batV + 2;
+          lab.batV = nextV;
+          document.getElementById("batKnobRange").value = nextV;
+          document.getElementById("batVoltLbl").textContent = `${nextV} V`;
+          audio.click(640);
+          physicsTick();
+          return;
+        }
+        // Click Ammeter or Voltmeter dial (bottom-left) to open Zoomed Inspector
+        if (p.x >= 55 && p.x <= 220 && p.y >= 280 && p.y <= 406) {
+          openInspector("amm"); return;
+        }
+        if (p.x >= 250 && p.x <= 415 && p.y >= 280 && p.y <= 406) {
+          openInspector("volt"); return;
+        }
+      });
+      benchCanvas.addEventListener("pointermove", (ev) => {
+        const p = toLog(ev);
+        if (activeWireDrag) {
+          activeWireDrag.x = p.x; activeWireDrag.y = p.y;
+          return;
+        }
+        if (activeRhDrag) {
+          const frac = Math.max(0, Math.min(1, (p.x - 492) / 284));
+          lab.rhFrac = Math.round(frac * 100) / 100;
+          const pct = Math.round(lab.rhFrac * 100);
+          document.getElementById("rhRange").value = pct;
+          physicsTick();
+          return;
+        }
+        const overTerm = TERMINALS.some((t) => Math.hypot(p.x - t.x, p.y - t.y) < 17);
+        const sx = 492 + lab.rhFrac * 284;
+        const overRh = p.x >= sx - 24 && p.x <= sx + 24 && p.y >= 56 && p.y <= 112;
+        const overClick = (p.x >= 255 && p.x <= 375 && p.y >= 84 && p.y <= 156) ||
+          Math.hypot(p.x - 137, p.y - 118) <= 26 ||
+          (p.x >= 55 && p.x <= 220 && p.y >= 280 && p.y <= 406) ||
+          (p.x >= 250 && p.x <= 415 && p.y >= 280 && p.y <= 406);
+        benchCanvas.style.cursor = overTerm ? "crosshair" : (overRh ? "grab" : (overClick ? "pointer" : "default"));
+      });
+      benchCanvas.addEventListener("pointerup", (ev) => {
+        if (activeRhDrag) { activeRhDrag = false; audio.click(520); physicsTick(); return; }
+        if (!activeWireDrag) return;
+        const p = toLog(ev);
+        const target = TERMINALS.find((t) => t.id !== activeWireDrag.from.id && Math.hypot(p.x - t.x, p.y - t.y) < 22);
+        if (target) {
+          lab.wires.push({ a: activeWireDrag.from.id, b: target.id });
+          audio.click(680);
+          physicsTick();
+        }
+        activeWireDrag = null;
+      });
+    }
+
+    // =========================================================================
+    // BENCH & METER RENDERERS (Realistic Physics Lab Bench)
+    // =========================================================================
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r);
+      ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+      ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r);
+      ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y);
+      ctx.closePath();
+    }
+
+    function drawLoop() {
+      drawBench();
+      if (lab.inspectMeter) drawZoomMeter();
+      requestAnimationFrame(drawLoop);
+    }
+
+    function drawBench() {
+      bctx.clearRect(0, 0, 900, 540);
+
+      // 1. Realistic Teak / Oak Wooden Lab Bench Surface + Overhead Light
+      const woodGrad = bctx.createLinearGradient(0, 0, 0, 540);
+      woodGrad.addColorStop(0, "#eadbc6");
+      woodGrad.addColorStop(0.22, "#dfc4a2");
+      woodGrad.addColorStop(0.7, "#c9a378");
+      woodGrad.addColorStop(1, "#b08456");
+      bctx.fillStyle = woodGrad;
+      bctx.fillRect(0, 0, 900, 540);
+
+      // Subtle wood grain & plank seams
+      bctx.strokeStyle = "rgba(105, 68, 32, 0.08)";
+      bctx.lineWidth = 1;
+      for (let y = 38; y < 540; y += 54) {
+        bctx.beginPath(); bctx.moveTo(0, y); bctx.lineTo(900, y); bctx.stroke();
+      }
+      for (let i = 0; i < 18; i++) {
+        const gy = (i * 31 + 14) % 530;
+        bctx.strokeStyle = "rgba(120, 75, 35, 0.045)";
+        bctx.beginPath();
+        bctx.moveTo(0, gy);
+        bctx.bezierCurveTo(300, gy + ((i % 2) ? 6 : -6), 600, gy + ((i % 3) ? -5 : 5), 900, gy);
+        bctx.stroke();
+      }
+      // Soft overhead lab spotlight
+      const spot = bctx.createRadialGradient(450, 210, 40, 450, 250, 520);
+      spot.addColorStop(0, "rgba(255, 252, 244, 0.28)");
+      spot.addColorStop(1, "rgba(30, 20, 10, 0.14)");
+      bctx.fillStyle = spot;
+      bctx.fillRect(0, 0, 900, 540);
+
+      // 2. Battery Eliminator (Top-Left: 0–12 V DC Power Supply)
+      bctx.save();
+      bctx.shadowColor = "rgba(15, 23, 42, 0.28)"; bctx.shadowBlur = 16; bctx.shadowOffsetY = 8;
+      const batBody = bctx.createLinearGradient(55, 40, 55, 192);
+      batBody.addColorStop(0, "#243447"); batBody.addColorStop(1, "#0f172a");
+      bctx.fillStyle = batBody;
+      roundRectPath(bctx, 55, 40, 165, 152, 10); bctx.fill();
+      bctx.restore();
+      bctx.strokeStyle = "#475569"; bctx.lineWidth = 1.5;
+      roundRectPath(bctx, 55, 40, 165, 152, 10); bctx.stroke();
+
+      // Cooling louver slots & front nameplate
+      bctx.fillStyle = "#0b1120";
+      for (let i = 0; i < 6; i++) bctx.fillRect(74 + i * 20, 47, 12, 3);
+      bctx.fillStyle = "#e2e8f0"; bctx.font = "bold 9px Inter, sans-serif";
+      bctx.fillText("DC BATTERY ELIMINATOR", 73, 66);
+      bctx.fillStyle = "#94a3b8"; bctx.font = "bold 8px Inter, sans-serif";
+      bctx.fillText("0 – 12 V  |  2 A", 104, 78);
+
+      // Power LED
+      const powerOn = !lab.supplyTripped && lab.batV > 0;
+      bctx.beginPath(); bctx.arc(202, 63, 4.5, 0, Math.PI * 2);
+      bctx.fillStyle = lab.supplyTripped ? "#f59e0b" : (powerOn ? "#ef4444" : "#451a1a");
+      bctx.fill();
+      if (powerOn && !lab.supplyTripped) {
+        bctx.fillStyle = "rgba(239,68,68,0.28)";
+        bctx.beginPath(); bctx.arc(202, 63, 9, 0, Math.PI * 2); bctx.fill();
+      }
+
+      // Voltage dial markings & rotary Bakelite knob
+      const voltages = [0, 2, 4, 6, 8, 10, 12];
+      voltages.forEach((v, idx) => {
+        const ang = Math.PI * 0.78 + (idx / 6) * (Math.PI * 1.44);
+        const tx = 137 + Math.cos(ang) * 31, ty = 118 + Math.sin(ang) * 31;
+        bctx.fillStyle = v === lab.batV ? "#38bdf8" : "#cbd5e1";
+        bctx.font = "bold 8px Inter, sans-serif";
+        bctx.fillText(String(v), tx - 4, ty + 3);
+      });
+      const knobGrad = bctx.createRadialGradient(132, 112, 3, 137, 118, 21);
+      knobGrad.addColorStop(0, "#475569"); knobGrad.addColorStop(0.7, "#1e293b"); knobGrad.addColorStop(1, "#020617");
+      bctx.fillStyle = knobGrad;
+      bctx.beginPath(); bctx.arc(137, 118, 20, 0, Math.PI * 2); bctx.fill();
+      bctx.strokeStyle = "#64748b"; bctx.lineWidth = 1.5; bctx.stroke();
+      const kAng = Math.PI * 0.78 + (lab.batV / 12) * (Math.PI * 1.44);
+      bctx.strokeStyle = "#38bdf8"; bctx.lineWidth = 3;
+      bctx.beginPath(); bctx.moveTo(137 + Math.cos(kAng) * 6, 118 + Math.sin(kAng) * 6);
+      bctx.lineTo(137 + Math.cos(kAng) * 18, 118 + Math.sin(kAng) * 18); bctx.stroke();
+      bctx.fillStyle = "#f8fafc"; bctx.font = "bold 9px Inter, sans-serif";
+      bctx.fillText(`${lab.batV}V`, 129, 151);
+
+      // 3. Brass One-Way Plug Key (Upside-down: Key B on left, Key A on right)
+      bctx.save();
+      bctx.shadowColor = "rgba(15, 23, 42, 0.24)"; bctx.shadowBlur = 12; bctx.shadowOffsetY = 6;
+      bctx.fillStyle = "#1f2937";
+      roundRectPath(bctx, 255, 84, 120, 72, 7); bctx.fill();
+      bctx.restore();
+      bctx.strokeStyle = "#4b5563"; bctx.lineWidth = 1.2;
+      roundRectPath(bctx, 255, 84, 120, 72, 7); bctx.stroke();
+
+      // Two polished brass blocks with central semicircle gap
+      const brassGrad = bctx.createLinearGradient(263, 102, 263, 136);
+      brassGrad.addColorStop(0, "#fde68a"); brassGrad.addColorStop(0.5, "#d97706"); brassGrad.addColorStop(1, "#92400e");
+      bctx.fillStyle = brassGrad;
+      roundRectPath(bctx, 263, 102, 44, 34, 3); bctx.fill();
+      roundRectPath(bctx, 323, 102, 44, 34, 3); bctx.fill();
+      bctx.fillStyle = "#0f172a";
+      bctx.beginPath(); bctx.arc(315, 119, 9.5, 0, Math.PI * 2); bctx.fill();
+
+      if (lab.keyClosed) {
+        bctx.fillStyle = "#f59e0b";
+        bctx.beginPath(); bctx.arc(315, 119, 8.5, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = "#111827";
+        bctx.beginPath(); bctx.arc(315, 121, 6.5, 0, Math.PI * 2); bctx.fill();
+        bctx.strokeStyle = "#4b5563"; bctx.lineWidth = 1; bctx.stroke();
+      } else {
+        // Upside-down: plug resting downward below the base
+        bctx.fillStyle = "#d97706";
+        bctx.fillRect(310, 156, 10, 12);
+        bctx.fillStyle = "#111827";
+        roundRectPath(bctx, 306, 166, 18, 14, 4); bctx.fill();
+      }
+      bctx.fillStyle = lab.keyClosed ? "#86efac" : "#e2e8f0";
+      bctx.font = "bold 9px Inter, sans-serif";
+      bctx.fillText(lab.keyClosed ? "PLUG KEY (IN)" : "PLUG KEY (OUT)", 280, 96);
+
+      // 4. Tubular Wire-Wound Rheostat (Top-Right: 0–25 Ω)
+      bctx.save();
+      bctx.shadowColor = "rgba(15, 23, 42, 0.25)"; bctx.shadowBlur = 14; bctx.shadowOffsetY = 7;
+      bctx.fillStyle = "#334155";
+      roundRectPath(bctx, 448, 92, 30, 86, 6); bctx.fill();
+      roundRectPath(bctx, 790, 92, 30, 86, 6); bctx.fill();
+      bctx.restore();
+      bctx.fillStyle = "#1e293b";
+      bctx.fillRect(442, 170, 42, 10); bctx.fillRect(784, 170, 42, 10);
+
+      // Ceramic/wire-wound cylinder
+      const coilGrad = bctx.createLinearGradient(0, 102, 0, 150);
+      coilGrad.addColorStop(0, "#e2e8f0"); coilGrad.addColorStop(0.25, "#94a3b8");
+      coilGrad.addColorStop(0.75, "#64748b"); coilGrad.addColorStop(1, "#334155");
+      bctx.fillStyle = coilGrad;
+      roundRectPath(bctx, 474, 102, 320, 48, 5); bctx.fill();
+      bctx.strokeStyle = "rgba(15, 23, 42, 0.35)"; bctx.lineWidth = 1;
+      for (let wx = 480; wx < 790; wx += 3.5) {
+        bctx.beginPath(); bctx.moveTo(wx, 103); bctx.lineTo(wx, 149); bctx.stroke();
+      }
+
+      // Upper steel slide rod & brass support posts
+      bctx.fillStyle = "#94a3b8";
+      bctx.fillRect(460, 68, 10, 26); bctx.fillRect(798, 68, 10, 26);
+      const rodGrad = bctx.createLinearGradient(0, 69, 0, 78);
+      rodGrad.addColorStop(0, "#f8fafc"); rodGrad.addColorStop(0.5, "#cbd5e1"); rodGrad.addColorStop(1, "#475569");
+      bctx.fillStyle = rodGrad;
+      bctx.fillRect(458, 69, 352, 9);
+      bctx.fillStyle = "#d97706";
+      bctx.fillRect(625, 52, 18, 17);
+
+      // Slider jockey carriage (draggable on bench)
+      const sx = 492 + lab.rhFrac * 284;
+      bctx.fillStyle = "#b45309";
+      bctx.fillRect(sx - 12, 76, 24, 28);
+      bctx.fillStyle = "#b91c1c";
+      roundRectPath(bctx, sx - 16, 56, 32, 24, 6); bctx.fill();
+      bctx.strokeStyle = "#fecaca"; bctx.lineWidth = 1; bctx.stroke();
+      bctx.fillStyle = "#1e293b"; bctx.font = "bold 9px Inter, sans-serif";
+      bctx.fillText(`RHEOSTAT (${(lab.rhFrac * 25).toFixed(1)} Ω)`, 584, 171);
+
+      // 5. Analog Ammeter & Voltmeter (Bottom-Left, left to right)
+      const ammZE = hidden.ammZE + lab.ammScrewAdj;
+      const voltZE = hidden.voltZE + lab.voltScrewAdj;
+      drawBenchMeter(55, 280, "A", lab.lastSolved.iAmm, lab.ammRange, lab.ammBurned, ammZE, 50);
+      drawBenchMeter(250, 280, "V", lab.lastSolved.vVolt, lab.voltRange, lab.voltBurned, voltZE, 60);
+
+      // 6. Nichrome Wire Fixed Directly Between Voltmeter Terminals (V+ and V-)
+      const vPlusX = 287, vMinusX = 377, vTermY = 428, wireMidY = 468;
+      if (lab.wireTemp > 42) {
+        bctx.strokeStyle = "rgba(239, 68, 68, 0.45)"; bctx.lineWidth = 8;
+        bctx.beginPath();
+        bctx.moveTo(vPlusX, vTermY);
+        bctx.bezierCurveTo(vPlusX, wireMidY, vMinusX, wireMidY, vMinusX, vTermY);
+        bctx.stroke();
+      }
+      bctx.strokeStyle = lab.wireTemp > 42 ? "#f97316" : "#e2e8f0";
+      bctx.lineWidth = 3;
+      bctx.beginPath();
+      bctx.moveTo(vPlusX, vTermY);
+      bctx.bezierCurveTo(vPlusX, wireMidY, vMinusX, wireMidY, vMinusX, vTermY);
+      bctx.stroke();
+
+      // Animated current pulses along the fixed Nichrome wire when current flows
+      const iWireNow = lab.lastSolved.iWire || 0;
+      if (lab.keyClosed && !lab.supplyTripped && Math.abs(iWireNow) > 0.008) {
+        const dirW = iWireNow > 0 ? 1 : -1;
+        const spdW = Math.min(2.6, 0.35 + Math.abs(iWireNow) * 0.85);
+        const phaseW = ((performance.now() * 0.001 * spdW * dirW) % 1 + 1) % 1;
+        for (let k = 0; k < 4; k++) {
+          const t = (phaseW + k / 4) % 1;
+          const omt = 1 - t;
+          const px = omt * omt * omt * vPlusX + 3 * omt * omt * t * vPlusX + 3 * omt * t * t * vMinusX + t * t * t * vMinusX;
+          const py = omt * omt * omt * vTermY + 3 * omt * omt * t * wireMidY + 3 * omt * t * t * wireMidY + t * t * t * vTermY;
+          bctx.fillStyle = "#fde047";
+          bctx.beginPath(); bctx.arc(px, py, 3.0, 0, Math.PI * 2); bctx.fill();
+        }
+      }
+
+      // Crisp tag for the fixed Nichrome Wire
+      bctx.fillStyle = "#fde68a";
+      roundRectPath(bctx, 290, 464, 84, 15, 4); bctx.fill();
+      bctx.strokeStyle = "#92400e"; bctx.lineWidth = 1; bctx.stroke();
+      bctx.fillStyle = "#451a03"; bctx.font = "bold 8px Inter, sans-serif";
+      bctx.fillText("NICHROME WIRE", 297, 474);
+
+      // Optional Thread + Wooden Meter Scale (bottom-right)
+      if (lab.threadMode) {
+        bctx.save();
+        bctx.shadowColor = "rgba(15, 23, 42, 0.2)"; bctx.shadowBlur = 10; bctx.shadowOffsetY = 5;
+        bctx.fillStyle = "#fef3c7";
+        roundRectPath(bctx, 460, 325, 385, 44, 4); bctx.fill();
+        bctx.restore();
+        bctx.strokeStyle = "#92400e"; bctx.lineWidth = 1.5;
+        roundRectPath(bctx, 460, 325, 385, 44, 4); bctx.stroke();
+        const lenPx = hidden.lengthM * 330;
+        bctx.strokeStyle = "#0284c7"; bctx.lineWidth = 3;
+        bctx.beginPath(); bctx.moveTo(482, 317); bctx.lineTo(482 + lenPx, 317); bctx.stroke();
+        bctx.fillStyle = "#0f172a"; bctx.font = "bold 9px Inter, sans-serif";
+        for (let cm = 0; cm <= 100; cm += 5) {
+          const mx = 482 + (cm / 100) * 330;
+          const major = cm % 10 === 0;
+          bctx.beginPath(); bctx.moveTo(mx, 325); bctx.lineTo(mx, major ? 343 : 335); bctx.stroke();
+          if (major) bctx.fillText(`${(cm / 100).toFixed(1)}m`, mx - 9, 359);
+        }
+      }
+
+      // 7. Connecting Wires (Insulated Copper Cables + Shadows + Brass Spade Clips)
+      const wirePalette = ["#dc2626", "#2563eb", "#059669", "#d97706", "#7c3aed", "#0f172a"];
+      lab.wires.forEach((w, idx) => {
+        const ta = TERMINALS.find((t) => t.id === w.a);
+        const tb = TERMINALS.find((t) => t.id === w.b);
+        const col = wirePalette[idx % wirePalette.length];
+        const midX = (ta.x + tb.x) / 2;
+        const sagY = Math.max(ta.y, tb.y) + 52 + (idx % 3) * 12;
+
+        // Wire shadow on bench
+        bctx.strokeStyle = "rgba(15, 23, 42, 0.18)";
+        bctx.lineWidth = 6; bctx.lineCap = "round";
+        bctx.beginPath(); bctx.moveTo(ta.x, ta.y + 4);
+        bctx.quadraticCurveTo(midX, sagY + 6, tb.x, tb.y + 4); bctx.stroke();
+
+        // Main insulated cable
+        bctx.strokeStyle = col; bctx.lineWidth = 4.5;
+        bctx.beginPath(); bctx.moveTo(ta.x, ta.y);
+        bctx.quadraticCurveTo(midX, sagY, tb.x, tb.y); bctx.stroke();
+
+        // Specular highlight along cable
+        bctx.strokeStyle = "rgba(255, 255, 255, 0.28)"; bctx.lineWidth = 1.4;
+        bctx.beginPath(); bctx.moveTo(ta.x, ta.y - 1);
+        bctx.quadraticCurveTo(midX, sagY - 1, tb.x, tb.y - 1); bctx.stroke();
+
+        // Conventional current flow animation (from higher potential to lower potential)
+        const iw = (lab.lastSolved.wireCurrents && lab.lastSolved.wireCurrents[idx]) || 0;
+        if (lab.keyClosed && !lab.supplyTripped && Math.abs(iw) > 0.008) {
+          const dir = iw > 0 ? 1 : -1;
+          const speed = Math.min(2.6, 0.35 + Math.abs(iw) * 0.85);
+          const baseT = ((performance.now() * 0.001 * speed * dir) % 1 + 1) % 1;
+          for (let k = 0; k < 4; k++) {
+            const t = (baseT + k / 4) % 1;
+            const omt = 1 - t;
+            const px = omt * omt * ta.x + 2 * omt * t * midX + t * t * tb.x;
+            const py = omt * omt * ta.y + 2 * omt * t * sagY + t * t * tb.y;
+            bctx.fillStyle = "#fde047";
+            bctx.beginPath(); bctx.arc(px, py, 3.3, 0, Math.PI * 2); bctx.fill();
+            bctx.strokeStyle = "#f59e0b"; bctx.lineWidth = 1; bctx.stroke();
+          }
+        }
+      });
+
+      if (activeWireDrag) {
+        bctx.strokeStyle = "#0284c7"; bctx.lineWidth = 3.5; bctx.setLineDash([6, 4]);
+        bctx.beginPath(); bctx.moveTo(activeWireDrag.from.x, activeWireDrag.from.y);
+        bctx.lineTo(activeWireDrag.x, activeWireDrag.y); bctx.stroke(); bctx.setLineDash([]);
+      }
+
+      // 8. 3D Knurled Brass Binding Posts & Clean Labels
+      TERMINALS.forEach((t) => {
+        // Brass washer base
+        bctx.fillStyle = "#b45309";
+        bctx.beginPath(); bctx.arc(t.x, t.y, 10.5, 0, Math.PI * 2); bctx.fill();
+        // Colored insulated cap
+        bctx.fillStyle = t.color;
+        bctx.beginPath(); bctx.arc(t.x, t.y, 7.5, 0, Math.PI * 2); bctx.fill();
+        // Slotted screw head
+        bctx.strokeStyle = t.tight ? "#f8fafc" : "#fbbf24";
+        bctx.lineWidth = t.tight ? 1.8 : 3.2;
+        bctx.stroke();
+        bctx.strokeStyle = "rgba(255,255,255,0.65)"; bctx.lineWidth = 1.3;
+        bctx.beginPath(); bctx.moveTo(t.x - 4, t.y - 1); bctx.lineTo(t.x + 4, t.y + 1); bctx.stroke();
+
+        // Loose terminal badge
+        if (!t.tight) {
+          bctx.strokeStyle = "#f59e0b"; bctx.lineWidth = 2;
+          bctx.beginPath(); bctx.arc(t.x, t.y, 13.5, 0, Math.PI * 2); bctx.stroke();
+        }
+
+        // Crisp pill label below terminal (never clipped or overlapping)
+        const ly = (t.id === "rh_top") ? t.y - 16 : t.y + 21;
+        bctx.font = "bold 8.5px Inter, sans-serif";
+        const tw = bctx.measureText(t.label).width;
+        bctx.fillStyle = "rgba(255, 255, 255, 0.88)";
+        roundRectPath(bctx, t.x - tw / 2 - 4, ly - 8, tw + 8, 12, 3); bctx.fill();
+        bctx.fillStyle = "#0f172a";
+        bctx.fillText(t.label, t.x - tw / 2, ly + 1);
+      });
+
+      // Spark visual if short circuit
+      if (lab.sparkTimer > 0) {
+        lab.sparkTimer--;
+        bctx.fillStyle = "#fde047";
+        bctx.beginPath(); bctx.arc(135, 178, 16 + Math.random() * 14, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = "#ffffff";
+        bctx.beginPath(); bctx.arc(135, 178, 7 + Math.random() * 5, 0, Math.PI * 2); bctx.fill();
+      }
+    }
+
+    function drawBenchMeter(x, y, letter, val, maxRange, burned, zeDivs = 0, divs = 50) {
+      // Bakelite meter housing with shadow
+      bctx.save();
+      bctx.shadowColor = "rgba(15, 23, 42, 0.28)"; bctx.shadowBlur = 16; bctx.shadowOffsetY = 8;
+      const caseGrad = bctx.createLinearGradient(x, y, x, y + 166);
+      caseGrad.addColorStop(0, "#334155"); caseGrad.addColorStop(1, "#0f172a");
+      bctx.fillStyle = caseGrad;
+      roundRectPath(bctx, x, y, 160, 166, 10); bctx.fill();
+      bctx.restore();
+      bctx.strokeStyle = burned ? "#ef4444" : "#475569"; bctx.lineWidth = 2;
+      roundRectPath(bctx, x, y, 160, 166, 10); bctx.stroke();
+
+      // Ivory dial window
+      bctx.fillStyle = burned ? "#fee2e2" : "#fffbeb";
+      roundRectPath(bctx, x + 12, y + 12, 136, 108, 6); bctx.fill();
+      bctx.strokeStyle = "#94a3b8"; bctx.lineWidth = 1.5; bctx.stroke();
+
+      const cx = x + 80, cy = y + 102, rad = 64;
+      // Anti-parallax mirror arc
+      bctx.strokeStyle = "#cbd5e1"; bctx.lineWidth = 5;
+      bctx.beginPath(); bctx.arc(cx, cy, rad - 13, Math.PI * 1.18, Math.PI * 1.82); bctx.stroke();
+      // Main scale arc & ticks
+      bctx.strokeStyle = "#0f172a"; bctx.lineWidth = 1.4;
+      bctx.beginPath(); bctx.arc(cx, cy, rad, Math.PI * 1.18, Math.PI * 1.82); bctx.stroke();
+      for (let i = 0; i <= 20; i++) {
+        const a = Math.PI * 1.18 + (i / 20) * (Math.PI * 0.64);
+        const r1 = rad - (i % 5 === 0 ? 8 : 4);
+        bctx.beginPath();
+        bctx.moveTo(cx + Math.cos(a) * r1, cy + Math.sin(a) * r1);
+        bctx.lineTo(cx + Math.cos(a) * rad, cy + Math.sin(a) * rad);
+        bctx.stroke();
+      }
+
+      // Label & range
+      bctx.fillStyle = burned ? "#b91c1c" : "#0f172a";
+      bctx.font = "bold 16px Inter, sans-serif";
+      bctx.fillText(burned ? "BURNED" : letter, burned ? cx - 33 : cx - 6, y + 72);
+      bctx.fillStyle = "#475569"; bctx.font = "bold 8px Inter, sans-serif";
+      bctx.fillText(`0–${maxRange} ${letter}`, cx - 15, y + 84);
+
+      // Knife-edge red needle (includes meter zero error)
+      const zeVal = (zeDivs / divs) * maxRange;
+      const shownVal = burned ? 0 : (val + zeVal);
+      const clamped = Math.max(-0.08 * maxRange, Math.min(1.08 * maxRange, shownVal));
+      const ang = Math.PI * 1.18 + (clamped / maxRange) * (Math.PI * 0.64);
+      bctx.strokeStyle = "#dc2626"; bctx.lineWidth = 2;
+      bctx.beginPath(); bctx.moveTo(cx, cy);
+      bctx.lineTo(cx + Math.cos(ang) * (rad - 3), cy + Math.sin(ang) * (rad - 3));
+      bctx.stroke();
+
+      // Brass pivot / zero-adjust screw
+      bctx.fillStyle = "#d97706";
+      bctx.beginPath(); bctx.arc(cx, cy, 5, 0, Math.PI * 2); bctx.fill();
+
+      // Live value badge on meter housing (or "Click to Zoom" in Exam mode)
+      bctx.fillStyle = "#0b1120";
+      roundRectPath(bctx, x + 36, y + 126, 88, 18, 4); bctx.fill();
+      bctx.fillStyle = burned ? "#f87171" : "#38bdf8";
+      bctx.font = "bold 9.5px Inter, sans-serif";
+      const txt = burned ? "BURNED" : (lab.mode === "exam" ? "Click to Zoom" : `${shownVal.toFixed(2)} ${letter}`);
+      const tw = bctx.measureText(txt).width;
+      bctx.fillText(txt, x + 80 - tw / 2, y + 138);
+
+      // Glass glare diagonal highlight
+      bctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+      bctx.beginPath();
+      bctx.moveTo(x + 14, y + 14); bctx.lineTo(x + 74, y + 14);
+      bctx.lineTo(x + 34, y + 118); bctx.lineTo(x + 14, y + 118);
+      bctx.closePath(); bctx.fill();
+    }
+
+    function drawZoomMeter() {
+      const c = document.getElementById("meterZoomCanvas");
+      const z = c.getContext("2d");
+      z.clearRect(0, 0, 300, 175);
+      const isA = lab.inspectMeter === "amm";
+      const maxR = isA ? lab.ammRange : lab.voltRange;
+      const divs = isA ? 50 : 60;
+      const ze = isA ? (hidden.ammZE + lab.ammScrewAdj) : (hidden.voltZE + lab.voltScrewAdj);
+      const rawVal = isA ? lab.lastSolved.iAmm : lab.lastSolved.vVolt;
+      const dispVal = rawVal + ze * (maxR / divs);
+
+      const cx = 150, cy = 155, R = 115;
+      // Mirror parallax strip
+      z.strokeStyle = "#cbd5e1"; z.lineWidth = 12;
+      z.beginPath(); z.arc(cx, cy, R - 20, Math.PI * 1.15, Math.PI * 1.85); z.stroke();
+      // Main graduations
+      z.strokeStyle = "#0f172a"; z.fillStyle = "#0f172a"; z.font = "bold 10px Inter";
+      for (let d = 0; d <= divs; d++) {
+        const a = Math.PI * 1.15 + (d / divs) * Math.PI * 0.7;
+        const maj = d % 10 === 0;
+        z.lineWidth = maj ? 2 : 1;
+        z.beginPath();
+        z.moveTo(cx + Math.cos(a) * (R - (maj ? 14 : 8)), cy + Math.sin(a) * (R - (maj ? 14 : 8)));
+        z.lineTo(cx + Math.cos(a) * R, cy + Math.sin(a) * R);
+        z.stroke();
+        if (maj) {
+          const lbl = ((d / divs) * maxR).toFixed(1);
+          z.fillText(lbl, cx + Math.cos(a) * (R + 12) - 8, cy + Math.sin(a) * (R + 12) + 4);
+        }
+      }
+      // Visual Least-Count bracket (0 to 1st major mark = 10 divisions) in Learn/Practice mode
+      const firstMark = (10 / divs) * maxR;
+      const lc = maxR / divs;
+      const unit = isA ? "A" : "V";
+      const inspHelpEl = document.getElementById("inspHelp");
+      if (lab.mode !== "exam") {
+        const a0 = Math.PI * 1.15;
+        const a1 = Math.PI * 1.15 + (10 / divs) * Math.PI * 0.7;
+        z.strokeStyle = "#0284c7"; z.lineWidth = 3;
+        z.beginPath(); z.arc(cx, cy, R + 2, a0, a1); z.stroke();
+        inspHelpEl.classList.remove("hidden");
+        inspHelpEl.innerHTML = `<strong>Least Count (LC):</strong> <code>${maxR} ${unit} ÷ ${divs} div</code> = <strong>${lc.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")} ${unit}/div</strong><br/><em>Blue arc:</em> 0 → ${firstMark.toFixed(1)} ${unit} has 10 small ticks (${firstMark.toFixed(1)} ÷ 10 = ${lc.toFixed(3).replace(/0+$/,"").replace(/\.$/,"")} ${unit}). Current ZE: <strong>${ze >= 0 ? "+" + ze : ze} div</strong>.`;
+      } else {
+        inspHelpEl.classList.add("hidden");
+      }
+
+      // Parallax needle image + main needle
+      const cl = Math.max(-0.08 * maxR, Math.min(1.08 * maxR, dispVal));
+      const ang = Math.PI * 1.15 + (cl / maxR) * Math.PI * 0.7;
+      if (Math.abs(lab.meterParallax) > 0) {
+        const pa = ang + lab.meterParallax * 0.025;
+        z.strokeStyle = "rgba(100,116,139,0.5)"; z.lineWidth = 2;
+        z.beginPath(); z.moveTo(cx, cy); z.lineTo(cx + Math.cos(pa) * (R - 14), cy + Math.sin(pa) * (R - 14)); z.stroke();
+      }
+      z.strokeStyle = "#dc2626"; z.lineWidth = 2.5;
+      z.beginPath(); z.moveTo(cx, cy); z.lineTo(cx + Math.cos(ang) * (R - 4), cy + Math.sin(ang) * (R - 4)); z.stroke();
+    }
+
+    // =========================================================================
+    // CIRCUIT DIAGRAM BUILDER & INTERACTIVE V-I GRAPH
+    // =========================================================================
+    function setupDiagramCanvas() {
+      const dc = document.getElementById("diagCanvas");
+      const dctx = dc.getContext("2d");
+      let sel = null;
+      const drawDiag = () => {
+        dctx.clearRect(0, 0, 420, 190);
+        lab.diagEdges.forEach((e) => {
+          const a = lab.diagNodes.find((n) => n.id === e[0]);
+          const b = lab.diagNodes.find((n) => n.id === e[1]);
+          dctx.strokeStyle = "#0284c7"; dctx.lineWidth = 2.5;
+          dctx.beginPath(); dctx.moveTo(a.x, a.y); dctx.lineTo(b.x, b.y); dctx.stroke();
+        });
+        lab.diagNodes.forEach((n) => {
+          dctx.fillStyle = sel === n.id ? "#fef08a" : "#e2e8f0";
+          dctx.strokeStyle = "#334155"; dctx.lineWidth = 2;
+          dctx.beginPath(); dctx.arc(n.x, n.y, 20, 0, Math.PI * 2); dctx.fill(); dctx.stroke();
+          dctx.fillStyle = "#0f172a"; dctx.font = "bold 11px Inter"; dctx.textAlign = "center";
+          dctx.fillText(n.label, n.x, n.y + 4);
+        });
+        dctx.textAlign = "left";
+      };
+      drawDiag();
+      dc.addEventListener("click", (ev) => {
+        const r = dc.getBoundingClientRect();
+        const x = (ev.clientX - r.left) * (420 / r.width), y = (ev.clientY - r.top) * (190 / r.height);
+        const hit = lab.diagNodes.find((n) => Math.hypot(x - n.x, y - n.y) < 22);
+        if (!hit) { sel = null; drawDiag(); return; }
+        if (!sel) sel = hit.id;
+        else { if (sel !== hit.id) lab.diagEdges.push([sel, hit.id]); sel = null; }
+        drawDiag();
+      });
+      document.getElementById("diagClearBtn").addEventListener("click", () => { lab.diagEdges = []; sel = null; drawDiag(); });
+    }
+
+    function setupGraphCanvas() {
+      const gc = document.getElementById("graphCanvas");
+      const gctx = gc.getContext("2d");
+      let dragHandle = -1;
+      document.querySelectorAll("[data-gtool]").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("[data-gtool]").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          lab.gTool = b.dataset.gtool;
+        });
+      });
+      document.getElementById("gClearBtn").addEventListener("click", () => { lab.gPoints = []; lab.gTri = []; drawGraph(); });
+
+      const drawGraph = () => {
+        gctx.clearRect(0, 0, 420, 320);
+        // Green/blue graph paper grid (35px per big div)
+        gctx.strokeStyle = "#cbd5e1"; gctx.lineWidth = 1;
+        for (let x = 40; x <= 390; x += 35) { gctx.beginPath(); gctx.moveTo(x, 20); gctx.lineTo(x, 280); gctx.stroke(); }
+        for (let y = 35; y <= 280; y += 35) { gctx.beginPath(); gctx.moveTo(40, y); gctx.lineTo(390, y); gctx.stroke(); }
+        // Axes
+        gctx.strokeStyle = "#0f172a"; gctx.lineWidth = 2;
+        gctx.beginPath(); gctx.moveTo(40, 20); gctx.lineTo(40, 280); gctx.lineTo(395, 280); gctx.stroke();
+        gctx.fillStyle = "#0f172a"; gctx.font = "bold 10px Inter";
+        gctx.fillText("I (A) →", 345, 305); gctx.fillText("V (V)", 8, 22);
+
+        // Plotted points
+        lab.gPoints.forEach((pt) => {
+          gctx.fillStyle = "#dc2626"; gctx.beginPath(); gctx.arc(pt.x, pt.y, 4.5, 0, Math.PI * 2); gctx.fill();
+        });
+        // Best-fit line + 2 handles
+        gctx.strokeStyle = "#0284c7"; gctx.lineWidth = 2.2;
+        gctx.beginPath(); gctx.moveTo(lab.gLine[0].x, lab.gLine[0].y); gctx.lineTo(lab.gLine[1].x, lab.gLine[1].y); gctx.stroke();
+        lab.gLine.forEach((h) => {
+          gctx.fillStyle = "#0284c7"; gctx.beginPath(); gctx.arc(h.x, h.y, 6, 0, Math.PI * 2); gctx.fill();
+        });
+        // Triangle ABC
+        if (lab.gTri.length === 2) {
+          const [p1, p2] = lab.gTri;
+          gctx.strokeStyle = "#16a34a"; gctx.setLineDash([4, 3]);
+          gctx.beginPath(); gctx.moveTo(p1.x, p1.y); gctx.lineTo(p2.x, p1.y); gctx.lineTo(p2.x, p2.y); gctx.stroke();
+          gctx.setLineDash([]);
+        }
+      };
+      drawGraph();
+
+      gc.addEventListener("pointerdown", (ev) => {
+        const r = gc.getBoundingClientRect();
+        const x = (ev.clientX - r.left) * (420 / r.width), y = (ev.clientY - r.top) * (320 / r.height);
+        if (lab.gTool === "plot") { lab.gPoints.push({ x, y }); drawGraph(); }
+        else if (lab.gTool === "line") {
+          dragHandle = lab.gLine.findIndex((h) => Math.hypot(x - h.x, y - h.y) < 16);
+        } else if (lab.gTool === "tri") {
+          if (lab.gTri.length >= 2) lab.gTri = [];
+          lab.gTri.push({ x, y }); drawGraph();
+        }
+      });
+      gc.addEventListener("pointermove", (ev) => {
+        if (dragHandle < 0) return;
+        const r = gc.getBoundingClientRect();
+        lab.gLine[dragHandle] = {
+          x: Math.max(40, Math.min(390, (ev.clientX - r.left) * (420 / r.width))),
+          y: Math.max(20, Math.min(280, (ev.clientY - r.top) * (320 / r.height)))
+        };
+        drawGraph();
+      });
+      gc.addEventListener("pointerup", () => { dragHandle = -1; });
+    }
+
+    // =========================================================================
+    // NOTEBOOK VALIDATION
+    // =========================================================================
+    function showFb(id, type, msg) {
+      const el = document.getElementById(id); el.className = `feedback show ${type}`; el.innerHTML = msg;
+    }
+    function diagnoseBenchWiring() {
+      if (lab.supplyTripped) {
+        return { ok: false, msg: "⚡ Power supply is tripped (orange LED). Click 'Reset Supply Trip' below." };
+      }
+      if (lab.wires.length === 0) {
+        return { ok: false, msg: "❌ No wires connected yet! Connect Bat+ → A+ → A− → V+ and V− → Rh Top → Rh L1 → Key B → Key A → Bat− (Nichrome Wire is fixed across V+ & V−)." };
+      }
+      const looseWired = [];
+      lab.wires.forEach((w) => {
+        const ta = TERMINALS.find((t) => t.id === w.a);
+        const tb = TERMINALS.find((t) => t.id === w.b);
+        if (!ta.tight && !looseWired.includes(ta.label)) looseWired.push(ta.label);
+        if (!tb.tight && !looseWired.includes(tb.label)) looseWired.push(tb.label);
+      });
+      if (looseWired.length) {
+        return { ok: false, msg: `⚠️ Loose terminal(s): ${looseWired.join(", ")}. Click the orange-ringed terminal(s) on the bench to tighten.` };
+      }
+
+      // Build netlist connectivity (Union-Find over wires only)
+      const parent = {};
+      TERMINALS.forEach((t) => { parent[t.id] = t.id; });
+      const find = (x) => (parent[x] === x ? x : (parent[x] = find(parent[x])));
+      const unite = (a, b) => { parent[find(a)] = find(b); };
+      lab.wires.forEach((w) => unite(w.a, w.b));
+
+      if (find("bat+") === find("bat-")) {
+        return { ok: false, msg: "⚡ Direct short circuit across Battery! Remove the wire connecting Bat+ to Bat−." };
+      }
+      if (find("amm+") === find("amm-") || (find("amm+") === find("bat+") && find("amm-") === find("bat-"))) {
+        return { ok: false, msg: "⚡ Ammeter is shorted / in parallel! Ammeter must be in SERIES with the nichrome wire." };
+      }
+
+      if (find("volt+") === find("volt-")) {
+        return { ok: false, msg: "⚡ Voltmeter terminals V+ and V− are shorted together! Remove the direct wire between V+ and V−." };
+      }
+
+      // Check Rheostat: must use Rh Top + one lower terminal (Rh L1 or Rh L2)
+      const hasTop = lab.wires.some((w) => w.a === "rh_top" || w.b === "rh_top");
+      const hasL1 = lab.wires.some((w) => w.a === "rh_low1" || w.b === "rh_low1");
+      const hasL2 = lab.wires.some((w) => w.a === "rh_low2" || w.b === "rh_low2");
+      if (!hasTop || (!hasL1 && !hasL2)) {
+        return { ok: false, msg: "⚠️ Rheostat must use Rh Top and ONE lower terminal (Rh L1 or Rh L2) to vary resistance." };
+      }
+      if (!hasTop && hasL1 && hasL2) {
+        return { ok: false, msg: "⚠️ Both lower rheostat terminals used — that gives fixed 25 Ω. Connect Rh Top + Rh L1 (or Rh L2)." };
+      }
+
+      // Check full series loop (temporarily uniting internal component pairs, including fixed Nichrome Wire across V+/V-)
+      const pLoop = { ...parent };
+      const fL = (x) => (pLoop[x] === x ? x : (pLoop[x] = fL(pLoop[x])));
+      const uL = (a, b) => { pLoop[fL(a)] = fL(b); };
+      uL("amm+", "amm-"); uL("volt+", "volt-"); uL("key1", "key2");
+      if (hasL1) uL("rh_top", "rh_low1"); else uL("rh_top", "rh_low2");
+
+      if (fL("bat+") !== fL("bat-")) {
+        return { ok: false, msg: "❌ Series loop is still open! Make sure Bat+, Ammeter (A+/A−), Voltmeter/Wire (V+/V−), Rheostat (Top & L1/L2), Key (B/A), and Bat− form one closed loop." };
+      }
+
+      // Run solver with key forced closed temporarily to check polarity
+      const prevKey = lab.keyClosed;
+      lab.keyClosed = true;
+      const test = solveCircuit();
+      lab.keyClosed = prevKey;
+
+      if (test.iAmm < -0.02) {
+        return { ok: false, msg: "⚠️ Ammeter polarity is reversed! Swap A+ and A− so A+ faces Bat+." };
+      }
+      if (test.vVolt < -0.02) {
+        return { ok: false, msg: "⚠️ Voltmeter polarity is reversed! Swap V+ and V− so V+ connects to the higher-potential end of the Nichrome Wire." };
+      }
+      if (lab.batV === 0) {
+        return { ok: true, msg: "✅ Wiring is 100% correct! Now set the Battery Eliminator to 2 V or 4 V and close the Plug Key." };
+      }
+      return {
+        ok: true,
+        msg: lab.keyClosed
+          ? "✅ Wiring is 100% correct and live! Move the Rheostat slider to take 6 readings (remove Key after reading)."
+          : "✅ Wiring is 100% correct! Click the Plug Key to close the circuit and take readings."
+      };
+    }
+
+    function checkDiagramAndBench() {
+      if (lab.diagEdges.length < 4) { showFb("fbDiag", "warn", "Connect the symbols in the circuit diagram first."); return; }
+      const benchRes = diagnoseBenchWiring();
+      if (!benchRes.ok) { showFb("fbDiag", "warn", benchRes.msg); return; }
+      lab.completedSteps.add(1); lab.completedSteps.add(3); renderSteps(); audio.chime();
+      showFb("fbDiag", "ok", "✅ Circuit diagram & bench wiring verified!");
+    }
+    function checkMeters() {
+      const alc = parseFloat(document.getElementById("nbAmmLC").value);
+      const vlc = parseFloat(document.getElementById("nbVoltLC").value);
+      if (Math.abs(alc - 0.02) > 0.002 || Math.abs(vlc - 0.05) > 0.005) {
+        showFb("fbMeters", "err", "Check Least Count: Ammeter = 1 A ÷ 50 = 0.02 A; Voltmeter = 3 V ÷ 60 = 0.05 V."); return;
+      }
+      lab.completedSteps.add(0); lab.completedSteps.add(2); renderSteps(); audio.chime();
+      showFb("fbMeters", "ok", "✅ Meter Least Counts verified!");
+    }
+    function checkObsTable() {
+      let ok = true;
+      for (let i = 0; i < 6; i++) {
+        const iv = parseFloat(document.getElementById(`ti_${i}`).value);
+        const vv = parseFloat(document.getElementById(`tv_${i}`).value);
+        const rv = parseFloat(document.getElementById(`tr_${i}`).value);
+        if ([iv, vv, rv].some(isNaN)) { showFb("fbTable", "warn", `Fill all columns in Row ${i + 1}.`); return; }
+        if (Math.abs(rv - vv / iv) > 0.25) { ok = false; showFb("fbTable", "err", `Row ${i + 1}: R must equal V ÷ I.`); break; }
+        if (Math.abs(rv - hidden.trueR) > hidden.trueR * 0.12) { ok = false; showFb("fbTable", "err", `Row ${i + 1}: R differs >12% from wire resistance. Check zero error or loose terminals!`); break; }
+      }
+      const meanR = parseFloat(document.getElementById("nbMeanR").value);
+      if (ok && Math.abs(meanR - hidden.trueR) <= hidden.trueR * 0.08) {
+        lab.completedSteps.add(4); lab.completedSteps.add(6); renderSteps(); audio.chime();
+        showFb("fbTable", "ok", "✅ 6 readings and Mean R verified within tolerance!");
+      } else if (ok) {
+        showFb("fbTable", "err", "Check your Mean R average.");
+      }
+    }
+    function checkGraph() {
+      const sr = parseFloat(document.getElementById("nbSlopeR").value);
+      if (isNaN(sr)) { showFb("fbGraph", "warn", "Enter your Graph Slope R = BC/AB."); return; }
+      if (Math.abs(sr - 1 / hidden.trueR) < 0.08) {
+        showFb("fbGraph", "err", "Axes swapped! Slope = ΔV / ΔI (not ΔI / ΔV = 1/R)."); return;
+      }
+      if (Math.abs(sr - hidden.trueR) > hidden.trueR * 0.1) {
+        showFb("fbGraph", "err", "Graph slope is off by >10%. Pick two far-apart points on your Best-Fit Line."); return;
+      }
+      lab.completedSteps.add(7); lab.completedSteps.add(8); renderSteps(); audio.chime();
+      showFb("fbGraph", "ok", "✅ Graph scale, Best-Fit Line, and Slope verified!");
+    }
+    function checkFinal() {
+      const d = parseFloat(document.getElementById("nbDiamMm").value);
+      const r = parseFloat(document.getElementById("nbRadM").value);
+      const l = parseFloat(document.getElementById("nbLenM").value);
+      const rho = parseFloat(document.getElementById("nbRho").value);
+      if ([d, r, l, rho].some(isNaN)) { showFb("fbFinal", "warn", "Fill diameter, radius (m), length (m), and resistivity ρ."); return; }
+      if (Math.abs(r - d * 1e-3) < r * 0.25) { showFb("fbFinal", "err", "Used diameter as radius! Remember r = d ÷ 2."); return; }
+      if (Math.abs(r - (d / 2) * 1e-2) < r * 2) { showFb("fbFinal", "err", "mm → m conversion slip! Multiply mm by 10⁻³."); return; }
+      const errPct = Math.abs((rho - hidden.rho) / hidden.rho) * 100;
+      if (errPct > 12) { showFb("fbFinal", "err", `Resistivity ρ is off (${errPct.toFixed(1)}% error). Check ρ = Rπr²/L.`); return; }
+      lab.completedSteps.add(9); renderSteps(); audio.chime();
+      showFb("fbFinal", "ok", `🎉 Result Verified! True ρ = ${hidden.rho.toExponential(3)} Ω·m (% Error: ${errPct.toFixed(2)}%)`);
+    }
+    function checkViva() {
+      const c = document.querySelectorAll("#precList input:checked").length;
+      let v = 0;
+      EXPERIMENT_CONFIG.viva.forEach((q, i) => {
+        const s = document.querySelector(`input[name="viva_${i}"]:checked`);
+        if (s && parseInt(s.value, 10) === q.ans) v++;
+      });
+      if (c < 3) { showFb("fbViva", "warn", "Select at least 3 precautions."); return; }
+      lab.completedSteps.add(10); renderSteps(); audio.chime();
+      showFb("fbViva", v === 5 ? "ok" : "warn", `Viva Score: ${v} / 5.`);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
+

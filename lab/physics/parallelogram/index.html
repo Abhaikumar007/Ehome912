@@ -1,0 +1,1074 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallelogram Law of Vectors – Weight of a Stone | Kerala Plus Two Physics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --primary: #0369a1; --primary-soft: #e0f2fe;
+      --ok: #059669; --ok-soft: #d1fae5; --warn: #d97706; --warn-soft: #fef3c7;
+      --err: #dc2626; --err-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --surface: #111b2e; --surface-2: #17233b; --border: #2a3a58;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8; --primary-soft: #0c2b47;
+      --ok: #34d399; --ok-soft: #064e3b; --warn: #fbbf24; --warn-soft: #451a03;
+      --err: #f87171; --err-soft: #450a0a;
+    }
+    [data-theme="contrast"] {
+      --bg: #000; --surface: #0a0a0a; --surface-2: #141414; --border: #fff;
+      --text: #fff; --muted: #e5e7eb; --primary: #facc15; --primary-soft: #262000;
+      --ok: #4ade80; --ok-soft: #052e16; --warn: #fb923c; --warn-soft: #431407;
+      --err: #f87171; --err-soft: #450a0a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; line-height: 1.4;
+    }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.48rem 0.85rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.45rem; position: sticky; top: 0; z-index: 40;
+    }
+    .brand h1 { font-size: 0.96rem; font-weight: 800; color: var(--primary); }
+    .brand p { font-size: 0.7rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 0.32rem 0.58rem; border-radius: 8px; font-size: 0.73rem; font-weight: 600;
+      cursor: pointer; min-height: 29px; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-sm { padding: 0.2rem 0.45rem; font-size: 0.69rem; min-height: 25px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    input, select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.24rem 0.38rem; font-size: 0.73rem;
+    }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { border: none; background: var(--surface-2); color: var(--muted); padding: 0.24rem 0.5rem; font-size: 0.71rem; font-weight: 600; cursor: pointer; }
+    .seg button.active { background: var(--primary); color: #fff; }
+    .chip { font-size: 0.69rem; font-weight: 600; padding: 0.16rem 0.46rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+    .hidden { display: none !important; }
+
+    .teacher-bar {
+      background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca;
+      padding: 0.35rem 0.85rem; font-size: 0.74rem; font-weight: 600; display: flex; flex-wrap: wrap; gap: 0.85rem;
+    }
+    .mobile-tabs { display: none; border-bottom: 1px solid var(--border); background: var(--surface); }
+    .mobile-tabs button { flex: 1; padding: 0.5rem; border: none; background: transparent; color: var(--muted); font-weight: 700; font-size: 0.78rem; }
+    .mobile-tabs button.active { color: var(--primary); border-bottom: 2px solid var(--primary); }
+
+    .workspace {
+      flex: 1; display: grid; grid-template-columns: 265px minmax(0, 1fr);
+      gap: 0.75rem; padding: 0.75rem; max-width: 1700px; width: 100%; margin: 0 auto;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); display: flex; flex-direction: column; overflow: hidden;
+    }
+    .panel h2 { font-size: 0.84rem; font-weight: 700; padding: 0.52rem 0.75rem; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .panel-steps { position: sticky; top: 58px; max-height: calc(100vh - 76px); overflow-y: auto; }
+    .main-col { display: flex; flex-direction: column; gap: 0.75rem; min-width: 0; }
+    .step-list { list-style: none; padding: 0.45rem; display: flex; flex-direction: column; gap: 0.3rem; }
+    .step-item {
+      padding: 0.4rem 0.5rem; border-radius: 8px; border: 1px solid transparent;
+      font-size: 0.72rem; cursor: pointer; display: flex; gap: 0.4rem;
+    }
+    .step-item.active { background: var(--primary-soft); border-color: var(--primary); font-weight: 600; }
+    .step-item.done .step-badge { background: var(--ok); color: #fff; }
+    .step-badge {
+      width: 18px; height: 18px; border-radius: 50%; background: var(--surface-2); border: 1px solid var(--border);
+      display: inline-flex; align-items: center; justify-content: center; font-size: 0.65rem; font-weight: 700; flex-shrink: 0;
+    }
+
+    .bench-toolbar {
+      padding: 0.42rem 0.65rem; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.35rem; align-items: center;
+    }
+    .board-wrap {
+      padding: 0.5rem; background: #e2e8f0; display: flex; justify-content: center; align-items: center;
+    }
+    [data-theme="dark"] .board-wrap { background: #0f172a; }
+    #boardCanvas {
+      width: 100%; max-width: 900px; height: auto; aspect-ratio: 900 / 480;
+      border-radius: 10px; touch-action: none; display: block;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.18);
+    }
+    .mass-bar {
+      padding: 0.45rem 0.65rem; border-top: 1px solid var(--border); background: var(--surface-2);
+      display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; justify-content: space-between;
+      font-size: 0.72rem;
+    }
+
+    .notebook-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+      gap: 0.65rem; padding: 0.65rem;
+    }
+    .nb-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.6rem; display: flex; flex-direction: column; gap: 0.4rem;
+    }
+    .nb-card h3 { font-size: 0.8rem; font-weight: 700; color: var(--primary); }
+    .nb-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; font-size: 0.73rem; }
+    .nb-row input { width: 112px; }
+    table.nb-tbl { width: 100%; border-collapse: collapse; font-size: 0.69rem; }
+    table.nb-tbl th, table.nb-tbl td { border: 1px solid var(--border); padding: 0.18rem; text-align: center; }
+    table.nb-tbl input { width: 100%; min-width: 42px; padding: 0.13rem; text-align: center; font-size: 0.69rem; }
+    .feedback { font-size: 0.73rem; padding: 0.42rem 0.55rem; border-radius: 8px; display: none; line-height: 1.4; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .feedback.warn { background: var(--warn-soft); color: var(--warn); }
+    .feedback.err { background: var(--err-soft); color: var(--err); }
+    .viva-q { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem; font-size: 0.73rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .viva-q label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+    @media (max-width: 1060px) {
+      .workspace { grid-template-columns: 1fr; }
+      .panel-steps { position: static; max-height: none; }
+    }
+    @media (max-width: 760px) {
+      .mobile-tabs { display: flex; }
+      .panel-steps, .panel-bench, .panel-nb { display: none; }
+      .tab-active { display: flex !important; }
+      .notebook-grid { grid-template-columns: 1fr; }
+    }
+    @media print {
+      .topbar, .mobile-tabs, .panel-steps, .bench-toolbar, .mass-bar, .no-print { display: none !important; }
+      .workspace { display: block; }
+      .panel-nb { display: flex !important; border: none; box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="appTitle">📐 Parallelogram Law of Vectors – Weight of a Stone</h1>
+      <p id="appSub">Kerala Plus Two Physics Practical • Gravesand's Apparatus &amp; Drafting Lab</p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mLearn" class="active" type="button">Learn</button>
+        <button id="mPractice" type="button">Practice</button>
+        <button id="mExam" type="button">Exam</button>
+      </div>
+      <label class="chip" style="display:flex;align-items:center;gap:0.25rem;">
+        <span>Seed:</span>
+        <input id="seedInput" type="text" value="VEC-402" style="width:76px;padding:0.12rem 0.28rem;" aria-label="Bench Seed" />
+      </label>
+      <button id="newBenchBtn" class="btn btn-sm btn-primary" type="button">🎲 New Bench</button>
+      <button id="langBtn" class="btn btn-sm" type="button">🌐 ML</button>
+      <button id="themeBtn" class="btn btn-sm" type="button">🌓</button>
+      <button id="teacherBtn" class="btn btn-sm" type="button">👩‍🏫 Teacher</button>
+      <button id="muteBtn" class="btn btn-sm" type="button">🔊</button>
+      <button id="printBtn" class="btn btn-sm" type="button">🖨️ Print</button>
+    </div>
+  </header>
+
+  <div id="teacherBar" class="teacher-bar hidden">
+    <span>TEACHER REVEAL:</span>
+    <span id="tTrueW">True Stone W = —</span>
+    <span id="tHanger">Hanger Mass = —</span>
+    <span id="tFric">Pulley Friction = —</span>
+  </div>
+
+  <nav class="mobile-tabs" aria-label="Mobile Sections">
+    <button class="active" data-mtab="bench" type="button">Apparatus / Drafting</button>
+    <button data-mtab="steps" type="button">Steps</button>
+    <button data-mtab="nb" type="button">Notebook &amp; Calc</button>
+  </nav>
+
+  <main class="workspace">
+    <!-- LEFT: Guided Workflow -->
+    <aside class="panel panel-steps" id="panelSteps" aria-label="Workflow Steps">
+      <h2><span id="stepsTitle">📋 Workflow</span> <span id="progChip" class="chip" style="float:right;">0/8</span></h2>
+      <ul id="stepList" class="step-list"></ul>
+    </aside>
+
+    <!-- CENTER + BOTTOM: Gravesand's Board / Drafting Mode + Notebook -->
+    <div class="main-col">
+      <section class="panel panel-bench tab-active" id="panelBench" aria-label="Gravesand Apparatus & Drafting Board">
+        <div class="bench-toolbar">
+          <div class="seg" role="group" aria-label="View Switch">
+            <button id="viewBoardBtn" class="active" type="button">⚖️ Gravesand's Board</button>
+            <button id="viewDraftBtn" type="button">📐 Drafting Sheet</button>
+          </div>
+          <!-- Board tools -->
+          <span id="boardTools" style="display:inline-flex;flex-wrap:wrap;gap:0.3rem;align-items:center;">
+            <button id="clipPaperBtn" class="btn btn-sm" type="button">📌 Paper: UNCLIPPED</button>
+            <button id="tapBoardBtn" class="btn btn-sm" type="button">🔔 Tap Board</button>
+            <button id="pencilMarkBtn" class="btn btn-sm btn-primary" type="button">✏️ Mark Mode: OFF</button>
+            <button id="eraseMarkBtn" class="btn btn-sm" type="button">🧹 Erase Marks: OFF</button>
+            <button id="undoMarkBtn" class="btn btn-sm" type="button" title="Undo last mark (Ctrl+Z)">↩️ Undo Mark</button>
+            <label style="font-size:0.7rem;display:flex;align-items:center;gap:0.2rem;">
+              <span>Board Tilt:</span>
+              <input id="tiltRange" type="range" min="-3" max="3" step="0.5" value="0" style="width:58px;padding:0;" />
+              <span id="tiltLbl">0°</span>
+            </label>
+          </span>
+          <!-- Drafting tools -->
+          <span id="draftTools" class="hidden" style="display:inline-flex;flex-wrap:wrap;gap:0.3rem;align-items:center;">
+            <button class="btn btn-sm active" data-dmode="pencil" type="button">✏️ Pencil</button>
+            <button class="btn btn-sm" data-dmode="eraser" type="button">🧹 Eraser</button>
+            <label style="font-size:0.7rem;display:inline-flex;align-items:center;gap:0.2rem;">Bold: <input id="pencilSizeRange" type="range" min="0.5" max="6" step="0.5" value="2" style="width:58px;padding:0;" /><span id="pencilSizeLbl" style="min-width:30px;font-weight:700;">2.0px</span></label>
+            <button id="togRulerBtn" class="btn btn-sm active" type="button" title="Show/hide Ruler on sheet">📏 Ruler</button>
+            <button id="togProtBtn" class="btn btn-sm" type="button" title="Show/hide Protractor on sheet">📐 Protractor</button>
+            <button id="togCompBtn" class="btn btn-sm" type="button" title="Show/hide Compass on sheet">🧭 Compass</button>
+            <label style="font-size:0.7rem;display:inline-flex;align-items:center;gap:0.2rem;">Angle: <input id="toolRotRange" type="range" min="-180" max="180" step="1" value="0" style="width:72px;padding:0;" /><span id="toolRotLbl" style="min-width:34px;font-weight:700;">0°</span></label>
+            <button id="toolRotResetBtn" class="btn btn-sm" type="button" title="Reset active instrument angle to 0°">↺ 0°</button>
+            <label style="font-size:0.7rem;">Arc r(cm): <input id="compRadiusIn" type="number" step="0.1" value="3.0" style="width:50px;" /></label>
+            <button id="strikeArcBtn" class="btn btn-sm btn-primary" type="button" title="Draw compass arc at current position & angle (Space)">✏️ Strike Arc</button>
+            <button id="saveCaseBtn" class="btn btn-sm btn-ok" type="button">💾 Save Construction</button>
+            <button id="undoDraftBtn" class="btn btn-sm" type="button" title="Undo last line or arc (Ctrl+Z)">↩️ Undo</button>
+            <button id="clearDraftBtn" class="btn btn-sm" type="button">Clear Lines</button>
+          </span>
+          <span id="eqStatusChip" class="chip">Equilibrium: Ready</span>
+        </div>
+
+        <div class="board-wrap">
+          <canvas id="boardCanvas" width="900" height="480" tabindex="0" aria-label="Interactive Vector Board"></canvas>
+        </div>
+
+        <div class="mass-bar">
+          <div style="display:flex;align-items:center;gap:0.25rem;flex-wrap:wrap;">
+            <strong>Left P (Hanger <span id="hangerLblL">10</span>g + Slotted):</strong>
+            <button class="btn btn-sm p-add" data-g="10" type="button">+10g</button>
+            <button class="btn btn-sm p-add" data-g="20" type="button">+20g</button>
+            <button class="btn btn-sm p-add" data-g="50" type="button">+50g</button>
+            <button class="btn btn-sm p-add" data-g="100" type="button">+100g</button>
+            <button class="btn btn-sm" id="pClr" type="button">Reset P</button>
+            <span id="pSlottedChip" class="chip">Slotted: 100 g</span>
+          </div>
+          <div style="display:flex;align-items:center;gap:0.25rem;flex-wrap:wrap;">
+            <strong>Right Q (Hanger <span id="hangerLblR">10</span>g + Slotted):</strong>
+            <button class="btn btn-sm q-add" data-g="10" type="button">+10g</button>
+            <button class="btn btn-sm q-add" data-g="20" type="button">+20g</button>
+            <button class="btn btn-sm q-add" data-g="50" type="button">+50g</button>
+            <button class="btn btn-sm q-add" data-g="100" type="button">+100g</button>
+            <button class="btn btn-sm" id="qClr" type="button">Reset Q</button>
+            <span id="qSlottedChip" class="chip">Slotted: 100 g</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- LAB NOTEBOOK & CALCULATOR -->
+      <section class="panel panel-nb" id="panelNb" aria-label="Lab Notebook">
+        <h2><span id="nbTitle">📓 Lab Notebook &amp; Scientific Calculator (Fill Manually)</span></h2>
+        <div class="notebook-grid">
+          <!-- Observation Table -->
+          <div class="nb-card" style="grid-column: 1 / -1;">
+            <h3>1. Observation &amp; Parallelogram Construction Table (At least 3 Cases)</h3>
+            <div style="font-size:0.71rem;color:var(--muted);">
+              Aim: Verify parallelogram law of vectors &amp; find weight of a stone. Formula: <code>R = √(P² + Q² + 2PQ cosθ)</code>. Remember to include hanger mass in P and Q!
+            </div>
+            <div style="overflow-x:auto;">
+              <table class="nb-tbl">
+                <thead>
+                  <tr>
+                    <th>#</th><th>P (g)</th><th>Q (g)</th><th>Scale (1cm=?g)</th>
+                    <th>OA (cm)</th><th>OB (cm)</th><th>OD (cm)</th><th>θ (°)</th>
+                    <th>R<sub>graph</sub> = OD×scale</th><th>R<sub>analyt</sub> (g)</th>
+                  </tr>
+                </thead>
+                <tbody id="vecBody"></tbody>
+              </table>
+            </div>
+            <div class="nb-row"><span>Mean R (g-wt):</span><input id="meanRG" type="number" step="0.1" /></div>
+            <div class="nb-row"><span>Weight of Stone W (N, using g = 9.8 m/s²):</span><input id="stoneN" type="number" step="0.001" placeholder="e.g. 1.274" /></div>
+            <button id="checkVecBtn" class="btn btn-sm btn-primary no-print" type="button">Check Table &amp; Result</button>
+            <div id="fbVec" class="feedback"></div>
+          </div>
+
+          <!-- Built-in Scientific Calculator -->
+          <div class="nb-card">
+            <h3>2. Scientific Calculator (Check DEG vs RAD!)</h3>
+            <div style="display:flex;gap:0.35rem;align-items:center;justify-content:space-between;">
+              <span style="font-size:0.72rem;">Angle Mode:</span>
+              <button id="calcDegBtn" class="btn btn-sm" type="button">Mode: RAD</button>
+            </div>
+            <div class="nb-row"><span>P (g):</span><input id="cP" type="number" step="1" value="110" /></div>
+            <div class="nb-row"><span>Q (g):</span><input id="cQ" type="number" step="1" value="110" /></div>
+            <div class="nb-row"><span>θ:</span><input id="cTh" type="number" step="0.5" value="80" /></div>
+            <button id="calcRunBtn" class="btn btn-sm btn-primary" type="button">Compute √(P² + Q² + 2PQ cosθ)</button>
+            <div id="calcOut" class="chip" style="text-align:center;font-size:0.82rem;padding:0.35rem;">Result: —</div>
+          </div>
+
+          <!-- Precautions + Viva -->
+          <div class="nb-card">
+            <h3>3. Precautions &amp; 5-Question Viva</h3>
+            <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Board kept vertical using plumb line; paper clipped tightly.</label>
+            <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Pulleys friction-free; board tapped gently before marking.</label>
+            <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Lamp aligned to avoid shadow parallax; hanger mass included.</label>
+            <div id="vivaBox" style="display:flex;flex-direction:column;gap:0.35rem;margin-top:0.25rem;"></div>
+            <button id="checkVivaBtn" class="btn btn-sm btn-primary no-print" type="button">Submit Viva</button>
+            <div id="fbViva" class="feedback"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // =========================================================================
+    // EXPERIMENT CONFIG + DETERMINISTIC SEEDED PHYSICS
+    // =========================================================================
+    function mulberry32(seed) {
+      let a = seed >>> 0;
+      return function() {
+        a |= 0; a = a + 0x6D2B79F5 | 0;
+        let t = Math.imul(a ^ a >>> 15, 1 | a);
+        t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+        return ((t ^ t >>> 14) >>> 0) / 4294967296;
+      };
+    }
+    function hashSeed(str) {
+      let h = 2166136261;
+      for (let i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+      return h >>> 0;
+    }
+
+    const EXPERIMENT_CONFIG = {
+      steps: [
+        { en: "Level board vertical & fix paper with clips", ml: "ബോർഡ് ലംബമാക്കുക, പേപ്പർ ക്ലിപ്പ് ചെയ്യുക" },
+        { en: "Position pulleys & check hanger mass", ml: "പുള്ളികൾ ക്രമീകരിക്കുക" },
+        { en: "Hang P, Q (include hanger!); tap board & settle", ml: "P, Q തൂക്കിയിടുക (ഹാംഗർ ഉൾപ്പെടെ)" },
+        { en: "Mark knot O & shadow points with pencil", ml: "O ഉം നിഴൽ ബിന്ദുക്കളും അടയാളപ്പെടുത്തുക" },
+        { en: "Switch to Drafting Sheet & join lines", ml: "ഡ്രാഫ്റ്റിംഗ് ഷീറ്റിൽ വരകൾ വരയ്ക്കുക" },
+        { en: "Construct parallelogram (compass arcs → D)", ml: "സമാന്തര ചതുർഭുജം നിർമ്മിക്കുക" },
+        { en: "Measure OD, θ; compute R (graph & analytical)", ml: "OD, θ അളന്ന് R കണക്കാക്കുക" },
+        { en: "Verify OD vertical, find W (N) & Viva", ml: "W (N) കണ്ടെത്തി വൈവ പൂർത്തിയാക്കുക" }
+      ],
+      viva: [
+        { q: "Why is the resultant R of P and Q equal to the stone's weight W?", opts: ["At equilibrium, the vector sum P + Q balances the downward weight W", "Because pulleys double the force", "Because threads are elastic"], ans: 0 },
+        { q: "Why should we choose a suitable scale so the parallelogram fills most of the sheet?", opts: ["Larger lengths OA, OB, OD reduce percentage measurement error", "Smaller scales violate equilibrium", "To hide pulley friction"], ans: 0 },
+        { q: "What happens if P + Q ≤ W?", opts: ["Equilibrium is impossible; the stone drops and pulls the knot down", "The angle θ becomes 0°", "The stone floats upward"], ans: 0 },
+        { q: "How does pulley friction affect the experiment?", opts: ["Tension differs slightly from hanging weight, shifting the knot by 1–3°", "It makes W negative", "It turns vectors into scalars"], ans: 0 },
+        { q: "Why must Gravesand's board be strictly vertical?", opts: ["Otherwise threads rub against the board/paper, adding extra friction", "Because gravity acts horizontally", "To make shadows disappear"], ans: 0 }
+      ],
+      generateHiddenState(seedStr) {
+        const rng = mulberry32(hashSeed(seedStr || "VEC-402"));
+        const trueW = Math.round(90 + rng() * 100); // 90 - 190 g
+        const hangerG = [10, 15, 20][Math.floor(rng() * 3)];
+        const frictionPct = +(1.5 + rng() * 2.0).toFixed(1);
+        return { seedStr, trueW, hangerG, frictionPct };
+      }
+    };
+
+    let hidden = EXPERIMENT_CONFIG.generateHiddenState("VEC-402");
+    const lab = {
+      lang: "en", mode: "learn", step: 0, done: new Set(),
+      view: "board", // "board" | "draft"
+      paperClipped: false, paperShiftX: 0, paperShiftY: 0,
+      tiltDeg: 0, markMode: false, eraseMarkMode: false, muted: false, teacherReveal: false,
+      pulleyLx: 230, pulleyRx: 670, pulleyY: 75,
+      pSlotted: 100, qSlotted: 100,
+      lampX: 450, lampY: 40,
+      oscAmp: 0, oscPhase: 0, frictionBias: 0,
+      knotX: 450, knotY: 240, eqOk: true,
+      marks: [], // {x, y, r} on paper
+      // Drafting state
+      dMode: "pencil", pencilSize: 2,
+      showRuler: true, showProt: false, showComp: false, activeInst: "ruler",
+      hoverPt: null, linePreview: null,
+      lines: [], arcs: [], draftHistory: [],
+      ruler: { x: 260, y: 340, deg: 0 },
+      prot: { x: 450, y: 240, deg: 0 },
+      comp: { x: 450, y: 240, deg: 0 },
+      savedCases: [],
+      calcDeg: false // starts in RAD so student must switch to DEG!
+    };
+
+    let actx = null;
+    function beep(freq = 640, dur = 0.03) {
+      if (lab.muted) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!actx && AC) actx = new AC();
+      if (!actx) return;
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(0.04, t); g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.01);
+    }
+
+    // Equilibrium Solver: P sin(a) = Q sin(b), P cos(a) + Q cos(b) = W
+    function solveEquilibrium() {
+      const P = lab.pSlotted + hidden.hangerG;
+      const Q = lab.qSlotted + hidden.hangerG;
+      const W = hidden.trueW;
+      const chip = document.getElementById("eqStatusChip");
+
+      if (Math.abs(P - Q) >= W || P + Q <= W) {
+        lab.eqOk = false;
+        lab.knotX = P > Q ? lab.pulleyLx + 35 : (Q > P ? lab.pulleyRx - 35 : 450);
+        lab.knotY = P + Q <= W ? 355 : 165;
+        chip.textContent = P + Q <= W ? "⚠️ No Equilibrium: P + Q ≤ W (Stone drops!)" : "⚠️ No Equilibrium: |P − Q| ≥ W";
+        return;
+      }
+      lab.eqOk = true;
+      // Minimize potential energy V(x,y) = P*dL + Q*dR - W*y via gradient descent
+      let x = 450, y = 235;
+      for (let it = 0; it < 220; it++) {
+        const dxL = lab.pulleyLx - x, dyL = lab.pulleyY - y, dL = Math.hypot(dxL, dyL) || 1;
+        const dxR = lab.pulleyRx - x, dyR = lab.pulleyY - y, dR = Math.hypot(dxR, dyR) || 1;
+        const fx = P * (dxL / dL) + Q * (dxR / dR);
+        const fy = P * (dyL / dL) + Q * (dyR / dR) + W; // +y is downward
+        x += fx * 0.18; y += fy * 0.18;
+        y = Math.max(120, Math.min(350, y));
+      }
+      // Apply pulley friction + board tilt bias
+      lab.knotX = x + lab.frictionBias + lab.tiltDeg * 3.5;
+      lab.knotY = y + Math.abs(lab.tiltDeg) * 2;
+      chip.textContent = lab.oscAmp > 1.5 ? "⚠️ Oscillating — tap board & wait!" : "✅ Equilibrium settled";
+    }
+
+    // =========================================================================
+    // BOARD & DRAFTING CANVAS RENDERERS
+    // =========================================================================
+    const canvas = document.getElementById("boardCanvas");
+    const ctx = canvas.getContext("2d");
+
+    function drawBoardView() {
+      ctx.clearRect(0, 0, 900, 480);
+      // Wall background
+      ctx.fillStyle = "#e2e8f0"; ctx.fillRect(0, 0, 900, 480);
+
+      // Gravesand's vertical wooden board (tilts slightly with tiltDeg)
+      ctx.save();
+      ctx.translate(450, 240);
+      ctx.rotate((lab.tiltDeg * Math.PI) / 180);
+      ctx.translate(-450, -240);
+
+      ctx.fillStyle = "#b45309"; ctx.fillRect(180, 45, 540, 390);
+      ctx.strokeStyle = "#78350f"; ctx.lineWidth = 4; ctx.strokeRect(180, 45, 540, 390);
+
+      // White drawing sheet (shifts if unclipped)
+      const px = 225 + lab.paperShiftX, py = 85 + lab.paperShiftY;
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(px, py, 450, 310);
+      ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 1; ctx.strokeRect(px, py, 450, 310);
+
+      // Clips
+      if (lab.paperClipped) {
+        ctx.fillStyle = "#334155";
+        ctx.fillRect(px + 10, py - 6, 18, 12); ctx.fillRect(px + 422, py - 6, 18, 12);
+      }
+
+      // Plumb line on left edge of board
+      ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(200, 55); ctx.lineTo(200, 380); ctx.stroke();
+      ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(200, 384, 5, 0, Math.PI * 2); ctx.fill();
+
+      // Pulleys on top rail
+      [lab.pulleyLx, lab.pulleyRx].forEach((ux) => {
+        ctx.fillStyle = "#475569"; ctx.beginPath(); ctx.arc(ux, lab.pulleyY, 14, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#cbd5e1"; ctx.beginPath(); ctx.arc(ux, lab.pulleyY, 6, 0, Math.PI * 2); ctx.fill();
+      });
+
+      const kx = lab.knotX + Math.sin(lab.oscPhase) * lab.oscAmp;
+      const ky = lab.knotY + Math.cos(lab.oscPhase * 1.4) * lab.oscAmp * 0.4;
+
+      // Primary shadow from draggable lamp + faint room light shadow
+      const shOffX = (kx - lab.lampX) * 0.045;
+      const shOffY = (ky - lab.lampY) * 0.045;
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.22)"; ctx.lineWidth = 3;
+      ctx.beginPath(); ctx.moveTo(lab.pulleyLx, lab.pulleyY); ctx.lineTo(kx + shOffX, ky + shOffY); ctx.lineTo(lab.pulleyRx, lab.pulleyY); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(kx + shOffX, ky + shOffY); ctx.lineTo(kx + shOffX, 415); ctx.stroke();
+
+      // Faint 2nd room light shadow
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.09)"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(lab.pulleyLx, lab.pulleyY); ctx.lineTo(kx - 7, ky + 5); ctx.lineTo(lab.pulleyRx, lab.pulleyY); ctx.stroke();
+
+      // Threads
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(140, 310); ctx.lineTo(lab.pulleyLx - 12, lab.pulleyY); ctx.lineTo(lab.pulleyLx, lab.pulleyY);
+      ctx.lineTo(kx, ky); ctx.lineTo(lab.pulleyRx, lab.pulleyY); ctx.lineTo(lab.pulleyRx + 12, lab.pulleyY); ctx.lineTo(760, 310);
+      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx, 370); ctx.stroke();
+
+      // Hangers P & Q + Stone W
+      ctx.fillStyle = "#334155";
+      ctx.fillRect(122, 310, 36, 45); ctx.fillRect(742, 310, 36, 45);
+      ctx.fillStyle = "#fff"; ctx.font = "bold 9px Inter";
+      ctx.fillText(`P=${lab.pSlotted + hidden.hangerG}g`, 118, 370);
+      ctx.fillText(`Q=${lab.qSlotted + hidden.hangerG}g`, 738, 370);
+
+      // Stone
+      ctx.fillStyle = "#64748b";
+      ctx.beginPath(); ctx.ellipse(kx, 385, 16, 20, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText("W?", kx - 8, 388);
+
+      // Knot O
+      ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(kx, ky, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      // Pencil Marks on Paper
+      lab.marks.forEach((m) => {
+        ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(m.x + lab.paperShiftX, m.y + lab.paperShiftY, m.r || 3.2, 0, Math.PI * 2); ctx.fill();
+      });
+      if (lab.eraseMarkMode && lab.hoverPt) {
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(lab.hoverPt.x, lab.hoverPt.y, 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Live Force Diagram in Learn mode
+      if (lab.mode === "learn" && lab.eqOk) {
+        ctx.strokeStyle = "rgba(5, 150, 105, 0.75)"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(kx, ky); ctx.lineTo(kx, ky - 55); ctx.stroke();
+        ctx.fillStyle = "#059669"; ctx.font = "bold 9px Inter"; ctx.fillText("R = W", kx + 6, ky - 48);
+      }
+
+      // Draggable Lamp
+      ctx.fillStyle = "#f59e0b"; ctx.beginPath(); ctx.arc(lab.lampX, lab.lampY, 12, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#0f172a"; ctx.font = "bold 8px Inter"; ctx.fillText("Lamp", lab.lampX - 11, lab.lampY - 15);
+      ctx.restore();
+    }
+
+    function drawDraftView() {
+      ctx.clearRect(0, 0, 900, 480);
+      ctx.fillStyle = "#cbd5e1"; ctx.fillRect(0, 0, 900, 480);
+      // Clean Drafting Sheet (scaled 1.3x from paper)
+      ctx.fillStyle = "#ffffff"; ctx.fillRect(100, 30, 700, 420);
+      ctx.strokeStyle = "#64748b"; ctx.lineWidth = 2; ctx.strokeRect(100, 30, 700, 420);
+
+      // Map paper marks onto drafting sheet
+      const mapPt = (m) => ({ x: 100 + ((m.x - 225) / 450) * 700, y: 30 + ((m.y - 85) / 310) * 420 });
+      lab.marks.forEach((m) => {
+        const p = mapPt(m);
+        ctx.fillStyle = "#0284c7"; ctx.beginPath(); ctx.arc(p.x, p.y, m.r || 4, 0, Math.PI * 2); ctx.fill();
+      });
+
+      // Drawn pencil lines (with per-line thickness & boldness)
+      ctx.lineCap = "round";
+      lab.lines.forEach((ln) => {
+        const w = ln.w || 2;
+        ctx.strokeStyle = w <= 1 ? "#64748b" : w <= 2.5 ? "#0f172a" : "#020617";
+        ctx.lineWidth = w;
+        ctx.beginPath(); ctx.moveTo(ln.x1, ln.y1); ctx.lineTo(ln.x2, ln.y2); ctx.stroke();
+      });
+      if (lab.linePreview) {
+        const w = lab.pencilSize;
+        ctx.strokeStyle = w <= 1 ? "#64748b" : w <= 2.5 ? "#0f172a" : "#020617";
+        ctx.lineWidth = w; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(lab.linePreview.x1, lab.linePreview.y1); ctx.lineTo(lab.linePreview.x2, lab.linePreview.y2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+
+      // Compass arcs
+      ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.6;
+      lab.arcs.forEach((a) => {
+        ctx.beginPath();
+        ctx.arc(a.cx, a.cy, a.rPx, a.startAng ?? -0.8, a.endAng ?? 0.8);
+        ctx.stroke();
+      });
+
+      const drawRotHandle = (hx, hy, isAct) => {
+        ctx.fillStyle = isAct ? "#0284c7" : "#64748b";
+        ctx.strokeStyle = "#ffffff"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(hx, hy, 10, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#ffffff"; ctx.font = "bold 12px Inter";
+        ctx.fillText("↻", hx - 5, hy + 4);
+      };
+
+      // Interactive Ruler (1 cm = 35 px)
+      if (lab.showRuler) {
+        ctx.save();
+        ctx.translate(lab.ruler.x, lab.ruler.y);
+        ctx.rotate((lab.ruler.deg * Math.PI) / 180);
+        ctx.fillStyle = "rgba(254, 243, 199, 0.88)";
+        ctx.strokeStyle = lab.activeInst === "ruler" ? "#0284c7" : "#92400e";
+        ctx.lineWidth = lab.activeInst === "ruler" ? 2 : 1.5;
+        ctx.fillRect(0, 0, 420, 36); ctx.strokeRect(0, 0, 420, 36);
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 9px Inter";
+        for (let mm = 0; mm <= 120; mm++) {
+          const x = mm * 3.5;
+          const cm = mm % 10 === 0;
+          ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, cm ? 14 : mm % 5 === 0 ? 10 : 5); ctx.stroke();
+          if (cm) ctx.fillText(String(mm / 10), x - 3, 27);
+        }
+        ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(420, 18); ctx.lineTo(436, 18); ctx.stroke();
+        drawRotHandle(436, 18, lab.activeInst === "ruler");
+        ctx.restore();
+      }
+
+      // Interactive Protractor
+      if (lab.showProt) {
+        ctx.save();
+        ctx.translate(lab.prot.x, lab.prot.y);
+        ctx.rotate((lab.prot.deg * Math.PI) / 180);
+        ctx.fillStyle = "rgba(224, 242, 254, 0.52)";
+        ctx.strokeStyle = lab.activeInst === "prot" ? "#0284c7" : "#0369a1";
+        ctx.lineWidth = lab.activeInst === "prot" ? 2 : 1.5;
+        ctx.beginPath(); ctx.arc(0, 0, 95, Math.PI, 0); ctx.closePath(); ctx.fill(); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(-8, 0); ctx.lineTo(8, 0); ctx.moveTo(0, -8); ctx.lineTo(0, 4); ctx.stroke();
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 8px Inter";
+        for (let d = 0; d <= 180; d += 1) {
+          const a = Math.PI + (d * Math.PI) / 180;
+          const len = d % 10 === 0 ? 11 : d % 5 === 0 ? 7 : 3.5;
+          ctx.beginPath(); ctx.moveTo(Math.cos(a) * (95 - len), Math.sin(a) * (95 - len)); ctx.lineTo(Math.cos(a) * 95, Math.sin(a) * 95); ctx.stroke();
+          if (d % 30 === 0) ctx.fillText(String(d), Math.cos(a) * 70 - 6, Math.sin(a) * 70 + 3);
+        }
+        ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(0, -95); ctx.lineTo(0, -112); ctx.stroke();
+        drawRotHandle(0, -112, lab.activeInst === "prot");
+        ctx.restore();
+      }
+
+      // Interactive Compass
+      if (lab.showComp) {
+        const rCm = parseFloat(document.getElementById("compRadiusIn").value) || 3;
+        const rPx = rCm * 35;
+        ctx.save();
+        ctx.translate(lab.comp.x, lab.comp.y);
+        ctx.rotate((lab.comp.deg * Math.PI) / 180);
+        ctx.setLineDash([4, 4]);
+        ctx.strokeStyle = "rgba(220, 38, 38, 0.55)"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.arc(0, 0, rPx, -0.75, 0.75); ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.strokeStyle = "#475569"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(rPx * 0.5, -36); ctx.lineTo(rPx, 0); ctx.stroke();
+        ctx.fillStyle = "#334155"; ctx.beginPath(); ctx.arc(rPx * 0.5, -36, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#0f172a"; ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.arc(0, 0, 7, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+        ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(rPx, 0, 4, 0, Math.PI * 2); ctx.fill();
+        ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 1.5;
+        ctx.beginPath(); ctx.moveTo(rPx, 0); ctx.lineTo(rPx + 18, 0); ctx.stroke();
+        drawRotHandle(rPx + 18, 0, lab.activeInst === "comp");
+        ctx.restore();
+      }
+
+      // Eraser brush cursor
+      if (lab.dMode === "eraser" && lab.hoverPt) {
+        ctx.strokeStyle = "#dc2626"; ctx.lineWidth = 1.5; ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.arc(lab.hoverPt.x, lab.hoverPt.y, 14, 0, Math.PI * 2); ctx.stroke();
+        ctx.setLineDash([]);
+      }
+    }
+
+    function normDeg(d) {
+      let x = Math.round(d);
+      while (x > 180) x -= 360;
+      while (x < -180) x += 360;
+      return x;
+    }
+
+    function syncRotUI() {
+      const sl = document.getElementById("toolRotRange");
+      const lb = document.getElementById("toolRotLbl");
+      if (!sl || !lb) return;
+      const deg = lab.activeInst === "ruler" ? lab.ruler.deg : lab.activeInst === "prot" ? lab.prot.deg : lab.comp.deg;
+      sl.value = normDeg(deg);
+      lb.textContent = `${normDeg(deg)}°`;
+    }
+
+    function setActiveToolDeg(deg) {
+      const d = normDeg(deg);
+      if (lab.activeInst === "ruler") lab.ruler.deg = d;
+      else if (lab.activeInst === "prot") lab.prot.deg = d;
+      else if (lab.activeInst === "comp") lab.comp.deg = d;
+      syncRotUI();
+    }
+
+    function strikeCompassArc() {
+      if (!lab.showComp) {
+        lab.showComp = true;
+        document.getElementById("togCompBtn").classList.add("active");
+      }
+      lab.activeInst = "comp";
+      syncRotUI();
+      const rCm = parseFloat(document.getElementById("compRadiusIn").value) || 3;
+      const rad = (lab.comp.deg * Math.PI) / 180;
+      lab.arcs.push({ cx: lab.comp.x, cy: lab.comp.y, rPx: rCm * 35, startAng: rad - 0.75, endAng: rad + 0.75 });
+      lab.draftHistory.push("arc");
+      beep(720, 0.03);
+    }
+
+    function undoDraft() {
+      const last = lab.draftHistory.pop();
+      if (last === "line") lab.lines.pop();
+      else if (last === "arc") lab.arcs.pop();
+      else if (lab.lines.length) lab.lines.pop();
+      else if (lab.arcs.length) lab.arcs.pop();
+      beep(500, 0.02);
+    }
+
+    function undoMark() {
+      if (lab.marks.length) { lab.marks.pop(); beep(500, 0.02); }
+    }
+
+    function distToSeg(px, py, x1, y1, x2, y2) {
+      const dx = x2 - x1, dy = y2 - y1, l2 = dx * dx + dy * dy;
+      if (l2 === 0) return Math.hypot(px - x1, py - y1);
+      const t = Math.max(0, Math.min(1, ((px - x1) * dx + (py - y1) * dy) / l2));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function eraseDraftAt(p) {
+      const R = 14;
+      lab.lines = lab.lines.filter((ln) => distToSeg(p.x, p.y, ln.x1, ln.y1, ln.x2, ln.y2) > R);
+      lab.arcs = lab.arcs.filter((a) => Math.abs(Math.hypot(p.x - a.cx, p.y - a.cy) - a.rPx) > R);
+      lab.marks = lab.marks.filter((m) => {
+        const mx = 100 + ((m.x - 225) / 450) * 700, my = 30 + ((m.y - 85) / 310) * 420;
+        return Math.hypot(p.x - mx, p.y - my) > R;
+      });
+    }
+
+    function setupPointer() {
+      let drag = null, lineStart = null, dragOff = { x: 0, y: 0 };
+      const toLog = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        return { x: (ev.clientX - r.left) * (900 / r.width), y: (ev.clientY - r.top) * (480 / r.height) };
+      };
+      const rotHandlePos = (inst) => {
+        if (inst === "ruler") {
+          const a = (lab.ruler.deg * Math.PI) / 180;
+          return { x: lab.ruler.x + 436 * Math.cos(a) - 18 * Math.sin(a), y: lab.ruler.y + 436 * Math.sin(a) + 18 * Math.cos(a) };
+        }
+        if (inst === "prot") {
+          const a = (lab.prot.deg * Math.PI) / 180;
+          return { x: lab.prot.x + 112 * Math.sin(a), y: lab.prot.y - 112 * Math.cos(a) };
+        }
+        if (inst === "comp") {
+          const rPx = (parseFloat(document.getElementById("compRadiusIn").value) || 3) * 35;
+          const a = (lab.comp.deg * Math.PI) / 180;
+          return { x: lab.comp.x + (rPx + 18) * Math.cos(a), y: lab.comp.y + (rPx + 18) * Math.sin(a) };
+        }
+        return null;
+      };
+      const toLocal = (p, ox, oy, deg) => {
+        const a = (-deg * Math.PI) / 180, dx = p.x - ox, dy = p.y - oy;
+        return { x: dx * Math.cos(a) - dy * Math.sin(a), y: dx * Math.sin(a) + dy * Math.cos(a) };
+      };
+      canvas.addEventListener("pointerdown", (ev) => {
+        const p = toLog(ev);
+        if (lab.view === "board") {
+          if (lab.eraseMarkMode) {
+            drag = "erase_board";
+            lab.marks = lab.marks.filter((m) => Math.hypot(p.x - (m.x + lab.paperShiftX), p.y - (m.y + lab.paperShiftY)) > 14);
+            return;
+          }
+          if (lab.markMode) {
+            if (!lab.paperClipped) { lab.paperShiftX += (Math.random() - 0.5) * 14; lab.paperShiftY += (Math.random() - 0.5) * 10; }
+            lab.marks.push({ x: p.x - lab.paperShiftX, y: p.y - lab.paperShiftY, r: 1.5 + lab.pencilSize * 0.7 });
+            beep(880, 0.03);
+            return;
+          }
+          if (Math.hypot(p.x - lab.lampX, p.y - lab.lampY) < 22) drag = "lamp";
+          else if (Math.hypot(p.x - lab.pulleyLx, p.y - lab.pulleyY) < 24) drag = "pL";
+          else if (Math.hypot(p.x - lab.pulleyRx, p.y - lab.pulleyY) < 24) drag = "pR";
+        } else {
+          // 1. Check rotate handles of all visible instruments
+          for (const [inst, vis] of [["comp", lab.showComp], ["prot", lab.showProt], ["ruler", lab.showRuler]]) {
+            if (!vis) continue;
+            const rh = rotHandlePos(inst);
+            if (rh && Math.hypot(p.x - rh.x, p.y - rh.y) < 16) {
+              lab.activeInst = inst; syncRotUI();
+              drag = "rot_" + inst;
+              return;
+            }
+          }
+          // 2. If Eraser mode, erase on click & drag
+          if (lab.dMode === "eraser") {
+            drag = "erase_draft";
+            eraseDraftAt(p);
+            return;
+          }
+          // 3. Check instrument bodies so user can move any visible tool while keeping Pencil active
+          if (lab.showComp && Math.hypot(p.x - lab.comp.x, p.y - lab.comp.y) < 20) {
+            lab.activeInst = "comp"; syncRotUI();
+            drag = "comp"; dragOff = { x: p.x - lab.comp.x, y: p.y - lab.comp.y };
+            return;
+          }
+          if (lab.showProt) {
+            const lp = toLocal(p, lab.prot.x, lab.prot.y, lab.prot.deg);
+            if (lp.y <= 6 && lp.y >= -96 && Math.hypot(lp.x, lp.y) <= 96) {
+              lab.activeInst = "prot"; syncRotUI();
+              drag = "prot"; dragOff = { x: p.x - lab.prot.x, y: p.y - lab.prot.y };
+              return;
+            }
+          }
+          if (lab.showRuler) {
+            const lp = toLocal(p, lab.ruler.x, lab.ruler.y, lab.ruler.deg);
+            if (lp.x >= 0 && lp.x <= 420 && lp.y >= 4 && lp.y <= 36) {
+              lab.activeInst = "ruler"; syncRotUI();
+              drag = "ruler"; dragOff = { x: p.x - lab.ruler.x, y: p.y - lab.ruler.y };
+              return;
+            }
+          }
+          // 4. Otherwise draw pencil line!
+          if (lab.dMode === "pencil") {
+            lineStart = p;
+            lab.linePreview = { x1: p.x, y1: p.y, x2: p.x, y2: p.y };
+          }
+        }
+      });
+      canvas.addEventListener("pointermove", (ev) => {
+        const p = toLog(ev);
+        lab.hoverPt = p;
+        if (lineStart) { lab.linePreview = { x1: lineStart.x, y1: lineStart.y, x2: p.x, y2: p.y }; }
+        if (!drag) return;
+        if (drag === "erase_board") {
+          lab.marks = lab.marks.filter((m) => Math.hypot(p.x - (m.x + lab.paperShiftX), p.y - (m.y + lab.paperShiftY)) > 14);
+        }
+        if (drag === "erase_draft") eraseDraftAt(p);
+        if (drag === "lamp") { lab.lampX = Math.max(200, Math.min(700, p.x)); lab.lampY = Math.max(20, Math.min(100, p.y)); }
+        if (drag === "pL") { lab.pulleyLx = Math.max(200, Math.min(410, p.x)); lab.oscAmp = 10; solveEquilibrium(); }
+        if (drag === "pR") { lab.pulleyRx = Math.max(490, Math.min(700, p.x)); lab.oscAmp = 10; solveEquilibrium(); }
+        if (drag === "ruler") { lab.ruler.x = p.x - dragOff.x; lab.ruler.y = p.y - dragOff.y; }
+        if (drag === "prot") { lab.prot.x = p.x - dragOff.x; lab.prot.y = p.y - dragOff.y; }
+        if (drag === "comp") { lab.comp.x = p.x - dragOff.x; lab.comp.y = p.y - dragOff.y; }
+        if (drag === "rot_ruler") setActiveToolDeg((Math.atan2(p.y - lab.ruler.y, p.x - lab.ruler.x) * 180) / Math.PI);
+        if (drag === "rot_prot") setActiveToolDeg((Math.atan2(p.y - lab.prot.y, p.x - lab.prot.x) * 180) / Math.PI + 90);
+        if (drag === "rot_comp") setActiveToolDeg((Math.atan2(p.y - lab.comp.y, p.x - lab.comp.x) * 180) / Math.PI);
+      });
+      canvas.addEventListener("pointerup", (ev) => {
+        if (lineStart) {
+          const p = toLog(ev);
+          if (Math.hypot(p.x - lineStart.x, p.y - lineStart.y) > 8) {
+            lab.lines.push({ x1: lineStart.x, y1: lineStart.y, x2: p.x, y2: p.y, w: lab.pencilSize });
+            lab.draftHistory.push("line");
+          }
+          lineStart = null;
+          lab.linePreview = null;
+        }
+        drag = null;
+      });
+      canvas.addEventListener("pointerleave", () => { lab.hoverPt = null; });
+      canvas.addEventListener("dblclick", () => {
+        if (lab.view === "draft" && lab.showComp) strikeCompassArc();
+      });
+      canvas.addEventListener("wheel", (ev) => {
+        if (lab.view !== "draft") return;
+        ev.preventDefault();
+        const step = ev.shiftKey ? 5 : 2;
+        const cur = lab.activeInst === "ruler" ? lab.ruler.deg : lab.activeInst === "prot" ? lab.prot.deg : lab.comp.deg;
+        setActiveToolDeg(cur + (ev.deltaY > 0 ? step : -step));
+      }, { passive: false });
+      canvas.addEventListener("keydown", (ev) => {
+        if (lab.view !== "draft") return;
+        if (ev.key === " " || ev.key === "Enter") {
+          if (lab.showComp) { ev.preventDefault(); strikeCompassArc(); }
+          return;
+        }
+        const step = ev.shiftKey ? 5 : 1;
+        const cur = lab.activeInst === "ruler" ? lab.ruler.deg : lab.activeInst === "prot" ? lab.prot.deg : lab.comp.deg;
+        if (ev.key === "q" || ev.key === "Q" || ev.key === "[" || ev.key === "ArrowLeft") { ev.preventDefault(); setActiveToolDeg(cur - step); }
+        if (ev.key === "e" || ev.key === "E" || ev.key === "]" || ev.key === "ArrowRight") { ev.preventDefault(); setActiveToolDeg(cur + step); }
+      });
+    }
+
+    function loop() {
+      if (lab.oscAmp > 0.1) { lab.oscPhase += 0.14; lab.oscAmp *= 0.985; } else lab.oscAmp = 0;
+      if (lab.view === "board") drawBoardView(); else drawDraftView();
+      requestAnimationFrame(loop);
+    }
+
+    function showFb(id, type, msg) {
+      const el = document.getElementById(id); el.className = `feedback show ${type}`; el.textContent = msg;
+    }
+
+    function renderSteps() {
+      document.getElementById("stepList").innerHTML = EXPERIMENT_CONFIG.steps.map((s, i) => `
+        <li class="step-item ${i === lab.step ? "active" : ""} ${lab.done.has(i) ? "done" : ""}" onclick="lab.step=${i};renderSteps();">
+          <span class="step-badge">${lab.done.has(i) ? "✓" : i + 1}</span>
+          <span>${s[lab.lang]}</span>
+        </li>`).join("");
+      document.getElementById("progChip").textContent = `${lab.done.size}/${EXPERIMENT_CONFIG.steps.length}`;
+    }
+
+    function init() {
+      let rows = "";
+      for (let i = 0; i < 3; i++) {
+        rows += `<tr><td>${i + 1}</td><td><input id="vp_${i}" type="number"/></td><td><input id="vq_${i}" type="number"/></td><td><input id="vs_${i}" type="number"/></td><td><input id="voa_${i}" type="number" step="0.1"/></td><td><input id="vob_${i}" type="number" step="0.1"/></td><td><input id="vod_${i}" type="number" step="0.1"/></td><td><input id="vth_${i}" type="number" step="0.5"/></td><td><input id="vrg_${i}" type="number" step="0.1"/></td><td><input id="vra_${i}" type="number" step="0.1"/></td></tr>`;
+      }
+      document.getElementById("vecBody").innerHTML = rows;
+      document.getElementById("vivaBox").innerHTML = EXPERIMENT_CONFIG.viva.map((v, i) => `
+        <div class="viva-q"><div><strong>Q${i + 1}.</strong> ${v.q}</div>
+        ${v.opts.map((o, oi) => `<label><input type="radio" name="viva_${i}" value="${oi}"/> ${o}</label>`).join("")}</div>`).join("");
+
+      document.getElementById("hangerLblL").textContent = hidden.hangerG;
+      document.getElementById("hangerLblR").textContent = hidden.hangerG;
+      renderSteps();
+      solveEquilibrium();
+      setupPointer();
+      requestAnimationFrame(loop);
+
+      // View toggle
+      document.getElementById("viewBoardBtn").addEventListener("click", (e) => {
+        lab.view = "board"; e.target.classList.add("active"); document.getElementById("viewDraftBtn").classList.remove("active");
+        document.getElementById("boardTools").classList.remove("hidden"); document.getElementById("draftTools").classList.add("hidden");
+      });
+      document.getElementById("viewDraftBtn").addEventListener("click", (e) => {
+        lab.view = "draft"; e.target.classList.add("active"); document.getElementById("viewBoardBtn").classList.remove("active");
+        document.getElementById("draftTools").classList.remove("hidden"); document.getElementById("boardTools").classList.add("hidden");
+        lab.done.add(4); renderSteps();
+      });
+
+      document.getElementById("clipPaperBtn").addEventListener("click", (e) => {
+        lab.paperClipped = !lab.paperClipped;
+        e.target.textContent = lab.paperClipped ? "📌 Paper: CLIPPED ✓" : "📌 Paper: UNCLIPPED";
+        e.target.classList.toggle("btn-ok", lab.paperClipped);
+        if (lab.paperClipped) { lab.done.add(0); renderSteps(); }
+      });
+      document.getElementById("tapBoardBtn").addEventListener("click", () => {
+        lab.frictionBias = (Math.random() - 0.5) * 2; lab.oscAmp = 0; solveEquilibrium(); beep(420, 0.04);
+      });
+      document.getElementById("pencilMarkBtn").addEventListener("click", (e) => {
+        lab.markMode = !lab.markMode;
+        if (lab.markMode) { lab.eraseMarkMode = false; document.getElementById("eraseMarkBtn").textContent = "🧹 Erase Marks: OFF"; }
+        e.target.textContent = `✏️ Mark Mode: ${lab.markMode ? "ON" : "OFF"}`;
+      });
+      document.getElementById("eraseMarkBtn").addEventListener("click", (e) => {
+        lab.eraseMarkMode = !lab.eraseMarkMode;
+        if (lab.eraseMarkMode) { lab.markMode = false; document.getElementById("pencilMarkBtn").textContent = "✏️ Mark Mode: OFF"; }
+        e.target.textContent = `🧹 Erase Marks: ${lab.eraseMarkMode ? "ON" : "OFF"}`;
+        e.target.classList.toggle("active", lab.eraseMarkMode);
+      });
+      document.getElementById("tiltRange").addEventListener("input", (e) => {
+        lab.tiltDeg = parseFloat(e.target.value); document.getElementById("tiltLbl").textContent = `${lab.tiltDeg}°`; solveEquilibrium();
+      });
+
+      document.querySelectorAll(".p-add").forEach((b) => b.addEventListener("click", () => {
+        lab.pSlotted += parseInt(b.dataset.g, 10); document.getElementById("pSlottedChip").textContent = `Slotted: ${lab.pSlotted} g`;
+        lab.oscAmp = 10; solveEquilibrium(); beep(600, 0.03);
+      }));
+      document.querySelectorAll(".q-add").forEach((b) => b.addEventListener("click", () => {
+        lab.qSlotted += parseInt(b.dataset.g, 10); document.getElementById("qSlottedChip").textContent = `Slotted: ${lab.qSlotted} g`;
+        lab.oscAmp = 10; solveEquilibrium(); beep(600, 0.03);
+      }));
+      document.getElementById("pClr").addEventListener("click", () => { lab.pSlotted = 0; document.getElementById("pSlottedChip").textContent = "Slotted: 0 g"; solveEquilibrium(); });
+      document.getElementById("qClr").addEventListener("click", () => { lab.qSlotted = 0; document.getElementById("qSlottedChip").textContent = "Slotted: 0 g"; solveEquilibrium(); });
+
+      document.querySelectorAll("[data-dmode]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-dmode]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); lab.dMode = b.dataset.dmode;
+      }));
+      document.getElementById("pencilSizeRange").addEventListener("input", (e) => {
+        lab.pencilSize = parseFloat(e.target.value);
+        document.getElementById("pencilSizeLbl").textContent = `${lab.pencilSize.toFixed(1)}px`;
+      });
+      const toggleInst = (id, key, instName) => {
+        document.getElementById(id).addEventListener("click", (e) => {
+          lab[key] = !lab[key];
+          e.target.classList.toggle("active", lab[key]);
+          if (lab[key]) { lab.activeInst = instName; syncRotUI(); }
+        });
+      };
+      toggleInst("togRulerBtn", "showRuler", "ruler");
+      toggleInst("togProtBtn", "showProt", "prot");
+      toggleInst("togCompBtn", "showComp", "comp");
+      document.getElementById("toolRotRange").addEventListener("input", (e) => {
+        setActiveToolDeg(parseFloat(e.target.value));
+      });
+      document.getElementById("toolRotResetBtn").addEventListener("click", () => setActiveToolDeg(0));
+      document.getElementById("strikeArcBtn").addEventListener("click", () => strikeCompassArc());
+      document.getElementById("undoMarkBtn").addEventListener("click", undoMark);
+      document.getElementById("undoDraftBtn").addEventListener("click", undoDraft);
+      document.getElementById("clearDraftBtn").addEventListener("click", () => { lab.lines = []; lab.arcs = []; lab.draftHistory = []; });
+      window.addEventListener("keydown", (ev) => {
+        if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === "z") {
+          ev.preventDefault();
+          if (lab.view === "draft") undoDraft();
+          else undoMark();
+        }
+      });
+      document.getElementById("saveCaseBtn").addEventListener("click", () => {
+        lab.savedCases.push({ lines: [...lab.lines], arcs: [...lab.arcs] });
+        lab.done.add(5); renderSteps(); beep(900, 0.05);
+      });
+
+      // Calculator
+      document.getElementById("calcDegBtn").addEventListener("click", (e) => {
+        lab.calcDeg = !lab.calcDeg; e.target.textContent = `Mode: ${lab.calcDeg ? "DEG" : "RAD"}`;
+      });
+      document.getElementById("calcRunBtn").addEventListener("click", () => {
+        const P = parseFloat(document.getElementById("cP").value) || 0;
+        const Q = parseFloat(document.getElementById("cQ").value) || 0;
+        const th = parseFloat(document.getElementById("cTh").value) || 0;
+        const rad = lab.calcDeg ? (th * Math.PI) / 180 : th;
+        const R = Math.sqrt(Math.max(0, P * P + Q * Q + 2 * P * Q * Math.cos(rad)));
+        document.getElementById("calcOut").textContent = `Result: ${R.toFixed(2)} g-wt (${lab.calcDeg ? "DEG" : "RAD ⚠️"})`;
+      });
+
+      // Checking
+      document.getElementById("checkVecBtn").addEventListener("click", () => {
+        for (let i = 0; i < 3; i++) {
+          const P = parseFloat(document.getElementById(`vp_${i}`).value), Q = parseFloat(document.getElementById(`vq_${i}`).value);
+          const sc = parseFloat(document.getElementById(`vs_${i}`).value), od = parseFloat(document.getElementById(`vod_${i}`).value);
+          const th = parseFloat(document.getElementById(`vth_${i}`).value), rg = parseFloat(document.getElementById(`vrg_${i}`).value), ra = parseFloat(document.getElementById(`vra_${i}`).value);
+          if ([P, Q, sc, od, th, rg, ra].some(isNaN)) { showFb("fbVec", "warn", `Complete all fields in Case ${i + 1}.`); return; }
+          if (Math.abs(rg - od * sc) > 5) { showFb("fbVec", "err", `Case ${i + 1}: Check R_graph = OD × scale.`); return; }
+          const expRa = Math.sqrt(P * P + Q * Q + 2 * P * Q * Math.cos((th * Math.PI) / 180));
+          if (Math.abs(ra - expRa) > 6) { showFb("fbVec", "err", `Case ${i + 1}: Analytical R differs—check if your calculator was in RAD instead of DEG!`); return; }
+        }
+        const mR = parseFloat(document.getElementById("meanRG").value), wN = parseFloat(document.getElementById("stoneN").value);
+        if (isNaN(mR) || isNaN(wN)) { showFb("fbVec", "warn", "Enter Mean R (g-wt) and Weight in Newtons."); return; }
+        if (Math.abs(wN - (mR / 1000) * 9.8) > 0.08) { showFb("fbVec", "err", "Newton conversion slip: W(N) = (Mean R ÷ 1000) × 9.8."); return; }
+        lab.done.add(6); renderSteps(); beep(920, 0.06);
+        showFb("fbVec", "ok", `✅ Parallelogram Law verified! Mean W = ${mR.toFixed(1)} g-wt = ${wN.toFixed(3)} N.`);
+      });
+
+      document.getElementById("checkVivaBtn").addEventListener("click", () => {
+        let sc = 0;
+        EXPERIMENT_CONFIG.viva.forEach((v, i) => {
+          const sel = document.querySelector(`input[name="viva_${i}"]:checked`);
+          if (sel && parseInt(sel.value, 10) === v.ans) sc++;
+        });
+        lab.done.add(7); renderSteps();
+        showFb("fbViva", "ok", `Viva Score: ${sc} / 5`);
+      });
+
+      // Topbar
+      document.getElementById("newBenchBtn").addEventListener("click", () => {
+        const s = `VEC-${Math.floor(100 + Math.random() * 900)}`;
+        document.getElementById("seedInput").value = s;
+        hidden = EXPERIMENT_CONFIG.generateHiddenState(s);
+        document.getElementById("hangerLblL").textContent = hidden.hangerG;
+        document.getElementById("hangerLblR").textContent = hidden.hangerG;
+        solveEquilibrium();
+      });
+      document.getElementById("teacherBtn").addEventListener("click", () => {
+        lab.teacherReveal = !lab.teacherReveal;
+        document.getElementById("teacherBar").classList.toggle("hidden", !lab.teacherReveal);
+        document.getElementById("tTrueW").textContent = `True Stone W = ${hidden.trueW} g`;
+        document.getElementById("tHanger").textContent = `Hanger Mass = ${hidden.hangerG} g`;
+        document.getElementById("tFric").textContent = `Pulley Friction = ${hidden.frictionPct}%`;
+      });
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        document.documentElement.setAttribute("data-theme", cur === "light" ? "dark" : cur === "dark" ? "contrast" : "light");
+      });
+      document.getElementById("langBtn").addEventListener("click", (e) => {
+        lab.lang = lab.lang === "en" ? "ml" : "en";
+        e.target.textContent = lab.lang === "en" ? "🌐 ML" : "🌐 EN";
+        document.getElementById("appTitle").textContent = lab.lang === "ml" ? "📐 സമാന്തര ചതുർഭുജ നിയമം – കല്ലിന്റെ ഭാരം" : "📐 Parallelogram Law of Vectors – Weight of a Stone";
+        renderSteps();
+      });
+      document.getElementById("muteBtn").addEventListener("click", (e) => { lab.muted = !lab.muted; e.target.textContent = lab.muted ? "🔇" : "🔊"; });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.querySelectorAll(".mobile-tabs button").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".mobile-tabs button").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active");
+        const t = b.dataset.mtab;
+        document.getElementById("panelBench").classList.toggle("tab-active", t === "bench");
+        document.getElementById("panelSteps").classList.toggle("tab-active", t === "steps");
+        document.getElementById("panelNb").classList.toggle("tab-active", t === "nb");
+      }));
+    }
+
+    init();
+  </script>
+</body>
+</html>
+

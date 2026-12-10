@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Refraction Through a Glass Prism – i–d Curve &amp; Refractive Index | Kerala Plus Two Physics Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f1f5f9; --surface: #ffffff; --surface-2: #f8fafc; --border: #cbd5e1;
+      --text: #0f172a; --muted: #475569; --primary: #0369a1; --primary-soft: #e0f2fe;
+      --ok: #059669; --ok-soft: #d1fae5; --warn: #d97706; --warn-soft: #fef3c7;
+      --err: #dc2626; --err-soft: #fee2e2;
+      --shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120; --surface: #111b2e; --surface-2: #17233b; --border: #2a3a58;
+      --text: #f1f5f9; --muted: #94a3b8; --primary: #38bdf8; --primary-soft: #0c2b47;
+      --ok: #34d399; --ok-soft: #064e3b; --warn: #fbbf24; --warn-soft: #451a03;
+      --err: #f87171; --err-soft: #450a0a;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', 'Noto Sans Malayalam', system-ui, sans-serif;
+      background: var(--bg); color: var(--text); min-height: 100vh;
+      display: flex; flex-direction: column; line-height: 1.4;
+    }
+    .topbar {
+      background: var(--surface); border-bottom: 1px solid var(--border);
+      padding: 0.48rem 0.85rem; display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 0.45rem; position: sticky; top: 0; z-index: 40;
+    }
+    .brand h1 { font-size: 0.95rem; font-weight: 800; color: var(--primary); }
+    .brand p { font-size: 0.7rem; color: var(--muted); }
+    .top-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.35rem; }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      padding: 0.32rem 0.58rem; border-radius: 8px; font-size: 0.73rem; font-weight: 600;
+      cursor: pointer; min-height: 29px; display: inline-flex; align-items: center; gap: 0.25rem;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn-sm { padding: 0.2rem 0.45rem; font-size: 0.69rem; min-height: 25px; }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .btn-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    input, select {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      border-radius: 6px; padding: 0.24rem 0.38rem; font-size: 0.73rem;
+    }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+    .seg button { border: none; background: var(--surface-2); color: var(--muted); padding: 0.24rem 0.5rem; font-size: 0.71rem; font-weight: 600; cursor: pointer; }
+    .seg button.active { background: var(--primary); color: #fff; }
+    .chip { font-size: 0.69rem; font-weight: 600; padding: 0.16rem 0.46rem; border-radius: 999px; background: var(--surface-2); border: 1px solid var(--border); }
+    .hidden { display: none !important; }
+
+    .layout {
+      flex: 1; display: grid; grid-template-columns: minmax(0, 1.38fr) minmax(350px, 1fr);
+      gap: 0.75rem; padding: 0.75rem; max-width: 1650px; width: 100%; margin: 0 auto;
+    }
+    .panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: var(--shadow); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .hint-banner {
+      background: var(--primary-soft); color: var(--primary); border-bottom: 1px solid var(--border);
+      padding: 0.42rem 0.7rem; font-size: 0.74rem; font-weight: 600;
+    }
+    .bench-toolbar {
+      padding: 0.42rem 0.65rem; background: var(--surface-2); border-bottom: 1px solid var(--border);
+      display: flex; flex-wrap: wrap; gap: 0.32rem; align-items: center;
+    }
+    .board-wrap {
+      padding: 0.45rem; background: #cbd5e1; display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    [data-theme="dark"] .board-wrap { background: #1e293b; }
+    #boardCanvas {
+      width: 100%; height: auto; aspect-ratio: 840 / 500;
+      border-radius: 8px; touch-action: none; display: block; background: #ffffff;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.16);
+    }
+    .eye-panel {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.45rem 0.6rem; display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    #eyeCanvas {
+      width: 100%; height: 115px; border-radius: 6px; background: #f8fafc; border: 1px solid var(--border);
+    }
+
+    .tabs { display: flex; border-bottom: 1px solid var(--border); background: var(--surface-2); }
+    .tabs button {
+      flex: 1; padding: 0.52rem; border: none; background: transparent; color: var(--muted);
+      font-size: 0.76rem; font-weight: 700; cursor: pointer; border-bottom: 2px solid transparent;
+    }
+    .tabs button.active { color: var(--primary); border-bottom-color: var(--primary); background: var(--surface); }
+    .tab-pane { display: none; padding: 0.7rem; overflow-y: auto; max-height: calc(100vh - 110px); flex-direction: column; gap: 0.6rem; }
+    .tab-pane.active { display: flex; }
+
+    .nb-card {
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 10px;
+      padding: 0.58rem; display: flex; flex-direction: column; gap: 0.38rem;
+    }
+    .nb-card h3 { font-size: 0.79rem; font-weight: 700; color: var(--primary); }
+    .nb-row { display: flex; justify-content: space-between; align-items: center; gap: 0.4rem; font-size: 0.73rem; }
+    .nb-row input { width: 110px; }
+    table.obs { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+    table.obs th, table.obs td { border: 1px solid var(--border); padding: 0.2rem; text-align: center; }
+    table.obs input { width: 100%; min-width: 44px; padding: 0.14rem; text-align: center; font-size: 0.7rem; }
+    .feedback { font-size: 0.73rem; padding: 0.42rem 0.55rem; border-radius: 8px; display: none; line-height: 1.4; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: var(--ok-soft); color: var(--ok); }
+    .feedback.warn { background: var(--warn-soft); color: var(--warn); }
+    .feedback.err { background: var(--err-soft); color: var(--err); }
+    .viva-q { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.45rem; font-size: 0.73rem; display: flex; flex-direction: column; gap: 0.2rem; }
+    .viva-q label { display: flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+
+    @media (max-width: 1020px) {
+      .layout { grid-template-columns: 1fr; }
+      .tab-pane { max-height: none; }
+    }
+    @media print {
+      .topbar, .bench-toolbar, .eye-panel, .tabs, .no-print { display: none !important; }
+      .layout { display: block; }
+      .tab-pane { display: flex !important; max-height: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="appTitle">🔺 Glass Prism – i–d Curve &amp; Refractive Index</h1>
+      <p id="appSub">Kerala Plus Two Physics Practical • 2D Snell's Law Ray Tracer</p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" role="group" aria-label="Mode">
+        <button id="mGuided" class="active" type="button">Guided</button>
+        <button id="mPractice" type="button">Practice</button>
+        <button id="mExam" type="button">Exam</button>
+      </div>
+      <span id="examTimerChip" class="chip hidden">⏱ 00:00</span>
+      <button id="langBtn" class="btn btn-sm" type="button">🌐 ML</button>
+      <button id="themeBtn" class="btn btn-sm" type="button">🌙</button>
+      <button id="muteBtn" class="btn btn-sm" type="button">🔊</button>
+      <button id="printBtn" class="btn btn-sm" type="button">🖨️ Print</button>
+      <button id="resetBtn" class="btn btn-sm" type="button">🔄 New Session</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: Top-Down Drawing Board + Eye View -->
+    <section class="panel" aria-label="Drawing Board">
+      <div id="guidedHint" class="hint-banner">
+        Step 1: Place the prism, click <strong>✏️ Trace Outline</strong>, draw the Normal &amp; Incident Ray (i ≈ 30–35°), fix P1 &amp; P2, then use <strong>👁️ Eye View</strong> to align P3 &amp; P4!
+      </div>
+
+      <div class="bench-toolbar">
+        <button class="btn btn-sm active" data-tool="pencil" type="button" title="Draw 0.3 mm pencil lines">✏️ Pencil</button>
+        <button class="btn btn-sm" data-tool="pin" type="button" title="Click on paper to fix pins P1, P2, P3, P4">📍 Fix Pin</button>
+        <button class="btn btn-sm" data-tool="ruler" type="button" title="Drag/rotate ruler (1 mm ticks)">📏 Ruler</button>
+        <button class="btn btn-sm" data-tool="prot" type="button" title="Drag/rotate semicircular protractor (1° ticks)">📐 Protractor</button>
+        <button class="btn btn-sm" data-tool="prism" type="button" title="Move or replace the glass prism">🔺 Move Prism</button>
+        <button class="btn btn-sm" data-tool="eraser" type="button" title="Erase pencil lines or remove pins">🧹 Eraser</button>
+        <label style="font-size:0.7rem;">Rotate Tool: <input id="rotRange" type="range" min="-180" max="180" step="1" value="0" style="width:72px;padding:0;" /></label>
+        <button id="traceOutlineBtn" class="btn btn-sm" type="button">🔺 Trace Outline</button>
+        <button id="straightenPinsBtn" class="btn btn-sm" type="button" title="Straighten leaning pins">📏 Straighten Pins</button>
+        <button id="togglePrismBtn" class="btn btn-sm" type="button">Lift Prism</button>
+        <button id="rayOverlayBtn" class="btn btn-sm" type="button">〰️ Ray Guide</button>
+        <button id="newSheetBtn" class="btn btn-sm btn-ok" type="button">📄 New Sheet</button>
+      </div>
+
+      <div class="board-wrap">
+        <canvas id="boardCanvas" width="840" height="500" aria-label="Prism Drawing Sheet"></canvas>
+
+        <!-- Eye-Level Side View -->
+        <div class="eye-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+            <strong style="font-size:0.75rem;color:var(--primary);">👁️ Eye-Level View (Looking into Emergent Face AC)</strong>
+            <label style="font-size:0.7rem;display:flex;align-items:center;gap:0.3rem;">
+              <span>Eye Angle:</span>
+              <input id="eyeAngleRange" type="range" min="-45" max="45" step="0.5" value="12" style="width:120px;padding:0;" />
+              <span id="eyeAngleLbl">12.0°</span>
+            </label>
+            <span id="tirStatusChip" class="chip">Emergent Ray: Ready</span>
+          </div>
+          <canvas id="eyeCanvas" width="780" height="115"></canvas>
+          <div style="font-size:0.68rem;color:var(--muted);">
+            Slide Eye Angle until P1 &amp; P2 images align (notice faint colour dispersion!), straighten any leaning pins, then place P3 and P4 in line on the drawing board.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: Lab Notebook, i-d Graph & Viva -->
+    <aside class="panel" aria-label="Lab Notebook">
+      <div class="tabs no-print">
+        <button class="active" data-tab="notebook" type="button">📓 Notebook &amp; Table</button>
+        <button data-tab="graph" type="button">📈 i–d Curve &amp; n</button>
+        <button data-tab="viva" type="button">🎓 Exam &amp; Viva</button>
+      </div>
+
+      <!-- TAB 1 -->
+      <div class="tab-pane active" id="tab-notebook">
+        <div class="nb-card">
+          <h3 id="hSetup">1. Prism Setup &amp; Protractor Least Count</h3>
+          <div class="nb-row"><span>Protractor LC (°):</span><input id="protLC" type="number" step="0.5" placeholder="1" /></div>
+          <div class="nb-row"><span>Angle of Prism A (°):</span><input id="prismAIn" type="number" step="0.1" placeholder="60" /></div>
+          <div id="savedSheetsChip" class="chip">Filed Sheets: 0</div>
+        </div>
+
+        <div class="nb-card">
+          <h3 id="hObs">2. Observation Table (Min 6 Readings, i from 30°–60°)</h3>
+          <table class="obs">
+            <thead><tr><th>#</th><th>i (°)</th><th>d (°)</th><th>e (° opt)</th></tr></thead>
+            <tbody id="obsBody"></tbody>
+          </table>
+          <div class="nb-row"><span>Minimum D<sub>m</sub> from Table (°):</span><input id="dmTableIn" type="number" step="0.5" /></div>
+          <button id="checkTableBtn" class="btn btn-sm btn-primary no-print" type="button">Check My Table</button>
+          <div id="fbTable" class="feedback"></div>
+        </div>
+      </div>
+
+      <!-- TAB 2 -->
+      <div class="tab-pane" id="tab-graph">
+        <div class="nb-card">
+          <h3 id="hGraph">3. i–d Curve Graph Paper (i on X, d on Y)</h3>
+          <div class="nb-row"><span>X-axis (1 big div = ? °):</span><input id="gScaleX" type="number" step="5" value="10" /></div>
+          <div class="nb-row"><span>Y-axis (1 big div = ? °):</span><input id="gScaleY" type="number" step="5" value="5" /></div>
+          <div style="display:flex;gap:0.25rem;flex-wrap:wrap;" class="no-print">
+            <button class="btn btn-sm active" data-gtool="plot" type="button">📍 Plot (i, d)</button>
+            <button class="btn btn-sm" data-gtool="tangent" type="button">➖ Horizontal Tangent</button>
+            <button class="btn btn-sm" id="gClearBtn" type="button">Clear</button>
+          </div>
+          <canvas id="graphCanvas" width="420" height="290" style="width:100%;border:1px solid var(--border);border-radius:8px;background:#fff;touch-action:none;"></canvas>
+          <div class="nb-row"><span>D<sub>m</sub> from Graph (°):</span><input id="dmGraphIn" type="number" step="0.5" /></div>
+          <div class="nb-row"><span>i at D<sub>m</sub> (°):</span><input id="iAtDmIn" type="number" step="0.5" /></div>
+          <div class="nb-row"><span>At D<sub>m</sub>, relation between i &amp; e:</span>
+            <select id="ieRelIn">
+              <option value="">Select...</option>
+              <option value="eq">i = e (symmetric ray)</option>
+              <option value="gt">i &gt; 2e</option>
+            </select>
+          </div>
+          <div class="nb-row"><span>Calculated n = sin((A+D<sub>m</sub>)/2) / sin(A/2):</span><input id="nCalcIn" type="number" step="0.001" placeholder="e.g. 1.52" /></div>
+          <button id="checkGraphBtn" class="btn btn-sm btn-primary no-print" type="button">Check Graph &amp; Refractive Index</button>
+          <div id="fbGraph" class="feedback"></div>
+        </div>
+
+        <div class="nb-card">
+          <h3>4. Precautions &amp; Final Result</h3>
+          <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Pins fixed vertically and ≥ 5–10 cm apart.</label>
+          <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Prism replaced accurately on its traced outline.</label>
+          <label style="font-size:0.7rem;"><input type="checkbox" class="prec" /> Eye aligned to feet of pins to avoid parallax.</label>
+          <input id="finalResIn" type="text" placeholder="Result: Minimum deviation D_m = ...°, Refractive index n = ..." style="width:100%;" />
+        </div>
+      </div>
+
+      <!-- TAB 3 -->
+      <div class="tab-pane" id="tab-viva">
+        <div class="nb-card">
+          <h3>Exam Marks Rubric</h3>
+          <div id="rubricBox" style="font-size:0.74rem;line-height:1.55;">
+            Submit Table, Graph &amp; Viva to view total score out of 20.
+          </div>
+        </div>
+        <div class="nb-card">
+          <h3>5. Viva Voce (5 Questions)</h3>
+          <div id="vivaBox" style="display:flex;flex-direction:column;gap:0.4rem;"></div>
+          <button id="checkVivaBtn" class="btn btn-sm btn-primary no-print" type="button">Submit Viva &amp; Grade Exam</button>
+          <div id="fbViva" class="feedback"></div>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <script>
+    // =========================================================================
+    // PHYSICS: 2D SNELL'S LAW PRISM RAY TRACER
+    // =========================================================================
+    function makeHidden() {
+      return {
+        trueN: +(1.50 + Math.random() * 0.04).toFixed(3), // 1.500 - 1.540
+        prismA: +(59.8 + Math.random() * 0.4).toFixed(2) // 59.8 - 60.2 deg
+      };
+    }
+
+    let hidden = makeHidden();
+    const state = {
+      mode: "guided", lang: "en", muted: false,
+      tool: "pencil", prismOn: true, showRayGuide: false,
+      prism: { cx: 420, cy: 255, size: 155, rot: 0 },
+      outline: null,
+      lines: [], // {x1,y1,x2,y2}
+      pins: [],  // {id, x, y, leanDeg}
+      ruler: { x: 200, y: 390, deg: 0 },
+      prot: { x: 420, y: 255, deg: 0 },
+      eyeAngle: 12,
+      sheets: [],
+      gTool: "plot", gPts: [], gTangentY: 165,
+      examSec: 0, examTimerId: null,
+      scores: { table: false, graph: false, viva: 0 }
+    };
+
+    const VIVA = [
+      { q: "Why does angle of deviation d first decrease and then increase as i increases?", opts: ["Deviation reaches a unique minimum D_m when the ray passes symmetrically (i = e)", "Because prism glass expands", "Because A changes with i"], ans: 0 },
+      { q: "What is true of i and e at minimum deviation D_m?", opts: ["i = e (and r₁ = r₂ = A/2)", "i = 2e", "e = 0°"], ans: 0 },
+      { q: "Why must pins be vertical and well separated (≥ 5–10 cm)?", opts: ["To minimize angular direction error and parallax when aligning feet of pins", "To block light completely", "To bend the ray more"], ans: 0 },
+      { q: "Why is there no emergent ray at very small angles of incidence i?", opts: ["The internal angle of incidence at the second face exceeds the critical angle, causing Total Internal Reflection", "Light is absorbed by glass", "Refractive index drops to 1"], ans: 0 },
+      { q: "How does D_m compare for violet light vs red light in the same prism?", opts: ["D_m is larger for violet light because n_violet > n_red", "D_m is larger for red light", "D_m is identical"], ans: 0 }
+    ];
+
+    let actx = null;
+    function beep(freq = 720, dur = 0.03) {
+      if (state.muted) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!actx && AC) actx = new AC();
+      if (!actx) return;
+      if (actx.state === "suspended") actx.resume();
+      const t = actx.currentTime, o = actx.createOscillator(), g = actx.createGain();
+      o.frequency.setValueAtTime(freq, t); g.gain.setValueAtTime(0.04, t);
+      g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+      o.connect(g).connect(actx.destination); o.start(t); o.stop(t + dur + 0.01);
+    }
+
+    function getPrismVerts() {
+      const { cx, cy, size, rot } = state.prism;
+      const h = size * Math.sqrt(3) / 2;
+      const pts = [
+        { x: 0, y: -h * 0.62 },
+        { x: -size / 2, y: h * 0.38 },
+        { x: size / 2, y: h * 0.38 }
+      ];
+      const rad = (rot * Math.PI) / 180;
+      return pts.map((p) => ({
+        x: cx + p.x * Math.cos(rad) - p.y * Math.sin(rad),
+        y: cy + p.x * Math.sin(rad) + p.y * Math.cos(rad)
+      }));
+    }
+
+    function intersectRaySeg(rx, ry, dx, dy, x1, y1, x2, y2) {
+      const sx = x2 - x1, sy = y2 - y1;
+      const denom = dx * sy - dy * sx;
+      if (Math.abs(denom) < 1e-8) return null;
+      const t = ((x1 - rx) * sy - (y1 - ry) * sx) / denom;
+      const u = ((x1 - rx) * dy - (y1 - ry) * dx) / denom;
+      if (t > 1e-4 && u >= 0 && u <= 1) return { t, x: rx + t * dx, y: ry + t * dy };
+      return null;
+    }
+
+    function refractVec(dx, dy, nx, ny, eta) {
+      // Ensure normal opposes incoming ray
+      let dot = dx * nx + dy * ny;
+      if (dot > 0) { nx = -nx; ny = -ny; dot = -dot; }
+      const cosI = -dot;
+      const sin2T = eta * eta * (1 - cosI * cosI);
+      if (sin2T > 1) return null; // Total Internal Reflection!
+      const cosT = Math.sqrt(1 - sin2T);
+      return { dx: eta * dx + (eta * cosI - cosT) * nx, dy: eta * dy + (eta * cosI - cosT) * ny };
+    }
+
+    function tracePrismRay(nVal) {
+      // Trace ray from P1 -> P2 if P1 and P2 exist
+      if (state.pins.length < 2) return { ok: false, reason: "Place P1 & P2 on incident ray." };
+      const p1 = state.pins[0], p2 = state.pins[1];
+      let dx = p2.x - p1.x, dy = p2.y - p1.y;
+      const len = Math.hypot(dx, dy) || 1;
+      dx /= len; dy /= len;
+      const V = getPrismVerts();
+      // Face AB: V[0]-V[1], Face AC: V[0]-V[2]
+      const hit1 = intersectRaySeg(p1.x, p1.y, dx, dy, V[0].x, V[0].y, V[1].x, V[1].y);
+      if (!hit1) return { ok: false, reason: "Incident ray misses face AB." };
+
+      const f1x = V[1].x - V[0].x, f1y = V[1].y - V[0].y, f1l = Math.hypot(f1x, f1y);
+      const r1 = refractVec(dx, dy, -f1y / f1l, f1x / f1l, 1 / nVal);
+      if (!r1) return { ok: false, reason: "Invalid incidence." };
+
+      const hit2 = intersectRaySeg(hit1.x, hit1.y, r1.dx, r1.dy, V[0].x, V[0].y, V[2].x, V[2].y);
+      if (!hit2) return { ok: false, reason: "Ray misses face AC." };
+
+      const f2x = V[2].x - V[0].x, f2y = V[2].y - V[0].y, f2l = Math.hypot(f2x, f2y);
+      const r2 = refractVec(r1.dx, r1.dy, f2y / f2l, -f2x / f2l, nVal);
+      if (!r2) return { ok: false, tir: true, hit1, hit2, reason: "No emergent ray – what happened inside the prism? (Total Internal Reflection!)" };
+
+      const emAngleDeg = Math.atan2(r2.dy, r2.dx) * 180 / Math.PI;
+      return { ok: true, p1, hit1, hit2, r2, emAngleDeg };
+    }
+
+    // =========================================================================
+    // BOARD & EYE VIEW RENDERING
+    // =========================================================================
+    const board = document.getElementById("boardCanvas");
+    const bctx = board.getContext("2d");
+
+    function drawBoard() {
+      bctx.clearRect(0, 0, 840, 500);
+      bctx.fillStyle = "#ffffff"; bctx.fillRect(0, 0, 840, 500);
+
+      // Corner clips
+      bctx.fillStyle = "#475569";
+      [[10, 10], [808, 10], [10, 476], [808, 476]].forEach(([x, y]) => bctx.fillRect(x, y, 22, 14));
+
+      // Traced outline
+      if (state.outline) {
+        bctx.strokeStyle = "#64748b"; bctx.lineWidth = 1.2; bctx.setLineDash([4, 3]);
+        bctx.beginPath(); bctx.moveTo(state.outline[0].x, state.outline[0].y);
+        bctx.lineTo(state.outline[1].x, state.outline[1].y); bctx.lineTo(state.outline[2].x, state.outline[2].y);
+        bctx.closePath(); bctx.stroke(); bctx.setLineDash([]);
+      }
+
+      // Pencil lines (0.3 mm feel -> 1.1 px)
+      bctx.strokeStyle = "#0f172a"; bctx.lineWidth = 1.1;
+      state.lines.forEach((ln) => { bctx.beginPath(); bctx.moveTo(ln.x1, ln.y1); bctx.lineTo(ln.x2, ln.y2); bctx.stroke(); });
+
+      // Glass Prism
+      if (state.prismOn) {
+        const V = getPrismVerts();
+        bctx.fillStyle = "rgba(186, 230, 253, 0.42)";
+        bctx.strokeStyle = "#0284c7"; bctx.lineWidth = 2;
+        bctx.beginPath(); bctx.moveTo(V[0].x, V[0].y); bctx.lineTo(V[1].x, V[1].y); bctx.lineTo(V[2].x, V[2].y); bctx.closePath();
+        bctx.fill(); bctx.stroke();
+        bctx.fillStyle = "#0369a1"; bctx.font = "bold 10px Inter";
+        bctx.fillText("A", V[0].x - 4, V[0].y - 6); bctx.fillText("B", V[1].x - 12, V[1].y + 10); bctx.fillText("C", V[2].x + 5, V[2].y + 10);
+      }
+
+      // Guided Ray Overlay
+      const tr = tracePrismRay(hidden.trueN);
+      if (state.showRayGuide && state.mode === "guided" && tr.ok) {
+        bctx.strokeStyle = "rgba(234, 179, 8, 0.7)"; bctx.lineWidth = 2;
+        bctx.beginPath(); bctx.moveTo(tr.p1.x, tr.p1.y); bctx.lineTo(tr.hit1.x, tr.hit1.y);
+        bctx.lineTo(tr.hit2.x, tr.hit2.y); bctx.lineTo(tr.hit2.x + tr.r2.dx * 220, tr.hit2.y + tr.r2.dy * 220); bctx.stroke();
+      }
+
+      // Pins (with pin holes + heads)
+      state.pins.forEach((pin, idx) => {
+        bctx.fillStyle = "#0f172a"; bctx.beginPath(); bctx.arc(pin.x, pin.y, 2, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = idx < 2 ? "#dc2626" : "#059669";
+        bctx.beginPath(); bctx.arc(pin.x + pin.leanDeg * 1.2, pin.y - 3, 5, 0, Math.PI * 2); bctx.fill();
+        bctx.fillStyle = "#0f172a"; bctx.font = "bold 9px Inter"; bctx.fillText(`P${idx + 1}`, pin.x + 7, pin.y - 4);
+      });
+
+      // Ruler / Protractor overlays
+      if (state.tool === "ruler") {
+        bctx.save(); bctx.translate(state.ruler.x, state.ruler.y); bctx.rotate((state.ruler.deg * Math.PI) / 180);
+        bctx.fillStyle = "rgba(254, 243, 199, 0.85)"; bctx.strokeStyle = "#92400e"; bctx.lineWidth = 1.5;
+        bctx.fillRect(0, 0, 420, 34); bctx.strokeRect(0, 0, 420, 34);
+        bctx.fillStyle = "#0f172a"; bctx.font = "bold 9px Inter";
+        for (let mm = 0; mm <= 120; mm++) {
+          const x = mm * 3.5, cm = mm % 10 === 0;
+          bctx.beginPath(); bctx.moveTo(x, 0); bctx.lineTo(x, cm ? 14 : mm % 5 === 0 ? 10 : 5); bctx.stroke();
+          if (cm) bctx.fillText(String(mm / 10), x - 3, 27);
+        }
+        bctx.restore();
+      }
+      if (state.tool === "prot") {
+        bctx.save(); bctx.translate(state.prot.x, state.prot.y); bctx.rotate((state.prot.deg * Math.PI) / 180);
+        bctx.fillStyle = "rgba(224, 242, 254, 0.5)"; bctx.strokeStyle = "#0369a1"; bctx.lineWidth = 1.5;
+        bctx.beginPath(); bctx.arc(0, 0, 105, Math.PI, 0); bctx.closePath(); bctx.fill(); bctx.stroke();
+        bctx.fillStyle = "#0f172a"; bctx.font = "bold 8px Inter";
+        for (let d = 0; d <= 180; d += 10) {
+          const a = Math.PI + (d * Math.PI) / 180;
+          bctx.beginPath(); bctx.moveTo(Math.cos(a) * 92, Math.sin(a) * 92); bctx.lineTo(Math.cos(a) * 105, Math.sin(a) * 105); bctx.stroke();
+          if (d % 30 === 0) bctx.fillText(String(d), Math.cos(a) * 76 - 6, Math.sin(a) * 76 + 3);
+        }
+        bctx.restore();
+      }
+      drawEyeView(tr);
+    }
+
+    function drawEyeView(tr) {
+      const c = document.getElementById("eyeCanvas"), e = c.getContext("2d");
+      e.clearRect(0, 0, 780, 115);
+      e.fillStyle = "#f8fafc"; e.fillRect(0, 0, 780, 115);
+      // Prism vertical window
+      e.fillStyle = "rgba(186, 230, 253, 0.35)"; e.fillRect(260, 10, 260, 95);
+      e.strokeStyle = "#0284c7"; e.strokeRect(260, 10, 260, 95);
+
+      const chip = document.getElementById("tirStatusChip");
+      if (tr.tir) {
+        chip.textContent = tr.reason; chip.style.color = "var(--err)";
+      } else if (!tr.ok) {
+        chip.textContent = tr.reason; chip.style.color = "var(--muted)";
+      } else {
+        chip.textContent = "Emergent Ray Active — Align P3 & P4!"; chip.style.color = "var(--ok)";
+        // Render refracted images of P1 & P2 with subtle dispersion
+        const delta = state.eyeAngle - tr.emAngleDeg;
+        const imgX = 390 + delta * 5.2;
+        // Faint dispersion fringe (red/violet)
+        e.fillStyle = "rgba(239, 68, 68, 0.35)"; e.fillRect(imgX - 4, 22, 5, 72);
+        e.fillStyle = "rgba(139, 92, 246, 0.35)"; e.fillRect(imgX + 1, 22, 5, 72);
+        // Main pin image
+        e.fillStyle = "#b91c1c"; e.fillRect(imgX - 2, 22, 4, 72);
+        e.fillStyle = "#0f172a"; e.font = "bold 9px Inter"; e.fillText("P1/P2 img", imgX - 16, 18);
+      }
+
+      // Render P3 & P4 vertical bars (with any leanDeg!)
+      state.pins.slice(2).forEach((pin, idx) => {
+        const px = 390 + (pin.y - 260) * 1.4 + (state.eyeAngle - 12) * 2.2;
+        e.save();
+        e.translate(px, 95); e.rotate((pin.leanDeg * Math.PI) / 180);
+        e.fillStyle = "#059669"; e.fillRect(-2, -70, 4, 70);
+        e.beginPath(); e.arc(0, -72, 4, 0, Math.PI * 2); e.fill();
+        e.restore();
+        e.fillStyle = "#065f46"; e.font = "bold 9px Inter"; e.fillText(`P${idx + 3}`, px - 5, 108);
+      });
+    }
+
+    function setupBoardPointer() {
+      let drag = null, lineStart = null;
+      const toLog = (ev) => {
+        const r = board.getBoundingClientRect();
+        return { x: (ev.clientX - r.left) * (840 / r.width), y: (ev.clientY - r.top) * (500 / r.height) };
+      };
+      board.addEventListener("pointerdown", (ev) => {
+        const p = toLog(ev);
+        if (state.tool === "pencil") { lineStart = p; }
+        else if (state.tool === "pin") {
+          const noise = () => (Math.random() - 0.5) * 1.8;
+          state.pins.push({ id: state.pins.length + 1, x: p.x + noise(), y: p.y + noise(), leanDeg: (Math.random() - 0.5) * 4 });
+          if (state.pins.length === 2 && Math.hypot(state.pins[1].x - state.pins[0].x, state.pins[1].y - state.pins[0].y) < 175) {
+            document.getElementById("guidedHint").textContent = "⚠️ Your pins P1 and P2 are less than 5 cm apart! Larger spacing reduces direction error.";
+          }
+          beep(880, 0.03);
+        } else if (state.tool === "eraser") {
+          state.pins = state.pins.filter((pin) => Math.hypot(pin.x - p.x, pin.y - p.y) > 14);
+          state.lines = state.lines.filter((ln) => Math.hypot((ln.x1 + ln.x2) / 2 - p.x, (ln.y1 + ln.y2) / 2 - p.y) > 25);
+        } else drag = state.tool;
+        drawBoard();
+      });
+      board.addEventListener("pointermove", (ev) => {
+        if (!drag) return;
+        const p = toLog(ev);
+        if (drag === "prism") { state.prism.cx = p.x; state.prism.cy = p.y; }
+        if (drag === "ruler") { state.ruler.x = p.x; state.ruler.y = p.y; }
+        if (drag === "prot") { state.prot.x = p.x; state.prot.y = p.y; }
+        drawBoard();
+      });
+      board.addEventListener("pointerup", (ev) => {
+        if (lineStart) {
+          const p = toLog(ev);
+          if (Math.hypot(p.x - lineStart.x, p.y - lineStart.y) > 8) { state.lines.push({ x1: lineStart.x, y1: lineStart.y, x2: p.x, y2: p.y }); beep(520, 0.02); }
+          lineStart = null; drawBoard();
+        }
+        drag = null;
+      });
+    }
+
+    function setupGraph() {
+      const gc = document.getElementById("graphCanvas"), ctx = gc.getContext("2d");
+      const drawG = () => {
+        ctx.clearRect(0, 0, 420, 290);
+        ctx.strokeStyle = "#e2e8f0"; ctx.lineWidth = 1;
+        for (let x = 45; x <= 405; x += 20) { ctx.beginPath(); ctx.moveTo(x, 15); ctx.lineTo(x, 255); ctx.stroke(); }
+        for (let y = 15; y <= 255; y += 20) { ctx.beginPath(); ctx.moveTo(45, y); ctx.lineTo(405, y); ctx.stroke(); }
+        ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 2;
+        ctx.beginPath(); ctx.moveTo(45, 15); ctx.lineTo(45, 255); ctx.lineTo(405, 255); ctx.stroke();
+        ctx.fillStyle = "#0f172a"; ctx.font = "bold 9px Inter"; ctx.fillText("i (°) →", 355, 278); ctx.fillText("d (°)", 8, 24);
+        const sx = parseFloat(document.getElementById("gScaleX").value) || 10, sy = parseFloat(document.getElementById("gScaleY").value) || 5;
+        for (let i = 1; i <= 9; i++) ctx.fillText(String(i * sx), 45 + i * 40 - 6, 268);
+        for (let j = 1; j <= 6; j++) ctx.fillText(String(25 + j * sy), 12, 255 - j * 40 + 3);
+        const sorted = [...state.gPts].sort((a, b) => a.x - b.x);
+        if (sorted.length > 1) { ctx.strokeStyle = "#0284c7"; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(sorted[0].x, sorted[0].y); sorted.slice(1).forEach((p) => ctx.lineTo(p.x, p.y)); ctx.stroke(); }
+        state.gPts.forEach((p) => { ctx.fillStyle = "#dc2626"; ctx.beginPath(); ctx.arc(p.x, p.y, 4, 0, Math.PI * 2); ctx.fill(); });
+        // Horizontal tangent
+        ctx.strokeStyle = "#059669"; ctx.setLineDash([5, 4]);
+        ctx.beginPath(); ctx.moveTo(45, state.gTangentY); ctx.lineTo(405, state.gTangentY); ctx.stroke(); ctx.setLineDash([]);
+      };
+      gc.addEventListener("pointerdown", (ev) => {
+        const r = gc.getBoundingClientRect();
+        const p = { x: (ev.clientX - r.left) * (420 / r.width), y: (ev.clientY - r.top) * (290 / r.height) };
+        if (state.gTool === "tangent") state.gTangentY = p.y;
+        else state.gPts.push(p);
+        drawG();
+      });
+      document.getElementById("gClearBtn").addEventListener("click", () => { state.gPts = []; drawG(); });
+      document.querySelectorAll("[data-gtool]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-gtool]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.gTool = b.dataset.gtool;
+      }));
+      ["gScaleX", "gScaleY"].forEach((id) => document.getElementById(id).addEventListener("input", drawG));
+      drawG();
+    }
+
+    function showFb(id, type, msg) {
+      const el = document.getElementById(id); el.className = `feedback show ${type}`; el.textContent = msg;
+    }
+
+    function init() {
+      let rows = "";
+      for (let i = 0; i < 6; i++) rows += `<tr><td>${i + 1}</td><td><input id="pi_${i}" type="number" step="0.5"/></td><td><input id="pd_${i}" type="number" step="0.5"/></td><td><input id="pe_${i}" type="number" step="0.5"/></td></tr>`;
+      document.getElementById("obsBody").innerHTML = rows;
+      document.getElementById("vivaBox").innerHTML = VIVA.map((v, i) => `
+        <div class="viva-q"><div><strong>Q${i + 1}.</strong> ${v.q}</div>
+        ${v.opts.map((o, oi) => `<label><input type="radio" name="viva_${i}" value="${oi}"/> ${o}</label>`).join("")}</div>`).join("");
+
+      setupBoardPointer();
+      setupGraph();
+      drawBoard();
+
+      document.querySelectorAll(".tabs button").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll(".tabs button").forEach((x) => x.classList.remove("active"));
+        document.querySelectorAll(".tab-pane").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); document.getElementById(`tab-${b.dataset.tab}`).classList.add("active");
+      }));
+
+      document.querySelectorAll("[data-tool]").forEach((b) => b.addEventListener("click", () => {
+        document.querySelectorAll("[data-tool]").forEach((x) => x.classList.remove("active"));
+        b.classList.add("active"); state.tool = b.dataset.tool; drawBoard();
+      }));
+      document.getElementById("rotRange").addEventListener("input", (e) => {
+        const d = parseFloat(e.target.value);
+        if (state.tool === "ruler") state.ruler.deg = d;
+        if (state.tool === "prot") state.prot.deg = d;
+        if (state.tool === "prism") state.prism.rot = d * 0.1;
+        drawBoard();
+      });
+      document.getElementById("eyeAngleRange").addEventListener("input", (e) => {
+        state.eyeAngle = parseFloat(e.target.value);
+        document.getElementById("eyeAngleLbl").textContent = `${state.eyeAngle.toFixed(1)}°`;
+        drawBoard();
+      });
+      document.getElementById("traceOutlineBtn").addEventListener("click", () => { state.outline = getPrismVerts(); drawBoard(); beep(640, 0.03); });
+      document.getElementById("straightenPinsBtn").addEventListener("click", () => { state.pins.forEach((p) => { p.leanDeg = 0; }); drawBoard(); beep(920, 0.04); });
+      document.getElementById("togglePrismBtn").addEventListener("click", (e) => { state.prismOn = !state.prismOn; e.target.textContent = state.prismOn ? "Lift Prism" : "Replace Prism"; drawBoard(); });
+      document.getElementById("rayOverlayBtn").addEventListener("click", (e) => { state.showRayGuide = !state.showRayGuide; e.target.classList.toggle("active", state.showRayGuide); drawBoard(); });
+      document.getElementById("newSheetBtn").addEventListener("click", () => {
+        state.sheets.push({ lines: [...state.lines], pins: [...state.pins] });
+        document.getElementById("savedSheetsChip").textContent = `Filed Sheets: ${state.sheets.length}`;
+        state.lines = []; state.pins = []; state.outline = null; drawBoard(); beep(880, 0.05);
+      });
+
+      document.getElementById("checkTableBtn").addEventListener("click", () => {
+        for (let i = 0; i < 6; i++) {
+          const iv = parseFloat(document.getElementById(`pi_${i}`).value), dv = parseFloat(document.getElementById(`pd_${i}`).value);
+          if (isNaN(iv) || isNaN(dv)) { showFb("fbTable", "warn", `Fill i and d in Row ${i + 1}.`); return; }
+        }
+        state.scores.table = true; showFb("fbTable", "ok", "✅ Observation table recorded! Now plot i vs d.");
+      });
+
+      document.getElementById("checkGraphBtn").addEventListener("click", () => {
+        const A = parseFloat(document.getElementById("prismAIn").value) || 60;
+        const dm = parseFloat(document.getElementById("dmGraphIn").value);
+        const nVal = parseFloat(document.getElementById("nCalcIn").value);
+        if (isNaN(dm) || isNaN(nVal)) { showFb("fbGraph", "warn", "Enter D_m from Graph and calculated n."); return; }
+        if (document.getElementById("ieRelIn").value !== "eq") { showFb("fbGraph", "warn", "Check the relation between i and e at minimum deviation D_m."); return; }
+        const expN = Math.sin(((A + dm) * Math.PI) / 360) / Math.sin((A * Math.PI) / 360);
+        if (Math.abs(nVal - expN) > 0.03) { showFb("fbGraph", "err", "Check sin((A + D_m)/2) ÷ sin(A/2) arithmetic (use degrees!)."); return; }
+        state.scores.graph = true;
+        showFb("fbGraph", "ok", `✅ Verified! Your n = ${nVal.toFixed(3)} (True session n = ${hidden.trueN}, True A = ${hidden.prismA}°).`);
+      });
+
+      document.getElementById("checkVivaBtn").addEventListener("click", () => {
+        let sc = 0;
+        VIVA.forEach((v, i) => { const sel = document.querySelector(`input[name="viva_${i}"]:checked`); if (sel && parseInt(sel.value, 10) === v.ans) sc++; });
+        state.scores.viva = sc;
+        const tot = (state.scores.table ? 7 : 0) + (state.scores.graph ? 8 : 0) + sc;
+        document.getElementById("rubricBox").innerHTML = `Table: ${state.scores.table ? 7 : 0}/7<br/>Graph &amp; n: ${state.scores.graph ? 8 : 0}/8<br/>Viva: ${sc}/5<br/><strong>Total: ${tot}/20</strong>`;
+        showFb("fbViva", "ok", `Viva Score: ${sc} / 5`);
+      });
+
+      const setMode = (m) => {
+        state.mode = m;
+        ["mGuided", "mPractice", "mExam"].forEach((id) => document.getElementById(id).classList.remove("active"));
+        document.getElementById(m === "guided" ? "mGuided" : m === "practice" ? "mPractice" : "mExam").classList.add("active");
+        document.getElementById("guidedHint").classList.toggle("hidden", m !== "guided");
+        document.getElementById("rayOverlayBtn").classList.toggle("hidden", m === "exam");
+        document.getElementById("examTimerChip").classList.toggle("hidden", m !== "exam");
+        if (m === "exam" && !state.examTimerId) {
+          state.examSec = 0;
+          state.examTimerId = setInterval(() => {
+            state.examSec++;
+            document.getElementById("examTimerChip").textContent = `⏱ ${String(Math.floor(state.examSec / 60)).padStart(2, "0")}:${String(state.examSec % 60).padStart(2, "0")}`;
+          }, 1000);
+        }
+      };
+      document.getElementById("mGuided").addEventListener("click", () => setMode("guided"));
+      document.getElementById("mPractice").addEventListener("click", () => setMode("practice"));
+      document.getElementById("mExam").addEventListener("click", () => setMode("exam"));
+
+      document.getElementById("langBtn").addEventListener("click", (e) => {
+        state.lang = state.lang === "en" ? "ml" : "en";
+        e.target.textContent = state.lang === "en" ? "🌐 ML" : "🌐 EN";
+        document.getElementById("appTitle").textContent = state.lang === "ml" ? "🔺 പ്രിസത്തിലൂടെയുള്ള അപവർത്തനം – i–d വക്രം & അപവർത്തനാങ്കം" : "🔺 Glass Prism – i–d Curve & Refractive Index";
+      });
+      document.getElementById("themeBtn").addEventListener("click", (e) => {
+        const dark = document.documentElement.getAttribute("data-theme") === "dark";
+        document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+        e.target.textContent = dark ? "🌙" : "☀️";
+      });
+      document.getElementById("muteBtn").addEventListener("click", (e) => { state.muted = !state.muted; e.target.textContent = state.muted ? "🔇" : "🔊"; });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.getElementById("resetBtn").addEventListener("click", () => {
+        hidden = makeHidden(); state.lines = []; state.pins = []; state.outline = null; drawBoard();
+      });
+    }
+
+    init();
+  </script>
+</body>
+</html>
+

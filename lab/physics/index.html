@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0284c7" />
+  <title>EduHome Physics Virtual Lab</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+      min-height: 100vh;
+      padding: 16px;
+    }
+    .wrap { max-width: 960px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand h1 { font-size: 1.1rem; font-weight: 700; color: #0f172a; }
+    .nav { display: flex; gap: 8px; flex-wrap: wrap; }
+    .nav a {
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #1d4ed8;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      padding: 7px 12px;
+      border-radius: 10px;
+    }
+    .nav a:hover { background: #dbeafe; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: #3b82f6;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.1);
+    }
+    .icon { font-size: 1.8rem; }
+    .title { font-size: 1rem; font-weight: 700; color: #0f172a; }
+    .desc { font-size: 0.84rem; color: #475569; line-height: 1.4; }
+    .cta {
+      margin-top: auto;
+      padding-top: 8px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #2563eb;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand">
+        <span style="font-size:1.5rem">⚛️</span>
+        <h1>EduHome Physics Virtual Lab</h1>
+      </div>
+      <nav class="nav">
+        <a href="../index.html">⚗️ Salt Analysis</a>
+        <a href="../titration/index.html">🧪 Titration</a>
+      </nav>
+    </header>
+
+    <main class="grid">
+      <a class="card" href="ohmslaw/index.html">
+        <span class="icon">⚡</span>
+        <span class="title">Ohm's Law</span>
+        <span class="desc">Verify V = IR with interactive circuit, rheostat, ammeter &amp; voltmeter readings.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="convexlens/index.html">
+        <span class="icon">🔍</span>
+        <span class="title">Convex Lens</span>
+        <span class="desc">Determine focal length using u-v method with interactive optical bench.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="concavemirror/index.html">
+        <span class="icon">🪞</span>
+        <span class="title">Concave Mirror</span>
+        <span class="desc">Find focal length of a concave mirror with live ray diagram &amp; readings.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="prism/index.html">
+        <span class="icon">🔺</span>
+        <span class="title">Glass Prism</span>
+        <span class="desc">Measure angle of minimum deviation &amp; refractive index of a prism.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="screwgauge/index.html">
+        <span class="icon">🔩</span>
+        <span class="title">Screw Gauge</span>
+        <span class="desc">Measure diameter of thin wire with pitch scale &amp; circular scale reading.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="simplependulum/index.html">
+        <span class="icon">🕰️</span>
+        <span class="title">Simple Pendulum</span>
+        <span class="desc">Plot L-T² graph and calculate acceleration due to gravity (g).</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+      <a class="card" href="parallelogram/index.html">
+        <span class="icon">📐</span>
+        <span class="title">Parallelogram Law of Vectors</span>
+        <span class="desc">Verify vector addition of forces using slotted weights &amp; pulleys.</span>
+        <span class="cta">Launch Experiment →</span>
+      </a>
+    </main>
+  </div>
+</body>
+</html>

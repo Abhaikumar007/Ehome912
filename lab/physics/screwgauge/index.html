@@ -1,0 +1,1940 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Screw Gauge – Volume of a Wire | Kerala Plus Two Physics Virtual Lab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-2: #f8fafc;
+      --border: #dbe2ea;
+      --text: #0f172a;
+      --muted: #475569;
+      --primary: #0284c7;
+      --primary-soft: #e0f2fe;
+      --success: #16a34a;
+      --warn: #d97706;
+      --danger: #dc2626;
+      --bench-top: #d9b88f;
+      --bench-edge: #b98f5e;
+      --font: 'Inter', 'Noto Sans Malayalam', system-ui, -apple-system, sans-serif;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111b2e;
+      --surface-2: #17233a;
+      --border: #263552;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --primary: #38bdf8;
+      --primary-soft: #0c2d48;
+      --bench-top: #3e2f23;
+      --bench-edge: #2b2017;
+    }
+    [data-contrast="high"] {
+      --bg: #000000;
+      --surface: #0a0a0a;
+      --surface-2: #141414;
+      --border: #ffffff;
+      --text: #ffffff;
+      --muted: #e5e7eb;
+      --primary: #fde047;
+      --primary-soft: #262626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      height: 100dvh;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.48rem 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+    .brand { display: flex; align-items: center; gap: 0.5rem; }
+    .brand h1 { font-size: 0.95rem; font-weight: 700; line-height: 1.2; }
+    .sub-pill {
+      font-size: 0.68rem; font-weight: 700; padding: 0.14rem 0.5rem;
+      border-radius: 999px; background: var(--primary-soft); color: var(--primary);
+      border: 1px solid var(--border);
+    }
+    .top-actions { display: flex; align-items: center; gap: 0.35rem; flex-wrap: wrap; }
+    select, input, textarea {
+      background: var(--surface-2); color: var(--text);
+      border: 1px solid var(--border); border-radius: 7px;
+      padding: 0.34rem 0.5rem; font-family: inherit; font-size: 0.78rem;
+    }
+    .btn {
+      border: 1px solid var(--border); background: var(--surface-2); color: var(--text);
+      border-radius: 7px; padding: 0.34rem 0.62rem; font-size: 0.76rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 0.3rem;
+      font-family: inherit;
+    }
+    .btn:hover { border-color: var(--primary); }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--primary); color: #fff; border-color: var(--primary); }
+    [data-contrast="high"] .btn-primary { color: #000; }
+    .btn-success { background: var(--success); color: #fff; border-color: var(--success); }
+    .btn-warn { background: #fef3c7; color: #92400e; border-color: #fcd34d; }
+    .btn-sm { padding: 0.24rem 0.48rem; font-size: 0.72rem; }
+    .btn.active { background: var(--primary-soft); color: var(--primary); border-color: var(--primary); }
+
+    /* PROGRESS BAR */
+    .progress-strip {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.32rem 0.85rem;
+      display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap;
+      font-size: 0.74rem;
+    }
+    .prog-track { flex: 1; min-width: 120px; height: 7px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+    .prog-fill { height: 100%; width: 11%; background: var(--primary); transition: width 0.25s; }
+    .timer-badge { font-weight: 700; color: var(--warn); }
+
+    /* MOBILE TABS */
+    .mobile-tabs {
+      display: none;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 0.35rem 0.5rem;
+      gap: 0.4rem;
+    }
+    .mobile-tabs button { flex: 1; justify-content: center; }
+
+    /* 2-COLUMN DESKTOP WORKSPACE (Steps Left, Huge Bench Top + Notebook Bottom) */
+    .workspace {
+      flex: 1;
+      display: grid;
+      grid-template-columns: 265px 1fr;
+      min-height: 0;
+    }
+    .panel {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      overflow-y: auto;
+      padding: 0.75rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .main-col {
+      display: flex;
+      flex-direction: column;
+      overflow-y: auto;
+      min-height: 0;
+    }
+    .panel-right {
+      border-right: none;
+      border-left: none;
+      border-top: 2px solid var(--border);
+      overflow-y: visible;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+      align-items: start;
+      gap: 0.75rem;
+      padding: 0.9rem 1rem 1.4rem;
+    }
+    .panel-right > h2 { grid-column: 1 / -1; }
+    .panel h2 { font-size: 0.86rem; font-weight: 700; display: flex; justify-content: space-between; align-items: center; }
+
+    /* GUIDED STEPS */
+    .step-card {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.55rem 0.65rem;
+      font-size: 0.77rem;
+      line-height: 1.42;
+      cursor: pointer;
+    }
+    .step-card.active { border-color: var(--primary); background: var(--primary-soft); }
+    .step-card.done { border-left: 4px solid var(--success); }
+    .step-title { font-weight: 700; margin-bottom: 0.2rem; display: flex; justify-content: space-between; }
+    .hint-box {
+      background: #fef9c3; color: #713f12; border: 1px solid #fde047;
+      border-radius: 8px; padding: 0.48rem 0.6rem; font-size: 0.74rem; line-height: 1.4;
+    }
+
+    /* CENTER BENCH */
+    .bench-area {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(180deg, var(--bg) 0%, var(--bench-top) 62%, var(--bench-edge) 100%);
+      overflow: hidden;
+      height: calc(100dvh - 88px);
+      min-height: 490px;
+      flex-shrink: 0;
+    }
+    .bench-toolbar {
+      display: flex; flex-wrap: wrap; gap: 0.35rem; padding: 0.45rem 0.6rem;
+      background: rgba(255,255,255,0.78); backdrop-filter: blur(6px);
+      border-bottom: 1px solid var(--border); z-index: 15;
+    }
+    [data-theme="dark"] .bench-toolbar { background: rgba(17,27,46,0.82); }
+    .bench-canvas-wrap {
+      position: relative; flex: 1; display: flex; align-items: center; justify-content: center;
+      padding: 0.25rem; min-height: 0; overflow: hidden;
+    }
+    #benchCanvas {
+      width: auto; height: auto; max-width: 100%; max-height: 100%;
+      aspect-ratio: 820 / 540;
+      object-fit: contain;
+      touch-action: none;
+      cursor: grab;
+      border-radius: 12px;
+      box-shadow: 0 10px 28px rgba(15, 23, 42, 0.16);
+    }
+    #benchCanvas:active { cursor: grabbing; }
+
+    /* Bench Controls Strip (below canvas for big touch controls) */
+    .bench-controls {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 0.4rem 0.65rem;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.4rem;
+      z-index: 15;
+    }
+    .ctrl-group { display: flex; align-items: center; gap: 0.3rem; flex-wrap: wrap; }
+    .status-chip {
+      font-size: 0.72rem; font-weight: 600; padding: 0.24rem 0.52rem;
+      background: var(--surface-2); border: 1px solid var(--border); border-radius: 999px;
+      white-space: nowrap;
+    }
+    #hoverPartChip { min-width: 128px; max-width: 145px; overflow: hidden; text-overflow: ellipsis; }
+
+    /* TEACHER REVEAL BAR */
+    .teacher-bar {
+      background: #fef2f2; color: #991b1b; border-bottom: 1px solid #fecaca;
+      padding: 0.38rem 0.85rem; font-size: 0.75rem; font-weight: 600;
+      display: flex; flex-wrap: wrap; gap: 0.9rem;
+    }
+    .hidden { display: none !important; }
+
+    /* NOTEBOOK PANEL */
+    .nb-section {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 0.6rem;
+      display: flex; flex-direction: column; gap: 0.45rem;
+    }
+    .nb-section h3 { font-size: 0.78rem; font-weight: 700; color: var(--primary); }
+    .nb-row { display: flex; align-items: center; justify-content: space-between; gap: 0.4rem; font-size: 0.75rem; }
+    .nb-row input, .nb-row select { width: 120px; }
+    table.nb-table { width: 100%; border-collapse: collapse; font-size: 0.7rem; }
+    table.nb-table th, table.nb-table td { border: 1px solid var(--border); padding: 0.25rem; text-align: center; }
+    table.nb-table th { background: var(--surface); font-weight: 700; }
+    table.nb-table input { width: 100%; min-width: 44px; padding: 0.2rem; font-size: 0.72rem; text-align: center; }
+    .feedback { font-size: 0.74rem; line-height: 1.4; padding: 0.38rem 0.5rem; border-radius: 7px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .feedback.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+    .feedback.warn { background: #fef3c7; color: #92400e; border: 1px solid #fde68a; }
+
+    /* MINI CALCULATOR MODAL */
+    .calc-popup {
+      position: fixed; bottom: 64px; right: 18px; width: 220px;
+      background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(15,23,42,0.22); padding: 0.6rem; z-index: 60;
+    }
+    .calc-disp {
+      width: 100%; text-align: right; font-size: 1rem; font-weight: 700;
+      padding: 0.4rem; margin-bottom: 0.4rem;
+    }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0.25rem; }
+    .calc-grid button { padding: 0.4rem 0; font-size: 0.78rem; justify-content: center; }
+
+    /* VIVA & PRECAUTIONS */
+    .viva-q { border-top: 1px dashed var(--border); padding-top: 0.45rem; font-size: 0.74rem; }
+    .viva-q label { display: flex; gap: 0.35rem; align-items: flex-start; margin-top: 0.22rem; cursor: pointer; }
+
+    /* RESPONSIVE MOBILE / TABLET */
+    @media (max-width: 1080px) {
+      body { height: auto; min-height: 100dvh; overflow: auto; }
+      .mobile-tabs { display: flex; }
+      .workspace { grid-template-columns: 1fr; }
+      .main-col { display: contents; }
+      .panel, .bench-area { display: none; }
+      .panel.tab-active, .bench-area.tab-active { display: flex; }
+      .panel-right.tab-active { display: flex; flex-direction: column; border-top: none; }
+      .bench-area { height: auto; min-height: 460px; }
+      .panel { border: none; max-height: none; }
+    }
+
+    /* PRINT REPORT */
+    @media print {
+      .topbar, .progress-strip, .mobile-tabs, .panel-left, .bench-area, .bench-controls, .calc-popup, .no-print {
+        display: none !important;
+      }
+      .workspace { display: block; }
+      .panel-right { display: block !important; border: none; width: 100%; overflow: visible; }
+      body { background: #fff; color: #000; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span style="font-size:1.3rem;">🔬</span>
+      <div>
+        <h1 id="appTitle">Screw Gauge – Volume of a Wire</h1>
+        <span class="sub-pill" id="appSubtitle">Kerala Plus Two Physics Virtual Lab</span>
+      </div>
+    </div>
+    <div class="top-actions">
+      <select id="gaugeSelect" aria-label="Select Screw Gauge">
+        <option value="standard">Gauge A: Pitch 1.0 mm, 100 div (LC 0.01 mm)</option>
+        <option value="half">Gauge B: Pitch 0.5 mm, 50 div (LC 0.01 mm)</option>
+      </select>
+      <select id="modeSelect" aria-label="Select Lab Mode">
+        <option value="learn">Learn Mode</option>
+        <option value="practice">Practice Mode</option>
+        <option value="exam">Exam Mode</option>
+      </select>
+      <button id="langBtn" class="btn" type="button" aria-label="Toggle Language">EN / ML</button>
+      <button id="themeBtn" class="btn" type="button" aria-label="Toggle Theme">🌓</button>
+      <button id="contrastBtn" class="btn" type="button" aria-label="High Contrast Mode">👁️</button>
+      <button id="muteBtn" class="btn" type="button" aria-label="Toggle Sound">🔊</button>
+      <button id="teacherBtn" class="btn" type="button" aria-label="Teacher Reveal">👩‍🏫</button>
+      <button id="newInstBtn" class="btn btn-primary" type="button">🔄 New Instrument</button>
+    </div>
+  </header>
+
+  <div id="teacherBar" class="teacher-bar hidden"></div>
+
+  <div class="progress-strip">
+    <span id="progLabel">Step 1 / 9</span>
+    <div class="prog-track"><div id="progFill" class="prog-fill"></div></div>
+    <span id="examTimer" class="timer-badge hidden">⏱ 00:00</span>
+    <span id="examScoreBadge" class="sub-pill hidden">Score: 0 / 10</span>
+    <button id="calcToggleBtn" class="btn btn-sm" type="button">🧮 Calculator</button>
+    <button id="printBtn" class="btn btn-sm" type="button">🖨️ Print / Save Report</button>
+  </div>
+
+  <div class="mobile-tabs">
+    <button class="btn active" data-tab="bench" type="button">🔬 Bench</button>
+    <button class="btn" data-tab="steps" type="button">📋 Steps</button>
+    <button class="btn" data-tab="notebook" type="button">📓 Notebook</button>
+  </div>
+
+  <main class="workspace">
+    <!-- LEFT: GUIDED WORKFLOW -->
+    <aside class="panel panel-left" id="panelSteps" aria-label="Guided Steps">
+      <h2>
+        <span id="stepsHeading">Guided Workflow</span>
+        <button id="toggleStepsBtn" class="btn btn-sm" type="button">Hide</button>
+      </h2>
+      <div id="stepsList"></div>
+      <div id="activeHint" class="hint-box"></div>
+    </aside>
+
+    <!-- RIGHT COLUMN: HUGE BENCH ON TOP + LAB NOTEBOOK BELOW -->
+    <div class="main-col">
+    <!-- CENTER: REALISTIC LAB BENCH -->
+    <section class="bench-area tab-active" id="panelBench" aria-label="Physics Lab Bench">
+      <div class="bench-toolbar">
+        <button id="wirePlaceBtn" class="btn btn-sm" type="button">🧵 Place Wire in Jaws</button>
+        <select id="wirePosSelect" aria-label="Wire Position">
+          <option value="0">Position 1</option>
+          <option value="1">Position 2</option>
+          <option value="2">Position 3</option>
+        </select>
+        <button id="wireRotBtn" class="btn btn-sm" type="button">↻ Rotate Wire 90° (<span id="wireOrientLbl">0°</span>)</button>
+        <button id="magToggleBtn" class="btn btn-sm active" type="button">🔍 Magnifier: ON</button>
+        <button id="scaleToggleBtn" class="btn btn-sm" type="button">📏 Metre Scale</button>
+        <button id="lockBtn" class="btn btn-sm" type="button">🔓 Lock: OFF</button>
+        <label style="font-size:0.72rem;display:flex;align-items:center;gap:0.25rem;">
+          <span id="eyeLbl">Eye Line:</span>
+          <input id="parallaxRange" type="range" min="-2" max="2" step="0.5" value="0" style="width:70px;padding:0;" />
+        </label>
+      </div>
+
+      <div class="bench-canvas-wrap">
+        <canvas id="benchCanvas" width="820" height="540" tabindex="0" aria-label="Interactive Screw Gauge Bench"></canvas>
+      </div>
+
+      <div class="bench-controls">
+        <div class="ctrl-group">
+          <button id="thimbleBackRev" class="btn btn-sm" type="button">⏪ -1 Turn</button>
+          <button id="thimbleBackDiv" class="btn btn-sm" type="button">◀ -1 Div</button>
+          <button id="thimbleFwdDiv" class="btn btn-sm" type="button">+1 Div ▶</button>
+          <button id="thimbleFwdRev" class="btn btn-sm" type="button">+1 Turn ⏩</button>
+          <button id="ratchetBtn" class="btn btn-sm btn-primary" type="button">⚙️ Turn Ratchet</button>
+          <button id="undoBenchBtn" class="btn btn-sm" type="button">↩️ Undo</button>
+          <button id="resetZeroBtn" class="btn btn-sm" type="button">🔄 Reset Gauge</button>
+        </div>
+        <div class="ctrl-group">
+          <button id="markTurnsBtn" class="btn btn-sm" type="button" title="Set current position as 0 turns for Pitch">📍 Mark 0 Turns</button>
+          <span id="turnsChip" class="status-chip">Rotations: 0.00 / 5</span>
+          <span id="contactChip" class="status-chip">Jaws: Open</span>
+          <span id="hoverPartChip" class="status-chip">Part: —</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: INTERACTIVE LAB NOTEBOOK -->
+    <aside class="panel panel-right" id="panelNotebook" aria-label="Lab Notebook">
+      <h2><span id="nbHeading">📓 Lab Notebook (Record Manually)</span></h2>
+
+      <div class="nb-section">
+        <h3 id="sec1Title">1. Aim, Apparatus &amp; Formula</h3>
+        <div style="font-size:0.73rem;line-height:1.4;">
+          <strong id="lblAim">Aim:</strong> <span id="txtAim">To find the volume of the given wire using a screw gauge and metre scale.</span><br/>
+          <strong id="lblFormula">Formula:</strong> <code>V = π r² l</code> (r = d/2)
+        </div>
+        <textarea id="nbApparatus" rows="2" placeholder="List apparatus used (screw gauge, wire, metre scale...)"></textarea>
+      </div>
+
+      <div class="nb-section">
+        <h3 id="sec2Title">2. Pitch &amp; Least Count (LC)</h3>
+        <div class="nb-row"><span>Rotations (n):</span><input id="nbPitchN" type="number" step="1" placeholder="e.g. 5" /></div>
+        <div class="nb-row"><span>Distance moved (mm):</span><input id="nbPitchDist" type="number" step="0.1" placeholder="mm" /></div>
+        <div class="nb-row"><span>Pitch = Dist ÷ n (mm):</span><input id="nbPitchVal" type="number" step="0.01" placeholder="mm" /></div>
+        <div class="nb-row"><span>Head divisions (N):</span><input id="nbDivs" type="number" step="1" placeholder="100 or 50" /></div>
+        <div class="nb-row"><span>LC = Pitch ÷ N (mm):</span><input id="nbLC" type="number" step="0.001" placeholder="0.01" /></div>
+        <button class="btn btn-sm btn-primary no-print" id="checkPitchBtn" type="button">Check Pitch &amp; LC</button>
+        <div id="fbPitch" class="feedback"></div>
+      </div>
+
+      <div class="nb-section">
+        <h3 id="sec3Title">3. Zero Error &amp; Zero Correction</h3>
+        <div class="nb-row"><span>Zero Obs 1, 2, 3 (div):</span>
+          <span style="display:flex;gap:0.2rem;">
+            <input id="ze1" type="number" style="width:46px;" placeholder="1" />
+            <input id="ze2" type="number" style="width:46px;" placeholder="2" />
+            <input id="ze3" type="number" style="width:46px;" placeholder="3" />
+          </span>
+        </div>
+        <div class="nb-row"><span>Zero Error Sign:</span>
+          <select id="nbZeSign">
+            <option value="">Select…</option>
+            <option value="+">+ve zero error</option>
+            <option value="-">−ve zero error</option>
+            <option value="0">Nil (0)</option>
+          </select>
+        </div>
+        <div class="nb-row"><span>Zero Correction (div):</span><input id="nbZECorr" type="number" step="1" placeholder="e.g. -4 or +6" /></div>
+        <button class="btn btn-sm btn-primary no-print" id="checkZEBtn" type="button">Check Zero Error</button>
+        <div id="fbZE" class="feedback"></div>
+      </div>
+
+      <div class="nb-section">
+        <h3 id="sec4Title">4. Diameter Observations (3 Positions × 2 Orientations)</h3>
+        <table class="nb-table">
+          <thead>
+            <tr>
+              <th>Trial</th>
+              <th>PSR (mm)</th>
+              <th>HSR (div)</th>
+              <th>Corr. HSR</th>
+              <th>Total (mm)</th>
+            </tr>
+          </thead>
+          <tbody id="obsTableBody"></tbody>
+        </table>
+        <button class="btn btn-sm btn-primary no-print" id="checkTableBtn" type="button">Check Table</button>
+        <div id="fbTable" class="feedback"></div>
+      </div>
+
+      <div class="nb-section">
+        <h3 id="sec5Title">5. Diameter, Radius, Length &amp; Volume</h3>
+        <div class="nb-row"><span>Mean Diameter d (mm):</span><input id="nbMeanD" type="number" step="0.001" placeholder="mm" /></div>
+        <div class="nb-row"><span>Radius r (m):</span><input id="nbRadiusM" type="number" step="any" placeholder="e.g. 0.00032" /></div>
+        <div class="nb-row"><span>Wire Length l (cm):</span><input id="nbLenCm" type="number" step="0.1" placeholder="cm" /></div>
+        <div class="nb-row"><span>Wire Length l (m):</span><input id="nbLenM" type="number" step="0.001" placeholder="m" /></div>
+        <div class="nb-row"><span>Volume V = πr²l (m³):</span><input id="nbVolM3" type="number" step="any" placeholder="e.g. 8.2e-8" /></div>
+        <button class="btn btn-sm btn-success no-print" id="checkFinalBtn" type="button">Submit &amp; Check Result</button>
+        <div id="fbFinal" class="feedback"></div>
+      </div>
+
+      <div class="nb-section">
+        <h3 id="sec6Title">6. Precautions, Errors &amp; Viva (5 Questions)</h3>
+        <div style="font-size:0.72rem;display:flex;flex-direction:column;gap:0.25rem;" id="precautionsList">
+          <label><input type="checkbox" value="ratchet" /> Always turn the ratchet (not thimble) at contact to avoid over-tightening.</label>
+          <label><input type="checkbox" value="backlash" /> Rotate screw in one direction only during a reading to avoid backlash error.</label>
+          <label><input type="checkbox" value="perp" /> Measure diameter at 3 places in two perpendicular directions.</label>
+          <label><input type="checkbox" value="parallax" /> Keep eye normal to the metre scale to avoid parallax error.</label>
+        </div>
+        <div id="vivaBox"></div>
+        <button class="btn btn-sm btn-primary no-print" id="checkVivaBtn" type="button">Check Precautions &amp; Viva</button>
+        <div id="fbViva" class="feedback"></div>
+      </div>
+    </aside>
+    </div>
+  </main>
+
+  <!-- MINI CALCULATOR POPUP -->
+  <div id="calcPopup" class="calc-popup hidden" role="dialog" aria-label="Lab Calculator">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.3rem;font-size:0.75rem;font-weight:700;">
+      <span>🧮 Calculator</span>
+      <button id="calcCloseBtn" class="btn btn-sm" type="button">×</button>
+    </div>
+    <input id="calcDisp" class="calc-disp" type="text" readonly value="0" />
+    <div class="calc-grid" id="calcGrid"></div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // EXPERIMENT CONFIG ARCHITECTURE (Extensible for Vernier, Pendulum, Ohm's Law)
+    // =========================================================================
+    const EXPERIMENT_CONFIG = {
+      id: "screw-gauge-volume",
+      gauges: {
+        standard: { name: "Gauge A", pitch: 1.0, divisions: 100, lc: 0.01 },
+        half: { name: "Gauge B", pitch: 0.5, divisions: 50, lc: 0.01 }
+      },
+      generateHiddenState(gaugeKey) {
+        const g = this.gauges[gaugeKey];
+        // Random non-zero zero error between -9 and +9 divisions (always visible in magnifier!)
+        let zeDiv = 0;
+        while (zeDiv === 0) zeDiv = Math.floor(Math.random() * 19) - 9;
+        const baseD = +(0.34 + Math.random() * 0.52).toFixed(3); // 0.34 - 0.86 mm
+        // Slight variation along length + slight elliptical cross section (0° vs 90°)
+        const diameters = [
+          [+(baseD + (Math.random() - 0.5) * 0.02).toFixed(3), +(baseD + 0.015 + (Math.random() - 0.5) * 0.015).toFixed(3)],
+          [+(baseD - 0.01 + (Math.random() - 0.5) * 0.02).toFixed(3), +(baseD + 0.01 + (Math.random() - 0.5) * 0.015).toFixed(3)],
+          [+(baseD + 0.008 + (Math.random() - 0.5) * 0.02).toFixed(3), +(baseD - 0.012 + (Math.random() - 0.5) * 0.015).toFixed(3)]
+        ];
+        const lengthCm = +(20.5 + Math.random() * 9.0).toFixed(1); // 20.5 - 29.5 cm
+        return {
+          gaugeKey,
+          pitch: g.pitch,
+          divisions: g.divisions,
+          lc: g.lc,
+          zeroErrorDiv: zeDiv, // +ve means reading is higher than true value; zero correction = -zeDiv
+          diameters,
+          lengthCm,
+          overTightenPenalty: 1 + Math.floor(Math.random() * 3) // 1..3 divs low if thimble forced past contact
+        };
+      },
+      steps: {
+        en: [
+          { t: "1. Identify Parts", d: "Hover or tap parts of the screw gauge on the bench: Frame, Anvil, Spindle, Sleeve (PSR), Thimble (HSR), Ratchet, Lock." },
+          { t: "2. Determine Pitch", d: "Rotate the thimble 5 full turns, note the distance moved on the sleeve, and compute Pitch = Distance ÷ 5." },
+          { t: "3. Least Count (LC)", d: "Compute LC = Pitch ÷ Total Head Scale Divisions in your notebook." },
+          { t: "4. Zero Error & Correction", d: "Remove the wire, close jaws using the Ratchet until it clicks, read the zero coincidence, and enter sign + correction." },
+          { t: "5. Measure Diameter (3×2)", d: "Place the wire in the jaws, use the Ratchet (not thimble!) at 3 positions and 0°/90° orientations. Record all 6 rows." },
+          { t: "6. Mean Diameter & Radius", d: "Calculate Mean Diameter d (mm) and convert Radius r = d/2 into metres (m)." },
+          { t: "7. Measure Wire Length", d: "Turn on the Metre Scale, drag it along the wire, align Eye Line to avoid parallax, and record length in cm and m." },
+          { t: "8. Compute Volume V = πr²l", d: "Compute Volume in m³ using r and l in metres with proper significant figures." },
+          { t: "9. Precautions & Viva", d: "Select key precautions and answer the 5 viva questions." }
+        ],
+        ml: [
+          { t: "1. ഭാഗങ്ങൾ തിരിച്ചറിയുക", d: "ബെഞ്ചിലെ സ്ക്രൂ ഗേജിന്റെ ഭാഗങ്ങൾ (Frame, Anvil, Spindle, Sleeve/PSR, Thimble/HSR, Ratchet, Lock) നിരീക്ഷിക്കുക." },
+          { t: "2. പിച്ച് (Pitch) കണ്ടെത്തുക", d: "തിമ്പിൾ 5 പൂർണ്ണ ഭ്രമണം തിരിക്കുക. സ്ലീവിൽ നീങ്ങിയ ദൂരം അളന്ന് Pitch = ദൂരം ÷ 5 കാണുക." },
+          { t: "3. ലീസ്റ്റ് കൗണ്ട് (LC)", d: "LC = Pitch ÷ ആകെ HSR ഡിവിഷനുകൾ എന്ന് നോട്ട്ബുക്കിൽ കണക്കാക്കുക." },
+          { t: "4. സീറോ എററും തിരുത്തലും", d: "വയർ മാറ്റിയ ശേഷം റാച്ചെറ്റ് ഉപയോഗിച്ച് ജോകൾ അടച്ച് സീറോ എററിന്റെ ചിഹ്നവും (+ve/-ve) Zero Correction-ഉം രേഖപ്പെടുത്തുക." },
+          { t: "5. വ്യാസം അളക്കുക (6 റീഡിംഗുകൾ)", d: "വയർ ജോകൾക്കിടയിൽ വെച്ച് 3 സ്ഥാനങ്ങളിലും 0°/90° ദിശകളിലും റാച്ചെറ്റ് ഉപയോഗിച്ച് PSR, HSR, Corrected HSR, Total എന്നിവ രേഖപ്പെടുത്തുക." },
+          { t: "6. ശരാശരി വ്യാസവും ആരവും", d: "ശരാശരി വ്യാസം d (mm) കണ്ടെത്തി ആരം r = d/2 മീറ്ററിലേക്ക് (m) മാറ്റുക." },
+          { t: "7. വയറിന്റെ നീളം അളക്കുക", d: "മീറ്റർ സ്കെയിൽ ഉപയോഗിച്ച് പാരലാക്സ് ഒഴിവാക്കി നീളം cm-ലും m-ലും രേഖപ്പെടുത്തുക." },
+          { t: "8. വ്യാപ്തം V = πr²l കാണുക", d: "m³ യൂണിറ്റിൽ വ്യാപ്തം കണക്കാക്കി സമർപ്പിക്കുക." },
+          { t: "9. മുൻകരുതലുകളും വൈവയും", d: "ശരിയായ മുൻകരുതലുകൾ തിരഞ്ഞെടുത്ത് 5 വൈവ ചോദ്യങ്ങൾക്ക് ഉത്തരം നൽകുക." }
+        ]
+      },
+      viva: [
+        {
+          q: "Why is a ratchet provided at the end of a screw gauge?",
+          opts: ["To increase pitch", "To apply uniform pressure without over-tightening", "To eliminate zero error", "To measure length"],
+          ans: 1
+        },
+        {
+          q: "If the 0 of the circular scale lies BELOW the reference line when jaws are closed, the zero error is:",
+          opts: ["Negative (−ve)", "Positive (+ve)", "Zero", "Infinite"],
+          ans: 1
+        },
+        {
+          q: "What causes backlash error in a screw gauge?",
+          opts: ["Wear/play between screw and nut when reversing direction", "Eye not perpendicular to scale", "Bent wire", "Temperature change"],
+          ans: 0
+        },
+        {
+          q: "For a screw gauge with pitch 0.5 mm and 50 divisions on the head scale, the Least Count is:",
+          opts: ["0.005 mm", "0.01 mm", "0.02 mm", "0.1 mm"],
+          ans: 1
+        },
+        {
+          q: "Why do we measure the wire diameter at two perpendicular orientations at each place?",
+          opts: ["To save time", "To account for non-circular / elliptical cross-section", "To avoid ratchet wear", "To double the pitch"],
+          ans: 1
+        }
+      ]
+    };
+
+    // =========================================================================
+    // WEB AUDIO SOUND ENGINE (Subtle lab audio + ratchet clicks)
+    // =========================================================================
+    class PhysicsAudio {
+      constructor() { this.ctx = null; this.muted = false; }
+      ensure() {
+        if (this.muted) return null;
+        if (!this.ctx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) this.ctx = new AC();
+        }
+        if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
+        return this.ctx;
+      }
+      ratchetTick() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1450, t);
+        osc.frequency.exponentialRampToValueAtTime(520, t + 0.025);
+        g.gain.setValueAtTime(0.08, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.03);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.032);
+      }
+      screwTurn() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(220, t);
+        g.gain.setValueAtTime(0.015, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.025);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.03);
+      }
+      contactClick() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const g = ctx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(680, t);
+        g.gain.setValueAtTime(0.04, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + 0.035);
+        osc.connect(g).connect(ctx.destination);
+        osc.start(t);
+        osc.stop(t + 0.04);
+      }
+      chime() {
+        const ctx = this.ensure();
+        if (!ctx) return;
+        const t = ctx.currentTime;
+        [523, 659, 784].forEach((f, i) => {
+          const osc = ctx.createOscillator();
+          const g = ctx.createGain();
+          osc.frequency.setValueAtTime(f, t + i * 0.07);
+          g.gain.setValueAtTime(0.06, t + i * 0.07);
+          g.gain.exponentialRampToValueAtTime(0.001, t + i * 0.07 + 0.25);
+          osc.connect(g).connect(ctx.destination);
+          osc.start(t + i * 0.07);
+          osc.stop(t + i * 0.07 + 0.27);
+        });
+      }
+    }
+    const audio = new PhysicsAudio();
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    let hidden = EXPERIMENT_CONFIG.generateHiddenState("standard");
+    let lab = {
+      lang: "en",
+      mode: "learn",
+      currentStep: 0,
+      completedSteps: new Set(),
+      totalAngle: 0, // starts closed at 0 turns
+      pitchStartAngle: 0,
+      pitchNotified5: false,
+      lastDir: 0,
+      backlashMm: 0,
+      locked: false,
+      wireInJaws: false,
+      wirePos: 0,
+      wireOrient: 0, // 0 or 1 (90°)
+      wireX: 185,
+      wireY: 392,
+      overTightened: false,
+      overTightenDivs: 0,
+      magOn: true,
+      magX: 690,
+      magY: 155,
+      scaleOn: false,
+      scaleX: 165,
+      scaleY: 432,
+      parallaxOffset: 0,
+      hoverPart: "—",
+      history: [],
+      teacherReveal: false,
+      examSeconds: 0,
+      examTimerId: null
+    };
+
+    const canvas = document.getElementById("benchCanvas");
+    const ctx = canvas.getContext("2d");
+
+    // =========================================================================
+    // PHYSICS CALCULATIONS
+    // =========================================================================
+    function currentTargetGapMm() {
+      return lab.wireInJaws ? hidden.diameters[lab.wirePos][lab.wireOrient] : 0;
+    }
+
+    function getRawSpindleMm() {
+      // Spindle true gap = (totalAngle / 360) * pitch - backlash
+      return (lab.totalAngle / 360) * hidden.pitch;
+    }
+
+    function getDisplayedReadingMm() {
+      // Displayed instrument reading includes hidden zero error + over-tightening slip
+      const gap = getRawSpindleMm();
+      const zeMm = hidden.zeroErrorDiv * hidden.lc;
+      const otMm = lab.overTightened ? lab.overTightenDivs * hidden.lc : 0;
+      return gap + zeMm - otMm;
+    }
+
+    function rotateScrew(deltaDeg, viaRatchet = false) {
+      if (lab.locked) {
+        updateContactChip("🔒 Locked!");
+        return;
+      }
+      lab.history.push({
+        totalAngle: lab.totalAngle,
+        overTightened: lab.overTightened,
+        overTightenDivs: lab.overTightenDivs
+      });
+      if (lab.history.length > 30) lab.history.shift();
+
+      const dir = Math.sign(deltaDeg);
+      // Small backlash if reversing direction
+      if (lab.lastDir !== 0 && dir !== 0 && dir !== lab.lastDir) {
+        lab.backlashMm = 0.015;
+      } else {
+        lab.backlashMm = Math.max(0, lab.backlashMm - 0.005);
+      }
+      if (dir !== 0) lab.lastDir = dir;
+
+      const minGap = currentTargetGapMm();
+      const nextAngle = lab.totalAngle + deltaDeg;
+      const nextGap = (nextAngle / 360) * hidden.pitch;
+
+      if (nextGap <= minGap) {
+        // Contact!
+        const contactAngle = (minGap / hidden.pitch) * 360;
+        if (viaRatchet) {
+          lab.totalAngle = contactAngle;
+          lab.overTightened = false;
+          lab.overTightenDivs = 0;
+          audio.ratchetTick();
+          updateContactChip("✅ Contact (Ratchet Tick-Tick)");
+        } else {
+          // Student forced thimble past contact -> hidden over-tightening systematic error!
+          lab.totalAngle = contactAngle;
+          if (!lab.overTightened) {
+            lab.overTightened = true;
+            lab.overTightenDivs = hidden.overTightenPenalty;
+            audio.contactClick();
+          }
+          updateContactChip("⚠️ Tight Contact (Thimble)");
+        }
+      } else {
+        const maxAngle = (25 / hidden.pitch) * 360;
+        lab.totalAngle = Math.min(maxAngle, nextAngle);
+        lab.overTightened = false;
+        lab.overTightenDivs = 0;
+        audio.screwTurn();
+        updateContactChip(lab.wireInJaws ? "Jaws: Open (Wire)" : "Jaws: Open");
+      }
+      updateTurnsChip();
+    }
+
+    function updateContactChip(txt) {
+      document.getElementById("contactChip").textContent = txt;
+    }
+
+    function updateTurnsChip() {
+      const el = document.getElementById("turnsChip");
+      if (!el) return;
+      const deltaTurns = Math.abs(lab.totalAngle - lab.pitchStartAngle) / 360;
+      const full = Math.floor(deltaTurns + 0.02);
+      if (deltaTurns >= 4.95 && deltaTurns <= 5.08) {
+        el.textContent = `✅ 5 Full Rotations! (Moved: ${(deltaTurns * hidden.pitch).toFixed(1)} mm)`;
+        el.style.background = "#dcfce7";
+        el.style.color = "#166534";
+        el.style.borderColor = "#86efac";
+        if (!lab.pitchNotified5) {
+          lab.pitchNotified5 = true;
+          audio.chime();
+        }
+      } else {
+        lab.pitchNotified5 = false;
+        el.textContent = `Rotations: ${deltaTurns.toFixed(2)} (${full}/5)`;
+        el.style.background = "";
+        el.style.color = "";
+        el.style.borderColor = "";
+      }
+    }
+
+    // =========================================================================
+    // INIT & UI WIRING
+    // =========================================================================
+    function init() {
+      buildObsTable();
+      buildViva();
+      buildCalculator();
+      renderSteps();
+      bindEvents();
+      updateModeUI();
+      requestAnimationFrame(drawLoop);
+    }
+
+    function buildObsTable() {
+      const labels = [
+        "1 (Pos 1, 0°)", "2 (Pos 1, 90°)",
+        "3 (Pos 2, 0°)", "4 (Pos 2, 90°)",
+        "5 (Pos 3, 0°)", "6 (Pos 3, 90°)"
+      ];
+      document.getElementById("obsTableBody").innerHTML = labels.map((lbl, i) => `
+        <tr>
+          <td style="text-align:left;font-weight:600;">${lbl}</td>
+          <td><input type="number" step="0.5" id="psr_${i}" aria-label="PSR ${i+1}" /></td>
+          <td><input type="number" step="1" id="hsr_${i}" aria-label="HSR ${i+1}" /></td>
+          <td><input type="number" step="1" id="chsr_${i}" aria-label="Corrected HSR ${i+1}" /></td>
+          <td><input type="number" step="0.01" id="tot_${i}" aria-label="Total ${i+1}" /></td>
+        </tr>
+      `).join("");
+    }
+
+    function buildViva() {
+      document.getElementById("vivaBox").innerHTML = EXPERIMENT_CONFIG.viva.map((item, idx) => `
+        <div class="viva-q">
+          <div><strong>Q${idx + 1}.</strong> ${item.q}</div>
+          ${item.opts.map((opt, oIdx) => `
+            <label><input type="radio" name="viva_${idx}" value="${oIdx}" /> ${opt}</label>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function buildCalculator() {
+      const keys = ["7","8","9","/","4","5","6","*","1","2","3","-","0",".","C","+","π","r²","="];
+      const grid = document.getElementById("calcGrid");
+      const disp = document.getElementById("calcDisp");
+      let expr = "";
+      keys.forEach((k) => {
+        const b = document.createElement("button");
+        b.className = "btn btn-sm";
+        b.type = "button";
+        b.textContent = k;
+        if (k === "=") b.style.gridColumn = "span 2";
+        b.addEventListener("click", () => {
+          if (k === "C") { expr = ""; disp.value = "0"; return; }
+          if (k === "π") { expr += Math.PI.toFixed(6); disp.value = expr; return; }
+          if (k === "r²") {
+            const v = parseFloat(disp.value);
+            if (!isNaN(v)) { expr = String(v * v); disp.value = expr; }
+            return;
+          }
+          if (k === "=") {
+            try {
+              const val = Function(`"use strict";return (${expr})`)();
+              disp.value = Number.isFinite(val) ? String(+val.toPrecision(6)) : "Err";
+              expr = disp.value;
+            } catch { disp.value = "Err"; expr = ""; }
+            return;
+          }
+          expr += k;
+          disp.value = expr;
+        });
+        grid.appendChild(b);
+      });
+    }
+
+    function renderSteps() {
+      const list = EXPERIMENT_CONFIG.steps[lab.lang];
+      document.getElementById("stepsList").innerHTML = list.map((s, idx) => `
+        <div class="step-card ${idx === lab.currentStep ? "active" : ""} ${lab.completedSteps.has(idx) ? "done" : ""}" data-step="${idx}">
+          <div class="step-title"><span>${s.t}</span><span>${lab.completedSteps.has(idx) ? "✅" : ""}</span></div>
+          <div>${s.d}</div>
+        </div>
+      `).join("");
+      document.querySelectorAll(".step-card").forEach((el) => {
+        el.addEventListener("click", () => {
+          lab.currentStep = parseInt(el.dataset.step, 10);
+          renderSteps();
+        });
+      });
+      const pct = Math.round(((lab.completedSteps.size || lab.currentStep + 1) / 9) * 100);
+      document.getElementById("progLabel").textContent = `Step ${lab.currentStep + 1} / 9`;
+      document.getElementById("progFill").style.width = `${Math.min(100, pct)}%`;
+      updateHint();
+    }
+
+    const STEP_SVGS = [
+      // 1. Identify Parts
+      `<svg viewBox="0 0 240 95" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <path d="M35 35 C20 85 85 85 92 35" fill="none" stroke="#334155" stroke-width="8" stroke-linecap="round"/>
+        <rect x="35" y="30" width="12" height="10" fill="#475569"/><rect x="47" y="31" width="45" height="8" fill="#cbd5e1"/>
+        <rect x="92" y="26" width="55" height="18" fill="#e2e8f0" stroke="#475569"/>
+        <rect x="147" y="20" width="44" height="30" fill="#94a3b8" stroke="#334155"/>
+        <rect x="191" y="27" width="16" height="16" fill="#475569"/>
+        <text x="14" y="22" font-size="8" fill="#0f172a">Anvil</text>
+        <text x="54" y="22" font-size="8" fill="#0f172a">Spindle</text>
+        <text x="102" y="18" font-size="8" fill="#0284c7">Sleeve</text>
+        <text x="150" y="14" font-size="8" fill="#0f172a">Thimble</text>
+        <text x="184" y="60" font-size="8" fill="#dc2626">Ratchet</text>
+        <text x="40" y="88" font-size="8" fill="#334155">U-Frame</text>
+      </svg>`,
+      // 2. Pitch (5 turns)
+      `<svg viewBox="0 0 240 80" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <line x1="20" y1="42" x2="180" y2="42" stroke="#0f172a" stroke-width="1.5"/>
+        <g stroke="#0f172a" font-size="9" fill="#0f172a">
+          <line x1="30" y1="42" x2="30" y2="26"/><text x="27" y="22">0</text>
+          <line x1="55" y1="42" x2="55" y2="32"/><line x1="80" y1="42" x2="80" y2="32"/>
+          <line x1="105" y1="42" x2="105" y2="32"/><line x1="130" y1="42" x2="130" y2="32"/>
+          <line x1="155" y1="42" x2="155" y2="26"/><text x="152" y="22">5</text>
+        </g>
+        <path d="M30 56 H155" stroke="#0284c7" stroke-width="2" marker-end="url(#arr)"/>
+        <text x="48" y="70" font-size="9" font-weight="700" fill="#0284c7">5 Full Turns → Pitch = d ÷ 5</text>
+      </svg>`,
+      // 3. Least Count
+      `<svg viewBox="0 0 240 66" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <text x="120" y="26" text-anchor="middle" font-size="11" font-weight="700" fill="#0f172a">LC = Pitch ÷ Head Divisions</text>
+        <text x="120" y="48" text-anchor="middle" font-size="10" fill="#0284c7">e.g. 1.0 mm ÷ 100 = 0.01 mm</text>
+      </svg>`,
+      // 4. Zero Error (+ve vs -ve)
+      `<svg viewBox="0 0 240 86" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <line x1="10" y1="40" x2="105" y2="40" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="65" y="14" width="38" height="52" fill="#e2e8f0" stroke="#475569"/>
+        <line x1="65" y1="54" x2="85" y2="54" stroke="#dc2626" stroke-width="2"/><text x="88" y="57" font-size="9" fill="#dc2626">0</text>
+        <text x="12" y="78" font-size="8" font-weight="700" fill="#dc2626">0 BELOW → +ve ZE (Corr −)</text>
+        <line x1="130" y1="40" x2="225" y2="40" stroke="#0f172a" stroke-width="1.5"/>
+        <rect x="185" y="14" width="38" height="52" fill="#e2e8f0" stroke="#475569"/>
+        <line x1="185" y1="26" x2="205" y2="26" stroke="#16a34a" stroke-width="2"/><text x="208" y="29" font-size="9" fill="#16a34a">0</text>
+        <text x="132" y="78" font-size="8" font-weight="700" fill="#16a34a">0 ABOVE → −ve ZE (Corr +)</text>
+      </svg>`,
+      // 5. Wire at 0 & 90 deg + PSR & HSR guide
+      `<svg viewBox="0 0 240 105" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <rect x="12" y="18" width="76" height="36" fill="#f1f5f9" stroke="#475569"/>
+        <line x1="14" y1="36" x2="88" y2="36" stroke="#0f172a" stroke-width="1.5"/>
+        <line x1="28" y1="36" x2="28" y2="23" stroke="#0f172a"/><text x="25" y="16" font-size="8" fill="#0f172a">0</text>
+        <line x1="56" y1="36" x2="56" y2="26" stroke="#0284c7" stroke-width="1.8"/><text x="51" y="16" font-size="8" font-weight="700" fill="#0284c7">PSR</text>
+        <rect x="88" y="12" width="44" height="48" fill="#e2e8f0" stroke="#334155"/>
+        <line x1="88" y1="36" x2="108" y2="36" stroke="#dc2626" stroke-width="2"/><text x="111" y="39" font-size="8.5" font-weight="700" fill="#dc2626">HSR</text>
+        <text x="138" y="25" font-size="8.2" font-weight="700" fill="#0f172a">1) Read PSR (mm) on sleeve</text>
+        <text x="138" y="38" font-size="8.2" font-weight="700" fill="#dc2626">2) Read HSR (div) on line</text>
+        <text x="138" y="51" font-size="8" fill="#0284c7">3) Corr. HSR = HSR + ZC</text>
+        <text x="12" y="76" font-size="8.5" font-weight="700" fill="#0f172a">Total = PSR + (Corr. HSR × LC)</text>
+        <text x="12" y="92" font-size="8" fill="#475569">e.g. PSR=0 mm, HSR=62, ZC=-4 → Corr=58 → 0.58 mm</text>
+      </svg>`,
+      // 6. Mean d -> r (m)
+      `<svg viewBox="0 0 240 66" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <text x="120" y="25" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0f172a">r = d ÷ 2   (in mm)</text>
+        <text x="120" y="46" text-anchor="middle" font-size="10" fill="#0284c7">r (m) = r (mm) × 10⁻³</text>
+      </svg>`,
+      // 7. Metre Scale & Parallax
+      `<svg viewBox="0 0 240 76" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <rect x="20" y="44" width="200" height="20" fill="#fef3c7" stroke="#92400e"/>
+        <line x1="30" y1="36" x2="185" y2="36" stroke="#64748b" stroke-width="3"/>
+        <circle cx="185" cy="14" r="6" fill="#0284c7"/><line x1="185" y1="20" x2="185" y2="44" stroke="#0284c7" stroke-dasharray="3 2"/>
+        <text x="24" y="20" font-size="8.5" font-weight="700" fill="#0f172a">Eye straight above mark (0 Parallax)</text>
+      </svg>`,
+      // 8. Volume Cylinder
+      `<svg viewBox="0 0 240 70" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <rect x="35" y="24" width="95" height="22" rx="6" fill="#cbd5e1" stroke="#334155"/>
+        <text x="82" y="18" text-anchor="middle" font-size="8.5" fill="#0f172a">l (m)</text>
+        <text x="182" y="39" text-anchor="middle" font-size="11" font-weight="700" fill="#0284c7">V = π r² l</text>
+      </svg>`,
+      // 9. Precautions & Viva
+      `<svg viewBox="0 0 240 64" width="100%" style="margin-top:6px;background:#fff;border-radius:6px;border:1px solid #e2e8f0">
+        <text x="120" y="26" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">✓ Ratchet  ✓ Single Direction</text>
+        <text x="120" y="46" text-anchor="middle" font-size="10" font-weight="700" fill="#16a34a">✓ 3×2 Readings  ✓ 0 Parallax</text>
+      </svg>`
+    ];
+
+    function updateHint() {
+      const box = document.getElementById("activeHint");
+      if (lab.mode === "exam") {
+        box.classList.add("hidden");
+        return;
+      }
+      box.classList.remove("hidden");
+      const hints = [
+        "Hover/tap over the gauge parts on the bench to see their names.",
+        "Click '📍 Mark 0 Turns', then turn +1 Turn 5 times until the badge says 5 Full Rotations, and read the mm moved on the sleeve!",
+        `Formula: LC = Pitch ÷ Divisions. Here Pitch = ${hidden.pitch} mm, Divisions = ${hidden.divisions}.`,
+        "Remove the wire, click 'Turn Ratchet' until jaws close, and drag the 🔍 Magnifier over the sleeve–thimble edge. Look at red 0: BELOW line = +ve ZE (e.g. 6 → Corr -6); ABOVE line = −ve ZE (e.g. 94 = 6 above 0 → Corr +6).",
+        "Drag the wire into the jaws and click <strong>Turn Ratchet</strong> until it clicks. Drag the 🔍 Magnifier over the sleeve–thimble edge:<br/>• <strong>PSR (mm):</strong> Last visible mm (or 0.5 mm) mark on the sleeve just before the thimble edge (e.g. 0 or 0.5 mm).<br/>• <strong>HSR (div):</strong> Circular scale division aligned with the horizontal reference line.<br/>• <strong>Corrected HSR</strong> = HSR + Zero Correction.<br/>• <strong>Total (mm)</strong> = PSR + (Corrected HSR × LC).",
+        "Radius r (m) = (Mean Diameter in mm ÷ 2) × 10⁻³.",
+        "Click 'Metre Scale', drag the wire or scale so 0 cm aligns with the wire start, and keep Eye Line at 0.",
+        "Volume V = π × r² × l (both r and l must be in metres!).",
+        "Tick all 4 standard precautions and complete the 5 viva questions."
+      ];
+      const pic = lab.mode === "learn" ? STEP_SVGS[lab.currentStep] : "";
+      box.innerHTML = `💡 <strong>Hint:</strong> ${hints[lab.currentStep]}${pic}`;
+    }
+
+    function updateModeUI() {
+      const isExam = lab.mode === "exam";
+      document.getElementById("panelSteps").classList.toggle("hidden", isExam && window.innerWidth > 1080);
+      document.getElementById("examTimer").classList.toggle("hidden", !isExam);
+      document.getElementById("examScoreBadge").classList.toggle("hidden", !isExam);
+      clearInterval(lab.examTimerId);
+      if (isExam) {
+        lab.examSeconds = 0;
+        lab.examTimerId = setInterval(() => {
+          lab.examSeconds++;
+          const m = String(Math.floor(lab.examSeconds / 60)).padStart(2, "0");
+          const s = String(lab.examSeconds % 60).padStart(2, "0");
+          document.getElementById("examTimer").textContent = `⏱ ${m}:${s}`;
+        }, 1000);
+      }
+      updateHint();
+    }
+
+    function bindEvents() {
+      document.getElementById("gaugeSelect").addEventListener("change", (e) => {
+        hidden = EXPERIMENT_CONFIG.generateHiddenState(e.target.value);
+        resetInstrument();
+      });
+      document.getElementById("newInstBtn").addEventListener("click", () => {
+        hidden = EXPERIMENT_CONFIG.generateHiddenState(document.getElementById("gaugeSelect").value);
+        resetInstrument();
+      });
+      document.getElementById("modeSelect").addEventListener("change", (e) => {
+        lab.mode = e.target.value;
+        updateModeUI();
+      });
+      document.getElementById("langBtn").addEventListener("click", () => {
+        lab.lang = lab.lang === "en" ? "ml" : "en";
+        applyLanguage();
+      });
+      document.getElementById("themeBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-theme");
+        document.documentElement.setAttribute("data-theme", cur === "dark" ? "light" : "dark");
+      });
+      document.getElementById("contrastBtn").addEventListener("click", () => {
+        const cur = document.documentElement.getAttribute("data-contrast");
+        document.documentElement.setAttribute("data-contrast", cur === "high" ? "normal" : "high");
+      });
+      document.getElementById("muteBtn").addEventListener("click", (e) => {
+        audio.muted = !audio.muted;
+        e.target.textContent = audio.muted ? "🔇" : "🔊";
+      });
+      document.getElementById("teacherBtn").addEventListener("click", () => {
+        lab.teacherReveal = !lab.teacherReveal;
+        updateTeacherBar();
+      });
+
+      document.getElementById("toggleStepsBtn").addEventListener("click", () => {
+        document.getElementById("stepsList").classList.toggle("hidden");
+      });
+      document.getElementById("printBtn").addEventListener("click", () => window.print());
+      document.getElementById("calcToggleBtn").addEventListener("click", () => {
+        document.getElementById("calcPopup").classList.toggle("hidden");
+      });
+      document.getElementById("calcCloseBtn").addEventListener("click", () => {
+        document.getElementById("calcPopup").classList.add("hidden");
+      });
+
+      // Mobile tabs
+      document.querySelectorAll(".mobile-tabs button").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".mobile-tabs button").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          const t = btn.dataset.tab;
+          document.getElementById("panelBench").classList.toggle("tab-active", t === "bench");
+          document.getElementById("panelSteps").classList.toggle("tab-active", t === "steps");
+          document.getElementById("panelNotebook").classList.toggle("tab-active", t === "notebook");
+        });
+      });
+
+      // Bench controls
+      document.getElementById("wirePlaceBtn").addEventListener("click", (e) => {
+        lab.wireInJaws = !lab.wireInJaws;
+        e.target.classList.toggle("active", lab.wireInJaws);
+        e.target.textContent = lab.wireInJaws ? "🧵 Remove Wire" : "🧵 Place Wire in Jaws";
+        if (lab.wireInJaws && getRawSpindleMm() < currentTargetGapMm()) {
+          lab.totalAngle = ((currentTargetGapMm() + 0.5) / hidden.pitch) * 360;
+        }
+        updateContactChip(lab.wireInJaws ? "Jaws: Open (Wire)" : "Jaws: Open");
+      });
+      document.getElementById("wirePosSelect").addEventListener("change", (e) => {
+        lab.wirePos = parseInt(e.target.value, 10);
+      });
+      document.getElementById("wireRotBtn").addEventListener("click", () => {
+        lab.wireOrient = lab.wireOrient === 0 ? 1 : 0;
+        document.getElementById("wireOrientLbl").textContent = lab.wireOrient === 0 ? "0°" : "90°";
+      });
+      document.getElementById("magToggleBtn").addEventListener("click", (e) => {
+        lab.magOn = !lab.magOn;
+        e.target.classList.toggle("active", lab.magOn);
+        e.target.textContent = lab.magOn ? "🔍 Magnifier: ON" : "🔍 Magnifier: OFF";
+      });
+      document.getElementById("scaleToggleBtn").addEventListener("click", (e) => {
+        lab.scaleOn = !lab.scaleOn;
+        e.target.classList.toggle("active", lab.scaleOn);
+      });
+      document.getElementById("lockBtn").addEventListener("click", (e) => {
+        lab.locked = !lab.locked;
+        e.target.classList.toggle("active", lab.locked);
+        e.target.textContent = lab.locked ? "🔒 Lock: ON" : "🔓 Lock: OFF";
+        audio.contactClick();
+      });
+      document.getElementById("parallaxRange").addEventListener("input", (e) => {
+        lab.parallaxOffset = parseFloat(e.target.value);
+      });
+
+      const divDeg = () => 360 / hidden.divisions;
+      document.getElementById("thimbleBackRev").addEventListener("click", () => rotateScrew(-360));
+      document.getElementById("thimbleBackDiv").addEventListener("click", () => rotateScrew(-divDeg()));
+      document.getElementById("thimbleFwdDiv").addEventListener("click", () => rotateScrew(divDeg()));
+      document.getElementById("thimbleFwdRev").addEventListener("click", () => rotateScrew(360));
+      document.getElementById("ratchetBtn").addEventListener("click", () => rotateScrew(-divDeg() * 3, true));
+      document.getElementById("undoBenchBtn").addEventListener("click", () => {
+        const prev = lab.history.pop();
+        if (prev) Object.assign(lab, prev);
+      });
+      document.getElementById("markTurnsBtn").addEventListener("click", () => {
+        lab.pitchStartAngle = lab.totalAngle;
+        lab.pitchNotified5 = false;
+        updateTurnsChip();
+      });
+      document.getElementById("resetZeroBtn").addEventListener("click", () => {
+        lab.totalAngle = 0; lab.pitchStartAngle = 0; lab.overTightened = false; lab.overTightenDivs = 0;
+        updateContactChip("✅ Contact (Closed at 0)");
+        updateTurnsChip();
+      });
+
+      // Keyboard navigation on bench canvas
+      canvas.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight" || e.key === "ArrowUp") { e.preventDefault(); rotateScrew(divDeg()); }
+        if (e.key === "ArrowLeft" || e.key === "ArrowDown") { e.preventDefault(); rotateScrew(-divDeg()); }
+      });
+
+      // Canvas pointer interactions (drag magnifier, drag scale, drag thimble circularly, hover parts)
+      setupCanvasPointer();
+
+      // Notebook checking buttons
+      document.getElementById("checkPitchBtn").addEventListener("click", checkPitchAndLC);
+      document.getElementById("checkZEBtn").addEventListener("click", checkZeroError);
+      document.getElementById("checkTableBtn").addEventListener("click", checkObsTable);
+      document.getElementById("checkFinalBtn").addEventListener("click", checkFinalResult);
+      document.getElementById("checkVivaBtn").addEventListener("click", checkPrecautionsAndViva);
+    }
+
+    function resetInstrument() {
+      lab.totalAngle = 0;
+      lab.pitchStartAngle = 0;
+      lab.pitchNotified5 = false;
+      lab.overTightened = false;
+      lab.overTightenDivs = 0;
+      lab.wireInJaws = false;
+      document.getElementById("wirePlaceBtn").classList.remove("active");
+      document.getElementById("wirePlaceBtn").textContent = "🧵 Place Wire in Jaws";
+      updateContactChip("Jaws: Open");
+      updateTurnsChip();
+      updateTeacherBar();
+      updateHint();
+    }
+
+    function updateTeacherBar() {
+      const bar = document.getElementById("teacherBar");
+      bar.classList.toggle("hidden", !lab.teacherReveal);
+      if (lab.teacherReveal) {
+        const meanD = hidden.diameters.flat().reduce((a, b) => a + b, 0) / 6;
+        const rM = (meanD / 2) * 1e-3;
+        const lM = hidden.lengthCm * 1e-2;
+        const trueV = Math.PI * rM * rM * lM;
+        bar.innerHTML = `
+          <span>👩‍🏫 Teacher Reveal:</span>
+          <span>Pitch: ${hidden.pitch} mm | Divs: ${hidden.divisions}</span>
+          <span>Zero Error: ${hidden.zeroErrorDiv > 0 ? "+" : ""}${hidden.zeroErrorDiv} div (Corr: ${-hidden.zeroErrorDiv})</span>
+          <span>True Mean d: ${meanD.toFixed(3)} mm</span>
+          <span>True Length: ${hidden.lengthCm.toFixed(1)} cm</span>
+          <span>True V: ${trueV.toExponential(3)} m³</span>
+          <span>Over-tightened: ${lab.overTightened ? "YES (-" + lab.overTightenDivs + " div)" : "No"}</span>
+        `;
+      }
+    }
+
+    function applyLanguage() {
+      const ml = lab.lang === "ml";
+      document.getElementById("appTitle").textContent = ml ? "സ്ക്രൂ ഗേജ് – വയറിന്റെ വ്യാപ്തം" : "Screw Gauge – Volume of a Wire";
+      document.getElementById("appSubtitle").textContent = ml ? "കേരള പ്ലസ് ടു ഫിസിക്സ് വെർച്വൽ ലാബ്" : "Kerala Plus Two Physics Virtual Lab";
+      document.getElementById("stepsHeading").textContent = ml ? "പഠന ഘട്ടങ്ങൾ" : "Guided Workflow";
+      document.getElementById("nbHeading").textContent = ml ? "📓 ലാബ് നോട്ട്ബുക്ക് (സ്വയം രേഖപ്പെടുത്തുക)" : "📓 Lab Notebook (Record Manually)";
+      document.getElementById("txtAim").textContent = ml
+        ? "സ്ക്രൂ ഗേജും മീറ്റർ സ്കെയിലും ഉപയോഗിച്ച് തന്നിരിക്കുന്ന വയറിന്റെ വ്യാപ്തം കണ്ടെത്തുക."
+        : "To find the volume of the given wire using a screw gauge and metre scale.";
+      renderSteps();
+    }
+
+    // =========================================================================
+    // CANVAS POINTER INTERACTION
+    // =========================================================================
+    function setupCanvasPointer() {
+      let mode = null; // "mag" | "scale" | "thimble" | "ratchet"
+      let lastAngle = 0;
+
+      const toLogical = (ev) => {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: (ev.clientX - r.left) * (820 / r.width),
+          y: (ev.clientY - r.top) * (540 / r.height)
+        };
+      };
+
+      const SG_SCALE = 1.24, SG_OX = -42, SG_OY = -18;
+      const toGauge = (p) => ({ x: (p.x - SG_OX) / SG_SCALE, y: (p.y - SG_OY) / SG_SCALE });
+
+      const getThimbleX = () => {
+        const dispMm = Math.max(0, getDisplayedReadingMm());
+        return Math.min(480, 360 + dispMm * 10);
+      };
+      const AXIS_Y = 168;
+
+      canvas.addEventListener("pointerdown", (ev) => {
+        const p = toLogical(ev);
+        if (lab.magOn && Math.hypot(p.x - lab.magX, p.y - lab.magY) < 96) {
+          mode = "mag";
+          canvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        const gp = toGauge(p);
+        // Dragging wire out of jaws
+        if (lab.wireInJaws && Math.hypot(gp.x - 228, gp.y - AXIS_Y) < 24) {
+          mode = "wire_from_jaws";
+          lab.wireX = Math.max(40, p.x - 60);
+          lab.wireY = p.y;
+          canvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        // Dragging free wire segment on the bench
+        const wirePx = hidden.lengthCm * 15;
+        if (!lab.wireInJaws && p.x >= lab.wireX - 12 && p.x <= lab.wireX + wirePx + 12 && Math.abs(p.y - lab.wireY) < 20) {
+          mode = "wire";
+          lastAngle = p.x - lab.wireX;
+          canvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        // Dragging Metre Scale in 2D
+        if (lab.scaleOn && p.x >= lab.scaleX && p.x <= lab.scaleX + 520 && p.y >= lab.scaleY - 18 && p.y <= lab.scaleY + 48) {
+          mode = "scale";
+          lastAngle = { dx: p.x - lab.scaleX, dy: p.y - lab.scaleY };
+          canvas.setPointerCapture(ev.pointerId);
+          return;
+        }
+        const tx = getThimbleX();
+        // Ratchet knob region (dynamic with thimbleX)
+        if (gp.x >= tx + 122 && gp.x <= tx + 172 && gp.y >= AXIS_Y - 30 && gp.y <= AXIS_Y + 30) {
+          rotateScrew(-(360 / hidden.divisions) * 3, true);
+          return;
+        }
+        // Thimble region (smooth vertical roll drag)
+        if (gp.x >= tx && gp.x <= tx + 124 && gp.y >= AXIS_Y - 54 && gp.y <= AXIS_Y + 54) {
+          mode = "thimble";
+          lastAngle = p.y;
+          canvas.setPointerCapture(ev.pointerId);
+        }
+      });
+
+      canvas.addEventListener("pointermove", (ev) => {
+        const p = toLogical(ev);
+        const gp = toGauge(p);
+        const tx = getThimbleX();
+        if (!mode) {
+          let part = "—";
+          const wirePx = hidden.lengthCm * 15;
+          if (!lab.wireInJaws && p.x >= lab.wireX - 10 && p.x <= lab.wireX + wirePx + 10 && Math.abs(p.y - lab.wireY) < 16) part = "Wire";
+          else if (gp.x >= 325 && gp.x <= 350 && gp.y >= AXIS_Y - 52 && gp.y <= AXIS_Y - 18) part = "Lock Nut";
+          else if (gp.x >= 195 && gp.x <= 222 && gp.y >= AXIS_Y - 16 && gp.y <= AXIS_Y + 16) part = "Anvil";
+          else if (gp.x >= 222 && gp.x <= 345 && gp.y >= AXIS_Y - 14 && gp.y <= AXIS_Y + 14) part = "Spindle";
+          else if (gp.x >= 170 && gp.x <= 355 && gp.y >= AXIS_Y - 10 && gp.y <= AXIS_Y + 160) part = "U-Frame";
+          else if (gp.x >= 350 && gp.x <= tx && gp.y >= AXIS_Y - 24 && gp.y <= AXIS_Y + 24) part = "Sleeve (PSR)";
+          else if (gp.x >= tx && gp.x <= tx + 124 && gp.y >= AXIS_Y - 40 && gp.y <= AXIS_Y + 40) part = "Thimble (HSR)";
+          else if (gp.x >= tx + 124 && gp.x <= tx + 170 && gp.y >= AXIS_Y - 24 && gp.y <= AXIS_Y + 24) part = "Ratchet";
+          lab.hoverPart = part;
+          document.getElementById("hoverPartChip").textContent = `Part: ${part}`;
+          return;
+        }
+        if (mode === "mag") {
+          lab.magX = Math.max(95, Math.min(725, p.x));
+          lab.magY = Math.max(95, Math.min(445, p.y));
+        } else if (mode === "wire" || mode === "wire_from_jaws") {
+          if (mode === "wire_from_jaws" && Math.hypot(gp.x - 228, gp.y - AXIS_Y) > 28) {
+            lab.wireInJaws = false;
+            document.getElementById("wirePlaceBtn").classList.remove("active");
+            document.getElementById("wirePlaceBtn").textContent = "🧵 Place Wire in Jaws";
+            updateContactChip("Jaws: Open");
+            mode = "wire";
+            lastAngle = 60;
+          }
+          if (mode === "wire") {
+            lab.wireX = Math.max(20, Math.min(560, p.x - lastAngle));
+            lab.wireY = Math.max(60, Math.min(505, p.y));
+            // Snap into jaws if dragged near Anvil-Spindle gap
+            if (gp.x >= 195 && gp.x <= 285 && Math.abs(gp.y - AXIS_Y) < 34) {
+              lab.wireInJaws = true;
+              document.getElementById("wirePlaceBtn").classList.add("active");
+              document.getElementById("wirePlaceBtn").textContent = "🧵 Remove Wire";
+              if (getRawSpindleMm() < currentTargetGapMm()) {
+                lab.totalAngle = ((currentTargetGapMm() + 0.5) / hidden.pitch) * 360;
+                updateTurnsChip();
+              }
+              updateContactChip("Jaws: Open (Wire)");
+              mode = null;
+            }
+          }
+        } else if (mode === "scale") {
+          lab.scaleX = Math.max(15, Math.min(285, p.x - lastAngle.dx));
+          lab.scaleY = Math.max(290, Math.min(485, p.y - lastAngle.dy));
+        } else if (mode === "thimble") {
+          const dy = p.y - lastAngle;
+          lastAngle = p.y;
+          rotateScrew(-dy * 3.5, false);
+        }
+      });
+
+      const end = () => { mode = null; };
+      canvas.addEventListener("pointerup", end);
+      canvas.addEventListener("pointercancel", end);
+      canvas.addEventListener("pointerleave", () => {
+        if (!mode) {
+          lab.hoverPart = "—";
+          document.getElementById("hoverPartChip").textContent = "Part: —";
+        }
+      });
+    }
+
+    // =========================================================================
+    // BENCH RENDERER (Screw Gauge + Wire + Scale + Magnifier)
+    // =========================================================================
+    function drawLoop() {
+      renderBench();
+      requestAnimationFrame(drawLoop);
+    }
+
+    function makeMetalGrad(x1, y1, x2, y2, dark, mid, hi) {
+      const g = ctx.createLinearGradient(x1, y1, x2, y2);
+      g.addColorStop(0, dark);
+      g.addColorStop(0.28, hi);
+      g.addColorStop(0.55, mid);
+      g.addColorStop(0.85, dark);
+      g.addColorStop(1, mid);
+      return g;
+    }
+
+    function renderBench() {
+      ctx.clearRect(0, 0, 820, 540);
+      const AXIS_Y = 168;
+
+      // Soft wooden bench surface, subtle wood grain & ambient light
+      const grad = ctx.createLinearGradient(0, 0, 0, 540);
+      grad.addColorStop(0, "rgba(255,255,255,0.14)");
+      grad.addColorStop(0.62, "rgba(0,0,0,0.02)");
+      grad.addColorStop(1, "rgba(0,0,0,0.18)");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 820, 540);
+
+      // Subtle wooden bench planks
+      ctx.strokeStyle = "rgba(120, 80, 40, 0.08)";
+      ctx.lineWidth = 1;
+      for (let py = 320; py < 540; py += 28) {
+        ctx.beginPath(); ctx.moveTo(0, py); ctx.lineTo(820, py); ctx.stroke();
+      }
+
+      // Wire Spool on bottom-left of bench
+      ctx.save();
+      ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+      ctx.beginPath(); ctx.ellipse(72, 468, 40, 8, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = "#92400e";
+      ctx.fillRect(46, 396, 52, 66);
+      ctx.fillStyle = "#b45309";
+      ctx.fillRect(38, 388, 68, 9);
+      ctx.fillRect(38, 459, 68, 9);
+      ctx.strokeStyle = "#cbd5e1";
+      ctx.lineWidth = 2.2;
+      for (let y = 404; y < 454; y += 5) {
+        ctx.beginPath(); ctx.moveTo(48, y); ctx.lineTo(96, y); ctx.stroke();
+      }
+      ctx.restore();
+
+      // Draggable Wire Segment lying on bench (length = hidden.lengthCm * 15 px)
+      if (!lab.wireInJaws) {
+        const wirePx = hidden.lengthCm * 15;
+        ctx.save();
+        ctx.strokeStyle = "rgba(15, 23, 42, 0.22)";
+        ctx.lineWidth = 6;
+        ctx.beginPath(); ctx.moveTo(lab.wireX, lab.wireY + 3); ctx.lineTo(lab.wireX + wirePx, lab.wireY + 3); ctx.stroke();
+        ctx.strokeStyle = "#94a3b8";
+        ctx.lineWidth = 4;
+        ctx.beginPath(); ctx.moveTo(lab.wireX, lab.wireY); ctx.lineTo(lab.wireX + wirePx, lab.wireY); ctx.stroke();
+        ctx.strokeStyle = "#f8fafc";
+        ctx.lineWidth = 1.2;
+        ctx.beginPath(); ctx.moveTo(lab.wireX, lab.wireY - 1); ctx.lineTo(lab.wireX + wirePx, lab.wireY - 1); ctx.stroke();
+        ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+        ctx.font = "bold 9px Inter";
+        ctx.fillText("Wire (drag to jaws or scale)", lab.wireX, lab.wireY - 8);
+        ctx.restore();
+      }
+
+      // =====================================================================
+      // CENTERED REALISTIC MICROMETER SCREW GAUGE (scaled 1.24x for clarity)
+      // =====================================================================
+      const SG_SCALE = 1.24, SG_OX = -42, SG_OY = -18;
+      ctx.save();
+      ctx.translate(SG_OX, SG_OY);
+      ctx.scale(SG_SCALE, SG_SCALE);
+
+      // Soft bench shadow under instrument
+      ctx.fillStyle = "rgba(15, 23, 42, 0.16)";
+      ctx.beginPath();
+      ctx.ellipse(400, 338, 225, 16, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // 1. Forged U-Frame (machined chrome outer rim + hammered navy/slate enamel body)
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(205, AXIS_Y);
+      ctx.bezierCurveTo(155, AXIS_Y + 185, 345, AXIS_Y + 185, 352, AXIS_Y);
+      // Outer metallic bevel
+      ctx.strokeStyle = "#64748b";
+      ctx.lineWidth = 34;
+      ctx.stroke();
+      // Enamel body
+      const frameGrad = ctx.createLinearGradient(170, AXIS_Y, 355, AXIS_Y + 150);
+      frameGrad.addColorStop(0, "#1e3a5f");
+      frameGrad.addColorStop(0.5, "#334155");
+      frameGrad.addColorStop(1, "#0f172a");
+      ctx.strokeStyle = frameGrad;
+      ctx.lineWidth = 26;
+      ctx.stroke();
+      // Inner specular highlight ridge
+      ctx.strokeStyle = "rgba(255,255,255,0.16)";
+      ctx.lineWidth = 5;
+      ctx.stroke();
+
+      // Engraved spec plate on bottom of U-frame
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = "bold 10px Inter";
+      ctx.textAlign = "center";
+      ctx.fillText(`0–25 mm   LC ${hidden.lc.toFixed(2)} mm`, 262, AXIS_Y + 124);
+      ctx.textAlign = "left";
+      ctx.restore();
+
+      // 2. Anvil (left fixed jaw + carbide tip)
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 11, 0, AXIS_Y + 11, "#475569", "#94a3b8", "#f8fafc");
+      ctx.fillRect(198, AXIS_Y - 11, 22, 22);
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(198, AXIS_Y - 11, 22, 22);
+      ctx.fillStyle = "#1e293b"; // carbide measuring face
+      ctx.fillRect(218, AXIS_Y - 10, 4, 20);
+
+      // 3. Spindle (polished stainless steel cylinder)
+      const gapMm = getRawSpindleMm();
+      const gapPx = Math.min(108, gapMm * 6.5);
+      const spindleLeft = 222 + gapPx;
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 9, 0, AXIS_Y + 9, "#475569", "#94a3b8", "#ffffff");
+      ctx.fillRect(spindleLeft, AXIS_Y - 9, 350 - spindleLeft, 18);
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.5;
+      ctx.strokeRect(spindleLeft, AXIS_Y - 9, 350 - spindleLeft, 18);
+      ctx.fillStyle = "#1e293b"; // spindle carbide face
+      ctx.fillRect(spindleLeft, AXIS_Y - 9, 4, 18);
+
+      // Wire cross-section placed between Anvil & Spindle
+      if (lab.wireInJaws) {
+        const wx = 222 + Math.min(7, gapPx / 2);
+        const rx = lab.wireOrient === 0 ? 5.8 : 6.5;
+        const ry = lab.wireOrient === 0 ? 6.5 : 5.8;
+        ctx.fillStyle = makeMetalGrad(wx - 6, AXIS_Y - 6, wx + 6, AXIS_Y + 6, "#475569", "#94a3b8", "#f8fafc");
+        ctx.beginPath();
+        ctx.ellipse(wx, AXIS_Y, rx, ry, 0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#0f172a";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+      }
+
+      // 4. Frame Collar + Lock Nut Lever
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 22, 0, AXIS_Y + 22, "#334155", "#64748b", "#cbd5e1");
+      ctx.fillRect(334, AXIS_Y - 22, 18, 44);
+      ctx.strokeStyle = "#1e293b";
+      ctx.strokeRect(334, AXIS_Y - 22, 18, 44);
+      // Lock lever
+      ctx.fillStyle = lab.locked ? "#dc2626" : "#475569";
+      ctx.beginPath();
+      ctx.roundRect(336, AXIS_Y - 46, 12, 24, 4);
+      ctx.fill();
+      ctx.stroke();
+
+      // 5. Satin-Chrome Sleeve (PSR)
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 20, 0, AXIS_Y + 20, "#94a3b8", "#e2e8f0", "#ffffff");
+      ctx.fillRect(352, AXIS_Y - 20, 140, 40);
+      ctx.strokeStyle = "#475569";
+      ctx.lineWidth = 1.8;
+      ctx.strokeRect(352, AXIS_Y - 20, 140, 40);
+
+      // Datum / Horizontal Reference Line
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 1.6;
+      ctx.beginPath(); ctx.moveTo(356, AXIS_Y); ctx.lineTo(490, AXIS_Y); ctx.stroke();
+
+      // PSR millimeter graduations
+      const dispMm = getDisplayedReadingMm();
+      const pxPerMm = 10;
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 8px Inter";
+      for (let m = 0; m <= 20; m++) {
+        const tx = 360 + m * pxPerMm;
+        if (tx > 488) break;
+        const h = m % 5 === 0 ? 12 : 7;
+        ctx.lineWidth = m % 5 === 0 ? 1.4 : 1;
+        ctx.beginPath(); ctx.moveTo(tx, AXIS_Y); ctx.lineTo(tx, AXIS_Y - h); ctx.stroke();
+        if (m % 5 === 0) ctx.fillText(String(m), tx - 3, AXIS_Y - 13);
+        if (hidden.pitch === 0.5 && m < 20) {
+          ctx.beginPath(); ctx.moveTo(tx + 5, AXIS_Y); ctx.lineTo(tx + 5, AXIS_Y + 7); ctx.stroke();
+        }
+      }
+
+      // 6. Thimble (Beveled Scale Cone + Knurled Cylinder)
+      const thimbleX = Math.min(480, 360 + Math.max(0, dispMm) * pxPerMm);
+      const bevelGrad = makeMetalGrad(0, AXIS_Y - 34, 0, AXIS_Y + 34, "#64748b", "#cbd5e1", "#ffffff");
+      ctx.fillStyle = bevelGrad;
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 1.8;
+      // Beveled nose
+      ctx.beginPath();
+      ctx.moveTo(thimbleX, AXIS_Y - 20);
+      ctx.lineTo(thimbleX + 26, AXIS_Y - 34);
+      ctx.lineTo(thimbleX + 26, AXIS_Y + 34);
+      ctx.lineTo(thimbleX, AXIS_Y + 20);
+      ctx.closePath();
+      ctx.fill();
+      ctx.stroke();
+
+      // Live rotating HSR ticks on the beveled cone!
+      const divs = hidden.divisions;
+      const psrMm = Math.floor(Math.max(0, dispMm) / hidden.pitch) * hidden.pitch;
+      const hsrExact = (((dispMm - psrMm) / hidden.lc) % divs + divs) % divs;
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(thimbleX, AXIS_Y - 20);
+      ctx.lineTo(thimbleX + 26, AXIS_Y - 34);
+      ctx.lineTo(thimbleX + 26, AXIS_Y + 34);
+      ctx.lineTo(thimbleX, AXIS_Y + 20);
+      ctx.closePath();
+      ctx.clip();
+      ctx.font = "bold 8px Inter";
+      const thimbleFrac = Math.round(hsrExact) - hsrExact;
+      for (let d = -5; d <= 5; d++) {
+        const val = ((Math.round(hsrExact) + d) % divs + divs) % divs;
+        const y = AXIS_Y - (d + thimbleFrac) * 5.2;
+        const isZero = val === 0;
+        ctx.strokeStyle = isZero ? "#dc2626" : "#0f172a";
+        ctx.lineWidth = isZero ? 2.2 : (val % 5 === 0 ? 1.4 : 0.8);
+        ctx.beginPath();
+        ctx.moveTo(thimbleX + 1, y);
+        ctx.lineTo(thimbleX + (isZero ? 18 : (val % 5 === 0 ? 15 : 9)), y);
+        ctx.stroke();
+        if (isZero) {
+          ctx.fillStyle = "#dc2626";
+          ctx.fillText("0", thimbleX + 19, y + 3);
+        }
+      }
+      ctx.restore();
+
+      // Main cylindrical thimble body + diamond/vertical knurling
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 34, 0, AXIS_Y + 34, "#475569", "#94a3b8", "#f1f5f9");
+      ctx.fillRect(thimbleX + 26, AXIS_Y - 34, 96, 68);
+      ctx.strokeRect(thimbleX + 26, AXIS_Y - 34, 96, 68);
+
+      // Knurled grip texture
+      ctx.strokeStyle = "rgba(15, 23, 42, 0.25)";
+      ctx.lineWidth = 1;
+      const knurlShift = ((lab.totalAngle % 36) / 36) * 6;
+      for (let kx = thimbleX + 36; kx < thimbleX + 116; kx += 5) {
+        ctx.beginPath(); ctx.moveTo(kx, AXIS_Y - 31); ctx.lineTo(kx, AXIS_Y + 31); ctx.stroke();
+      }
+      for (let ky = AXIS_Y - 28 + knurlShift; ky < AXIS_Y + 30; ky += 7) {
+        ctx.beginPath(); ctx.moveTo(thimbleX + 34, ky); ctx.lineTo(thimbleX + 118, ky); ctx.stroke();
+      }
+
+      // 7. Stepped Ratchet Stop Knob (at right end)
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 19, 0, AXIS_Y + 19, "#334155", "#64748b", "#e2e8f0");
+      ctx.fillRect(thimbleX + 122, AXIS_Y - 19, 14, 38);
+      ctx.strokeRect(thimbleX + 122, AXIS_Y - 19, 14, 38);
+      ctx.fillStyle = makeMetalGrad(0, AXIS_Y - 14, 0, AXIS_Y + 14, "#1e293b", "#475569", "#cbd5e1");
+      ctx.fillRect(thimbleX + 136, AXIS_Y - 14, 28, 28);
+      ctx.strokeRect(thimbleX + 136, AXIS_Y - 14, 28, 28);
+      // Ratchet label hint
+      ctx.fillStyle = "rgba(15, 23, 42, 0.65)";
+      ctx.font = "bold 9px Inter";
+      ctx.fillText("Ratchet", thimbleX + 126, AXIS_Y + 32);
+      ctx.restore(); // end SG_SCALE
+
+      // Metre Scale if enabled
+      if (lab.scaleOn) {
+        drawMetreScale();
+      }
+
+      // Magnifier Lens if enabled
+      if (lab.magOn) {
+        drawMagnifierLens(thimbleX * SG_SCALE + SG_OX, dispMm, AXIS_Y * SG_SCALE + SG_OY);
+      }
+    }
+
+    function drawMetreScale() {
+      const sx = lab.scaleX, sy = lab.scaleY;
+      ctx.save();
+      ctx.fillStyle = "#fef3c7";
+      ctx.strokeStyle = "#92400e";
+      ctx.lineWidth = 2;
+      ctx.fillRect(sx, sy, 520, 42);
+      ctx.strokeRect(sx, sy, 520, 42);
+
+      // Parallax shift visual on wire end
+      const pShift = lab.parallaxOffset * 2.5;
+      ctx.fillStyle = "#451a03";
+      ctx.strokeStyle = "#451a03";
+      ctx.font = "bold 10px Inter";
+      for (let mm = 0; mm <= 320; mm += 2) {
+        const x = sx + 15 + mm * 1.5 + pShift * 0.2;
+        if (x > sx + 510) break;
+        const isCm = mm % 10 === 0;
+        const isHalf = mm % 5 === 0;
+        ctx.lineWidth = isCm ? 1.6 : 0.8;
+        ctx.beginPath();
+        ctx.moveTo(x, sy);
+        ctx.lineTo(x, sy + (isCm ? 16 : isHalf ? 11 : 6));
+        ctx.stroke();
+        if (isCm && mm % 20 === 0) {
+          ctx.fillText(String(mm / 10), x - 4, sy + 28);
+        }
+      }
+      if (Math.abs(lab.parallaxOffset) >= 1) {
+        ctx.fillStyle = "#dc2626";
+        ctx.font = "bold 11px Inter";
+        ctx.fillText("⚠️ Parallax Error! Align Eye Line to 0", sx + 12, sy - 6);
+      }
+      ctx.restore();
+    }
+
+    function drawMagnifierLens(thimbleX, dispMm, axisY) {
+      const mx = lab.magX, my = lab.magY, rad = 92;
+      const distFromJunction = Math.hypot(mx - thimbleX, my - axisY);
+      const misaligned = distFromJunction > 95;
+
+      // Magnifier handle
+      ctx.save();
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 12;
+      ctx.lineCap = "round";
+      ctx.beginPath();
+      ctx.moveTo(mx + rad * 0.7, my + rad * 0.7);
+      ctx.lineTo(mx + rad * 1.12, my + rad * 1.12);
+      ctx.stroke();
+      ctx.restore();
+
+      ctx.save();
+      // Lens clip
+      ctx.beginPath();
+      ctx.arc(mx, my, rad, 0, Math.PI * 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.fill();
+      ctx.clip();
+
+      // Zoomed Sleeve + Thimble inside lens!
+      const divs = hidden.divisions;
+      const psrMm = Math.floor(Math.max(0, dispMm) / hidden.pitch) * hidden.pitch;
+      const remMm = dispMm - psrMm;
+      const hsrExact = ((remMm / hidden.lc) % divs + divs) % divs;
+      const ambiguityOffset = misaligned ? 0.55 : 0;
+
+      // Sleeve left half
+      ctx.fillStyle = "#f8fafc";
+      ctx.fillRect(mx - rad, my - rad, rad, rad * 2);
+      ctx.strokeStyle = "#0f172a";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath(); ctx.moveTo(mx - rad, my); ctx.lineTo(mx + 2, my); ctx.stroke();
+
+      // Zoomed PSR mm ticks with exact bold numbers
+      ctx.fillStyle = "#0f172a";
+      ctx.font = "bold 12px Inter";
+      const baseMm = Math.floor(Math.max(0, dispMm));
+      for (let m = Math.max(0, baseMm - 4); m <= baseMm + 1; m++) {
+        const tx = mx - 6 - (dispMm - m) * 26;
+        if (tx < mx - rad + 4 || tx > mx - 2) continue;
+        const isFive = m % 5 === 0;
+        ctx.lineWidth = isFive ? 2.4 : 1.5;
+        ctx.beginPath();
+        ctx.moveTo(tx, my);
+        ctx.lineTo(tx, my - (isFive ? 24 : 15));
+        ctx.stroke();
+        ctx.fillText(String(m), tx - 4, my - (isFive ? 28 : 19));
+        if (hidden.pitch === 0.5 && tx + 13 < mx - 2) {
+          ctx.beginPath(); ctx.moveTo(tx + 13, my); ctx.lineTo(tx + 13, my + 13); ctx.stroke();
+        }
+      }
+
+      // Thimble right half
+      ctx.fillStyle = "#e2e8f0";
+      ctx.fillRect(mx, my - rad, rad, rad * 2);
+      ctx.strokeStyle = "#334155";
+      ctx.lineWidth = 2.2;
+      ctx.beginPath(); ctx.moveTo(mx, my - rad); ctx.lineTo(mx, my + rad); ctx.stroke();
+
+      // Subtle dashed guide line across thimble so alignment is crystal clear
+      ctx.save();
+      ctx.strokeStyle = "rgba(2, 132, 199, 0.45)";
+      ctx.setLineDash([4, 3]);
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(mx + 2, my); ctx.lineTo(mx + rad, my); ctx.stroke();
+      ctx.restore();
+
+      // Zoomed circular scale divisions scrolling past reference line
+      const pxPerDiv = 8.2;
+      const fracOffset = Math.round(hsrExact) - hsrExact;
+      ctx.font = "bold 13px Inter";
+      for (let d = -10; d <= 10; d++) {
+        const val = ((Math.round(hsrExact) + d) % divs + divs) % divs;
+        const y = my - (d + fracOffset + ambiguityOffset) * pxPerDiv;
+        const isZero = val === 0;
+        const isFive = val % 5 === 0;
+        ctx.strokeStyle = isZero ? "#dc2626" : "#0f172a";
+        ctx.fillStyle = isZero ? "#dc2626" : "#0f172a";
+        ctx.lineWidth = isZero ? 3 : (isFive ? 2.2 : 1.1);
+        ctx.beginPath();
+        ctx.moveTo(mx, y);
+        ctx.lineTo(mx + (isZero ? 32 : (isFive ? 26 : 16)), y);
+        ctx.stroke();
+        if (isFive || isZero) {
+          ctx.fillText(String(val), mx + 36, y + 4.5);
+        }
+      }
+
+      // Subtle glass reflection
+      ctx.fillStyle = "rgba(255, 255, 255, 0.22)";
+      ctx.beginPath();
+      ctx.ellipse(mx - 28, my - 38, 36, 13, -0.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      if (misaligned) {
+        ctx.fillStyle = "rgba(217, 119, 6, 0.14)";
+        ctx.fillRect(mx - rad, my - rad, rad * 2, rad * 2);
+      }
+      ctx.fillStyle = misaligned ? "#b45309" : "#0369a1";
+      ctx.font = "bold 10.5px Inter";
+      ctx.textAlign = "center";
+      ctx.fillText(misaligned ? "Drag to junction" : "Aligned ✓", mx, my + rad - 18);
+      ctx.textAlign = "left";
+      ctx.restore();
+
+      // Lens rim
+      ctx.strokeStyle = misaligned ? "#d97706" : "#0284c7";
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.arc(mx, my, rad, 0, Math.PI * 2);
+      ctx.stroke();
+    }
+
+    // =========================================================================
+    // NOTEBOOK VALIDATION & DIAGNOSTIC FEEDBACK
+    // =========================================================================
+    function showFb(id, type, msg) {
+      const el = document.getElementById(id);
+      el.className = `feedback show ${type}`;
+      el.innerHTML = msg;
+    }
+
+    function checkPitchAndLC() {
+      const n = parseFloat(document.getElementById("nbPitchN").value);
+      const dist = parseFloat(document.getElementById("nbPitchDist").value);
+      const pitch = parseFloat(document.getElementById("nbPitchVal").value);
+      const divs = parseFloat(document.getElementById("nbDivs").value);
+      const lc = parseFloat(document.getElementById("nbLC").value);
+
+      if ([n, dist, pitch, divs, lc].some(isNaN)) {
+        showFb("fbPitch", "warn", "Please fill in all 5 fields in Pitch & Least Count.");
+        return;
+      }
+      if (Math.abs(pitch - hidden.pitch) > 0.05) {
+        showFb("fbPitch", "err", `Check Pitch: ${dist} ÷ ${n} gives ${(dist / n).toFixed(2)} mm, whereas this gauge moves ${hidden.pitch} mm per revolution.`);
+        return;
+      }
+      if (divs !== hidden.divisions) {
+        showFb("fbPitch", "err", `Check Head Scale Divisions: count the full circle on this gauge (${hidden.divisions} divisions).`);
+        return;
+      }
+      if (Math.abs(lc - hidden.lc) > 0.002) {
+        showFb("fbPitch", "err", `LC = Pitch (${pitch}) ÷ Divisions (${divs}) = ${(pitch / divs).toFixed(3)} mm.`);
+        return;
+      }
+      lab.completedSteps.add(1);
+      lab.completedSteps.add(2);
+      renderSteps();
+      audio.chime();
+      showFb("fbPitch", "ok", `✅ Pitch (${hidden.pitch} mm) and LC (${hidden.lc} mm) are exact!`);
+    }
+
+    function checkZeroError() {
+      const z1 = parseFloat(document.getElementById("ze1").value);
+      const z2 = parseFloat(document.getElementById("ze2").value);
+      const z3 = parseFloat(document.getElementById("ze3").value);
+      const sign = document.getElementById("nbZeSign").value;
+      const corr = parseFloat(document.getElementById("nbZECorr").value);
+
+      if ([z1, z2, z3, corr].some(isNaN) || !sign) {
+        showFb("fbZE", "warn", "Enter 3 zero-error observations, sign, and zero correction.");
+        return;
+      }
+      const trueSign = hidden.zeroErrorDiv > 0 ? "+" : (hidden.zeroErrorDiv < 0 ? "-" : "0");
+      const trueCorr = -hidden.zeroErrorDiv;
+      if (sign !== trueSign) {
+        showFb("fbZE", "err", "Wrong zero-error sign! Remember: if 0 of circular scale is BELOW reference line → +ve zero error (correction is −ve). If ABOVE → −ve zero error (correction is +ve).");
+        return;
+      }
+      if (Math.abs(corr - trueCorr) > 1) {
+        showFb("fbZE", "err", `Zero correction magnitude is off by more than ±1 div. Re-close jaws with the Ratchet and read with the Magnifier.`);
+        return;
+      }
+      lab.completedSteps.add(3);
+      renderSteps();
+      audio.chime();
+      showFb("fbZE", "ok", "✅ Zero error sign and zero correction verified!");
+    }
+
+    function checkObsTable() {
+      const flatD = hidden.diameters.flat();
+      let allOk = true;
+      let msg = "";
+      for (let i = 0; i < 6; i++) {
+        const psr = parseFloat(document.getElementById(`psr_${i}`).value);
+        const hsr = parseFloat(document.getElementById(`hsr_${i}`).value);
+        const chsr = parseFloat(document.getElementById(`chsr_${i}`).value);
+        const tot = parseFloat(document.getElementById(`tot_${i}`).value);
+        if ([psr, hsr, chsr, tot].some(isNaN)) {
+          showFb("fbTable", "warn", `Row ${i + 1} is incomplete.`);
+          return;
+        }
+        const expectedTotal = flatD[i];
+        const expectedChsr = hsr - hidden.zeroErrorDiv;
+        if (Math.abs(chsr - expectedChsr) > 1) {
+          allOk = false;
+          msg = `Row ${i + 1}: Forgot or misapplied zero correction to HSR (Corrected HSR = HSR + Zero Correction).`;
+          break;
+        }
+        if (Math.abs(tot - (psr + chsr * hidden.lc)) > 0.015) {
+          allOk = false;
+          msg = `Row ${i + 1}: Total ≠ PSR + Corrected HSR × LC.`;
+          break;
+        }
+        if (Math.abs(tot - expectedTotal) > 0.03) {
+          allOk = false;
+          msg = `Row ${i + 1}: Reading differs from wire diameter by > ±2 div. Did you use the Ratchet?`;
+          break;
+        }
+      }
+      if (!allOk) {
+        showFb("fbTable", "err", msg);
+        return;
+      }
+      lab.completedSteps.add(4);
+      renderSteps();
+      audio.chime();
+      showFb("fbTable", "ok", "✅ All 6 diameter trials are within ±1 division tolerance!");
+    }
+
+    function checkFinalResult() {
+      const meanD = parseFloat(document.getElementById("nbMeanD").value);
+      const rM = parseFloat(document.getElementById("nbRadiusM").value);
+      const lCm = parseFloat(document.getElementById("nbLenCm").value);
+      const lM = parseFloat(document.getElementById("nbLenM").value);
+      const vM3 = parseFloat(document.getElementById("nbVolM3").value);
+
+      if ([meanD, rM, lCm, lM, vM3].some(isNaN)) {
+        showFb("fbFinal", "warn", "Complete Mean Diameter, Radius (m), Length (cm & m), and Volume (m³).");
+        return;
+      }
+
+      const trueMeanD = hidden.diameters.flat().reduce((a, b) => a + b, 0) / 6;
+      const trueR = (trueMeanD / 2) * 1e-3;
+      const trueL = hidden.lengthCm * 1e-2;
+      const trueV = Math.PI * trueR * trueR * trueL;
+
+      if (Math.abs(rM - (meanD * 1e-3)) < trueR * 0.25) {
+        showFb("fbFinal", "err", "You used Diameter (d) as Radius (r)! Remember r = d ÷ 2.");
+        return;
+      }
+      if (Math.abs(rM - (meanD / 2) * 1e-2) < trueR * 2) {
+        showFb("fbFinal", "err", "Unit conversion slip! 1 mm = 10⁻³ m (not 10⁻² m).");
+        return;
+      }
+      if (Math.abs(lM - lCm * 1e-2) > 0.002) {
+        showFb("fbFinal", "err", "Check length conversion: l (m) = l (cm) ÷ 100.");
+        return;
+      }
+      const pctErr = Math.abs((vM3 - trueV) / trueV) * 100;
+      if (pctErr > 8) {
+        showFb("fbFinal", "err", `Volume V = πr²l is off (${pctErr.toFixed(1)}% error). Check r² and powers of 10.`);
+        return;
+      }
+      lab.completedSteps.add(5);
+      lab.completedSteps.add(6);
+      lab.completedSteps.add(7);
+      renderSteps();
+      audio.chime();
+      showFb("fbFinal", "ok", `🎉 Result Verified! True Volume = ${trueV.toExponential(3)} m³ | Your % Error = ${pctErr.toFixed(2)}%${lab.overTightened ? " (Note: Thimble over-tightening slightly lowered a reading!)" : ""}`);
+    }
+
+    function checkPrecautionsAndViva() {
+      const checked = Array.from(document.querySelectorAll("#precautionsList input:checked")).length;
+      let vivaCorrect = 0;
+      EXPERIMENT_CONFIG.viva.forEach((item, idx) => {
+        const sel = document.querySelector(`input[name="viva_${idx}"]:checked`);
+        if (sel && parseInt(sel.value, 10) === item.ans) vivaCorrect++;
+      });
+      if (checked < 3) {
+        showFb("fbViva", "warn", "Select at least 3 key precautions.");
+        return;
+      }
+      lab.completedSteps.add(8);
+      renderSteps();
+      const score = Math.min(10, Math.round((lab.completedSteps.size / 9) * 5 + vivaCorrect));
+      document.getElementById("examScoreBadge").textContent = `Score: ${score} / 10`;
+      audio.chime();
+      showFb("fbViva", vivaCorrect === 5 ? "ok" : "warn", `Viva Score: ${vivaCorrect} / 5. Lab Score: ${score} / 10.`);
+    }
+
+    document.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
+
