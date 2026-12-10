@@ -204,11 +204,14 @@ select {
 
 @media (max-height: 540px) and (orientation: landscape) {
   body { height: 100dvh; overflow: hidden; }
-  .topbar { padding: 0.28rem 0.65rem; gap: 0.4rem; flex-wrap: nowrap; }
-  .brand h1 { font-size: 0.78rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 34vw; }
-  .controls { gap: 0.28rem; flex-wrap: nowrap; }
-  select#saltSelect { max-width: 170px; font-size: 0.72rem; padding: 0.24rem 0.4rem; }
-  .btn { padding: 0.24rem 0.45rem; font-size: 0.7rem; white-space: nowrap; }
+  .topbar { padding: 0.24rem 0.55rem; gap: 0.3rem; flex-wrap: wrap; align-items: center; }
+  .brand { gap: 0.3rem; }
+  .logo { font-size: 1rem; }
+  .brand h1 { font-size: 0.74rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 145px; }
+  .beta-badge { display: none; }
+  .controls { gap: 0.26rem; flex-wrap: wrap; flex: 1 1 auto; min-width: 0; }
+  select#saltSelect { max-width: 155px; font-size: 0.7rem; padding: 0.22rem 0.36rem; }
+  .btn { padding: 0.22rem 0.42rem; font-size: 0.68rem; white-space: nowrap; }
   .workspace { grid-template-columns: 215px 1fr; }
   .shelf { padding: 0.45rem; gap: 0.5rem; -webkit-overflow-scrolling: touch; }
   .shelf-group h3 { font-size: 0.62rem; margin-bottom: 0.25rem; }
