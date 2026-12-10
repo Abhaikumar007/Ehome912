@@ -1,4 +1,4 @@
-const CACHE_NAME = "eduhome-lab-v1";
+const CACHE_NAME = "eduhome-lab-v4";
 const ASSETS = [
   "./",
   "./index.html",
@@ -7,8 +7,7 @@ const ASSETS = [
   "./manifest.json",
   "./titration/index.html",
   "./titration/styles.css",
-  "./titration/app.js",
-  "./physics/index.html"
+  "./titration/app.js"
 ];
 
 self.addEventListener("install", (event) => {
@@ -27,19 +26,18 @@ self.addEventListener("activate", (event) => {
   self.clients.claim();
 });
 
+// Network-first so updates show immediately, with offline cache fallback
 self.addEventListener("fetch", (event) => {
   if (event.request.method !== "GET") return;
   event.respondWith(
-    caches.match(event.request).then((cached) => {
-      if (cached) return cached;
-      return fetch(event.request).then((resp) => {
+    fetch(event.request)
+      .then((resp) => {
         if (resp && resp.status === 200 && resp.type === "basic") {
           const clone = resp.clone();
           caches.open(CACHE_NAME).then((c) => c.put(event.request, clone));
         }
         return resp;
-      }).catch(() => cached);
-    })
+      })
+      .catch(() => caches.match(event.request))
   );
 });
-

@@ -336,7 +336,7 @@ select {
   flex: 1;
   position: relative;
   overflow: hidden;
-  min-height: 380px;
+  min-height: 0;
 }
 
 .table-edge {
