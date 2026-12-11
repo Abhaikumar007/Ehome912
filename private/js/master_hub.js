@@ -961,6 +961,24 @@ async function loadActiveBroadcasts() {
 
             if (anns && anns.length > 0) {
                 window._allLoadedAnnouncements = anns;
+                const viewsByAnnId = {};
+                try {
+                    const annIds = anns.map(x => String(x.id));
+                    const { data: viewRows } = await sb
+                        .from('announcement_views')
+                        .select('announcement_id, roll_no, student_name, student_class, viewed_at')
+                        .in('announcement_id', annIds);
+                    if (Array.isArray(viewRows)) {
+                        viewRows.forEach(v => {
+                            const key = String(v.announcement_id);
+                            if (!viewsByAnnId[key]) viewsByAnnId[key] = [];
+                            viewsByAnnId[key].push(v);
+                        });
+                    }
+                } catch (_vErr) {
+                    // announcement_views table may not be created yet; fail silently
+                }
+                window._annViewsByAnnId = viewsByAnnId;
                 const pendingAnns = anns.filter(a => a.title && (a.title.includes('[PENDING APPROVAL') || a.time_label === 'Pending Approval') && !a.title.includes('[REJECTED') && a.time_label !== 'Rejected');
                 const rejectedAnns = anns.filter(a => a.title && (a.title.includes('[REJECTED') || a.time_label === 'Rejected'));
                 const examAlerts = anns.filter(a => a.title && (a.title.includes('[Exam Alert') || a.title.includes('[Test Alert')) && !a.title.includes('[PENDING APPROVAL') && a.time_label !== 'Pending Approval' && !a.title.includes('[REJECTED') && a.time_label !== 'Rejected');
@@ -1121,6 +1139,7 @@ async function loadActiveBroadcasts() {
                     html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-bullhorn mr-1 text-primary"></i>Live Community Announcements (' + regularAnns.length + ')</h6>';
                     regularAnns.forEach(a => {
                         const dateStr = a.created_at ? new Date(a.created_at).toLocaleString() : '';
+                        const seenCount = (window._annViewsByAnnId && window._annViewsByAnnId[String(a.id)]) ? window._annViewsByAnnId[String(a.id)].length : 0;
                         html += '<div class="broadcast-card-item" id="annCard_' + a.id + '">'
                             + '<div class="broadcast-card-header d-flex flex-wrap align-items-center justify-content-between mb-1" style="gap: 8px;">'
                             + '<strong class="broadcast-content-title text-dark mb-0">' + escapeHtml(a.title || '') + '</strong>'
@@ -1131,6 +1150,9 @@ async function loadActiveBroadcasts() {
                             + '</div>'
                             + '<div class="broadcast-card-footer pt-2 border-top w-100" style="margin-top: 6px;">'
                             + '<div class="broadcast-actions-area d-flex align-items-center w-100" style="gap: 6px; width: 100% !important; display: flex !important;">'
+                            + '<button type="button" class="btn btn-sm btn-outline-success px-2 py-2 flex-grow-1 font-weight-bold" style="flex: 1 1 0 !important; min-width: 0 !important; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.82rem !important;" data-id="' + a.id + '" onclick="window.openAnnouncementViewersModal(\'' + a.id + '\', event)" title="See which students watched this notification">'
+                            + '<i class="fas fa-users mr-1" style="pointer-events: none;"></i> Seen (' + seenCount + ')'
+                            + '</button>'
                             + '<button type="button" class="btn btn-sm btn-outline-info px-2 py-2 btn-view-ann flex-grow-1 font-weight-bold" style="flex: 1 1 0 !important; min-width: 0 !important; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem !important;" data-id="' + a.id + '" onclick="window.openViewAnnouncementModal(\'' + a.id + '\', this, event)" title="View full details">'
                             + '<i class="fas fa-eye mr-1" style="pointer-events: none;"></i> View'
                             + '</button>'
@@ -1172,6 +1194,7 @@ async function loadActiveBroadcasts() {
                             bodyContent = '<p class="broadcast-content-text mb-0 text-secondary">' + escapeHtml(desc) + '</p>';
                         }
 
+                        const examSeenCount = (window._annViewsByAnnId && window._annViewsByAnnId[String(a.id)]) ? window._annViewsByAnnId[String(a.id)].length : 0;
                         html += '<div class="broadcast-card-item exam-alert-item" id="annCard_' + a.id + '">'
                             + '<div class="broadcast-card-header d-flex flex-wrap align-items-center justify-content-between mb-1" style="gap: 8px;">'
                             + '<div class="d-flex align-items-center flex-wrap" style="gap: 6px;">'
@@ -1185,6 +1208,9 @@ async function loadActiveBroadcasts() {
                             + '</div>'
                             + '<div class="broadcast-card-footer pt-2 border-top w-100" style="margin-top: 6px;">'
                             + '<div class="broadcast-actions-area d-flex align-items-center w-100" style="gap: 6px; width: 100% !important; display: flex !important;">'
+                            + '<button type="button" class="btn btn-sm btn-outline-success px-2 py-2 flex-grow-1 font-weight-bold" style="flex: 1 1 0 !important; min-width: 0 !important; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.82rem !important;" data-id="' + a.id + '" onclick="window.openAnnouncementViewersModal(\'' + a.id + '\', event)" title="See which students watched this alert">'
+                            + '<i class="fas fa-users mr-1" style="pointer-events: none;"></i> Seen (' + examSeenCount + ')'
+                            + '</button>'
                             + '<button type="button" class="btn btn-sm btn-outline-info px-2 py-2 btn-view-ann flex-grow-1 font-weight-bold" style="flex: 1 1 0 !important; min-width: 0 !important; border-radius: 8px; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; font-size: 0.85rem !important;" data-id="' + a.id + '" onclick="window.openViewAnnouncementModal(\'' + a.id + '\', this, event)" title="View full details">'
                             + '<i class="fas fa-eye mr-1" style="pointer-events: none;"></i> View'
                             + '</button>'
@@ -4968,4 +4994,159 @@ async function _executeSendFiveDayFeeReminders(btnElement) {
         }
     }
 }
+
+// ─── ANNOUNCEMENT / NOTIFICATION READ RECEIPTS MODAL (ADDITIVE) ──────────────
+window.closeAnnouncementViewersModal = function () {
+    const modal = document.getElementById('annViewersModal');
+    if (modal) {
+        modal.classList.remove('show');
+        modal.style.display = 'none';
+    }
+    const backdrop = document.getElementById('annViewersBackdrop');
+    if (backdrop) backdrop.remove();
+};
+
+window.openAnnouncementViewersModal = async function (annId, ev) {
+    if (ev && typeof ev.stopPropagation === 'function') ev.stopPropagation();
+
+    let modal = document.getElementById('annViewersModal');
+    if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'annViewersModal';
+        modal.className = 'modal fade';
+        modal.tabIndex = -1;
+        modal.setAttribute('role', 'dialog');
+        modal.innerHTML = `
+            <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
+                <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
+                    <div class="modal-header bg-primary text-white py-3">
+                        <h6 class="modal-title font-weight-bold mb-0">
+                            <i class="fas fa-eye mr-2"></i><span id="annViewersTitle">Notification Viewers</span>
+                        </h6>
+                        <button type="button" class="close text-white" onclick="window.closeAnnouncementViewersModal()" aria-label="Close">
+                            <span aria-hidden="true">&times;</span>
+                        </button>
+                    </div>
+                    <div class="modal-body" id="annViewersBody" style="max-height: 70vh; overflow-y: auto;">
+                        <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading viewers...</div>
+                    </div>
+                    <div class="modal-footer py-2 bg-light">
+                        <button type="button" class="btn btn-sm btn-outline-primary" id="annViewersRefreshBtn">
+                            <i class="fas fa-sync-alt mr-1"></i>Refresh
+                        </button>
+                        <button type="button" class="btn btn-sm btn-secondary" onclick="window.closeAnnouncementViewersModal()">Close</button>
+                    </div>
+                </div>
+            </div>`;
+        document.body.appendChild(modal);
+    }
+
+    const ann = (window._allLoadedAnnouncements || []).find(a => String(a.id) === String(annId));
+    const titleEl = document.getElementById('annViewersTitle');
+    if (titleEl) titleEl.textContent = 'Viewers: ' + (ann?.title || 'Notification');
+    const refreshBtn = document.getElementById('annViewersRefreshBtn');
+    if (refreshBtn) refreshBtn.onclick = () => window.openAnnouncementViewersModal(annId);
+
+    // Show modal cleanly
+    if (!document.getElementById('annViewersBackdrop')) {
+        const bd = document.createElement('div');
+        bd.id = 'annViewersBackdrop';
+        bd.className = 'modal-backdrop fade show';
+        bd.onclick = window.closeAnnouncementViewersModal;
+        document.body.appendChild(bd);
+    }
+    modal.style.display = 'block';
+    modal.classList.add('show');
+
+    const bodyEl = document.getElementById('annViewersBody');
+    if (bodyEl) bodyEl.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading live read receipts...</div>';
+
+    const sb = typeof _getMasterHubSupabase === 'function' ? _getMasterHubSupabase() : (typeof _getSupabaseClient === 'function' ? _getSupabaseClient() : null);
+    let viewers = [];
+    let tableMissing = false;
+
+    if (sb) {
+        try {
+            const { data, error } = await sb
+                .from('announcement_views')
+                .select('roll_no, student_name, student_class, viewed_at')
+                .eq('announcement_id', String(annId))
+                .order('viewed_at', { ascending: false });
+            if (error) {
+                tableMissing = /relation|does not exist|42P01/i.test(error.message || '');
+            } else if (Array.isArray(data)) {
+                viewers = data;
+                if (!window._annViewsByAnnId) window._annViewsByAnnId = {};
+                window._annViewsByAnnId[String(annId)] = data;
+            }
+        } catch (err) {
+            console.warn('[AnnViewers] fetch warning:', err);
+        }
+    }
+
+    if (tableMissing) {
+        if (bodyEl) {
+            bodyEl.innerHTML = '<div class="alert alert-warning mb-0"><strong>Setup Needed:</strong> Run the <code>announcement_views</code> SQL snippet in Supabase SQL Editor to start tracking student views.</div>';
+        }
+        return;
+    }
+
+    // Determine target students for "Not Seen Yet" comparison
+    let roster = (typeof currentStudents !== 'undefined' && Array.isArray(currentStudents) && currentStudents.length > 0)
+        ? currentStudents
+        : (() => { try { return JSON.parse(localStorage.getItem('students')) || []; } catch { return []; } })();
+
+    const rawTitle = String(ann?.title || '');
+    const clsTagMatch = rawTitle.match(/\[Class\s*(\d+)\]/i);
+    if (clsTagMatch) {
+        const targetNum = clsTagMatch[1];
+        roster = roster.filter(s => String(s.class || s.class_name || '').replace(/[^0-9]/g, '') === targetNum);
+    }
+
+    const seenRollSet = new Set(viewers.map(v => String(v.roll_no || '').toUpperCase().trim()));
+    const notSeen = roster.filter(s => {
+        const r = String(s.rollNo || s.roll_no || s.id || '').toUpperCase().trim();
+        return r && !seenRollSet.has(r);
+    });
+
+    let html = '<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:8px;">'
+        + '<span class="badge badge-success px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-check-circle mr-1"></i>Watched / Seen: ' + viewers.length + '</span>'
+        + '<span class="badge badge-secondary px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-clock mr-1"></i>Not Seen Yet: ' + notSeen.length + '</span>'
+        + '</div>';
+
+    html += '<h6 class="font-weight-bold text-success mb-2"><i class="fas fa-eye mr-1"></i>Seen By (' + viewers.length + ')</h6>';
+    if (viewers.length === 0) {
+        html += '<p class="small text-muted mb-3">No students have viewed this notification in the app yet.</p>';
+    } else {
+        html += '<div class="list-group mb-3">';
+        viewers.forEach(v => {
+            const t = v.viewed_at ? new Date(v.viewed_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+            html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center">'
+                + '<div><strong class="text-dark">' + escapeHtml(v.student_name || v.roll_no) + '</strong> '
+                + '<small class="text-muted">(' + escapeHtml(v.roll_no) + (v.student_class ? ' • ' + escapeHtml(v.student_class) : '') + ')</small></div>'
+                + '<small class="text-success font-weight-bold">' + escapeHtml(t) + '</small>'
+                + '</div>';
+        });
+        html += '</div>';
+    }
+
+    html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-user-clock mr-1"></i>Not Seen Yet (' + notSeen.length + ')</h6>';
+    if (notSeen.length === 0) {
+        html += '<p class="small text-success mb-0"><i class="fas fa-check mr-1"></i>Everyone in the target roster has seen this!</p>';
+    } else {
+        html += '<div class="list-group">';
+        notSeen.forEach(s => {
+            const roll = s.rollNo || s.roll_no || s.id || '';
+            const cls = s.class || s.class_name || '';
+            html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center bg-light">'
+                + '<div><span class="text-dark">' + escapeHtml(s.name || roll) + '</span> '
+                + '<small class="text-muted">(' + escapeHtml(roll) + (cls ? ' • Class ' + escapeHtml(String(cls).replace(/class\s*/i, '')) : '') + ')</small></div>'
+                + '<span class="badge badge-light border text-muted">Unseen</span>'
+                + '</div>';
+        });
+        html += '</div>';
+    }
+
+    if (bodyEl) bodyEl.innerHTML = html;
+};
 
