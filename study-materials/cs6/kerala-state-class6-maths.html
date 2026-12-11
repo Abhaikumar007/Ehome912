@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Mathematics - Class 6 Question Papers &amp; Keys | EduHome</title>
-    <meta name="description" content="Download Kerala State Board Class 6 Mathematics Previous Year Question Papers and Answer Keys on Google Drive.">
+    <meta name="description" content="Download Kerala State Board Class 6 Mathematics Previous Year Question Papers with paired Answer Keys on Google Drive.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../styles.css">
     <style>
@@ -46,18 +46,20 @@
         .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
         .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
         .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
         .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
         .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
         .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+        .badge-paired { background: #ede9fe; color: #6d28d9; }
         .badge-qp { background: #e0f2fe; color: #0369a1; }
         .badge-key { background: #dcfce7; color: #15803d; }
         .year-pill { background: #f1f5f9; color: #334155; }
         .med-pill { background: #fef3c7; color: #92400e; }
         .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
         .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
-        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        .drive-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: background 0.15s ease; white-space: nowrap; }
         .btn-qp { background: var(--btn-qp); }
         .btn-qp:hover { background: var(--btn-qp-hover); }
         .btn-key { background: var(--btn-key); }
@@ -69,7 +71,7 @@
     <header class="subject-header">
         <i class="fa-solid fa-calculator fa-2x"></i>
         <h1>Class 6 - Mathematics</h1>
-        <p>Kerala State Board &bull; 79 Question Papers &bull; 20 Answer Keys</p>
+        <p>Kerala State Board &bull; 79 Papers (39 with Answer Keys)</p>
     </header>
     <div class="container">
         <nav class="breadcrumbs">
@@ -81,13 +83,13 @@
         <div class="back-btn-box">
             <a href="kerala-state-class6.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 6 Subjects</a>
             <div class="filter-pills">
-                <button class="filter-btn active" data-filter="all">All (99)</button>
-                <button class="filter-btn" data-filter="question_paper">Question Papers (79)</button>
-                <button class="filter-btn" data-filter="answer_key">Answer Keys (20)</button>
+                <button class="filter-btn active" data-filter="all">All (79)</button>
+                <button class="filter-btn" data-filter="paired">With Answer Key (39)</button>
+                <button class="filter-btn" data-filter="qp_only">Question Paper Only (40)</button>
             </div>
         </div>
         <div class="section-nav-pills">
-            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (49)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (27)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (23)</a>
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (38)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (20)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (21)</a>
         </div>
         <div class="search-box-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -100,47 +102,83 @@
                     <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>First Term (Onam Exam)</h2>
                 </div>
-                <span class="badge-count">49 files</span>
+                <span class="badge-count">38 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term onam exam 2026 maths question paper em std 6 first term onam exam 2026- question papers and answer keys 2026 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std first term onam exam 2026 maths question paper em std 6 first term onam exam 2026- question papers and answer keys mathematics - answer key 6th maths first term exam 2026 2026 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2026</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala 6th std First Term Onam Exam 2026 Maths Question Paper EM</h3>
                     <p class="card-thread">STD 6 First Term Onam exam 2026- Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1PhyjjA2_vPEaif55xKTJ0L_GpQlIYzMb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1PhyjjA2_vPEaif55xKTJ0L_GpQlIYzMb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1LM2CQx5Sn5A3NPOVY15PqhTxXyrCNLkf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Mathematics - Answer Key 6th Maths First term exam 2026"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term onam exam 2026 maths question paper mm std 6 first term onam exam 2026- question papers and answer keys 2026 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std first term onam exam 2026 maths question paper mm std 6 first term onam exam 2026- question papers and answer keys mathematics - answer key 6th maths first term exam 2026 2026 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2026</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala 6th std First Term Onam Exam 2026 Maths Question Paper MM</h3>
                     <p class="card-thread">STD 6 First Term Onam exam 2026- Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1ZLptg-_98Y3wqBx9M0J_zuKzjERMNN8A/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="mathematics - answer key 6th maths first term exam 2026 std 6 first term onam exam 2026- question papers and answer keys 2026 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2026</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1ZLptg-_98Y3wqBx9M0J_zuKzjERMNN8A/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1LM2CQx5Sn5A3NPOVY15PqhTxXyrCNLkf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Mathematics - Answer Key 6th Maths First term exam 2026"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Mathematics - Answer Key 6th Maths First term exam 2026</h3>
-                    <p class="card-thread">STD 6 First Term Onam exam 2026- Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1LM2CQx5Sn5A3NPOVY15PqhTxXyrCNLkf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths model question 1paper 2025 kerala 6th std first term previous year question papers with answer keys-maths 2025 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala std 6 onam exam 2025 question paper-maths em kerala std 6 first term exam 2025 question papers and answer keys kerala std 6 onam exam 2025 answer key-maths class 6 first term onam exam 2025 answer key- maths 2025 english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS EM</h3>
+                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/13XiRMpr3iKQzLLpSFbUeoE0eU5b-3VcY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1nmXRpLpQL3SiRWYSRexEpv10qbK6XOea/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 6 Onam exam 2025 Answer key-MATHS"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/16KzDFY57sUPm7XPITpo5Vgpi-IY4FsOF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 6 First Term Onam exam 2025 Answer Key- MATHS"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="paired" data-search="kerala std 6 onam exam 2025 question paper-maths em kerala 6th std first term previous year question papers with answer keys-maths class 6 first term onam exam 2025 answer key- maths kerala std 6 onam exam 2025 answer key-maths kerala first term exam 2015 answer key std 6 -maths 2025 english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS EM</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1jXZ2-YaDZLSi2ewf2EttPKnaASxstEO7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1Sj9yD72cZLPZg8F-wezuFokBgvVkh93N/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 6 First Term Onam exam 2025 Answer Key- MATHS"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1a0XDVhSQ1z4qZCFghl9nWA0MD4tNjheJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 6 Onam exam 2025 Answer key-MATHS"><i class="fa-solid fa-key"></i> Key 2</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Key 3</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="paired" data-search="kerala std 6 onam exam 2025 question paper-maths mm 1 kerala std 6 first term exam 2025 question papers and answer keys kerala std 6 onam exam 2025 answer key-maths class 6 first term onam exam 2025 answer key- maths 2025 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS MM 1</h3>
+                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1vU9uGTReaYJhmKreBlPbb5_NTKPcdWno/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1nmXRpLpQL3SiRWYSRexEpv10qbK6XOea/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 6 Onam exam 2025 Answer key-MATHS"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/16KzDFY57sUPm7XPITpo5Vgpi-IY4FsOF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 6 First Term Onam exam 2025 Answer Key- MATHS"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="paired" data-search="kerala std 6 onam exam 2025 question paper-maths mm 1 kerala 6th std first term previous year question papers with answer keys-maths class 6 first term onam exam 2025 answer key- maths kerala std 6 onam exam 2025 answer key-maths kerala first term exam 2015 answer key std 6 -maths 2025 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS MM 1</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1cNaQbqD2j52hdjMOyzpnVC5n3xk56SK1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1Sj9yD72cZLPZg8F-wezuFokBgvVkh93N/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 6 First Term Onam exam 2025 Answer Key- MATHS"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1a0XDVhSQ1z4qZCFghl9nWA0MD4tNjheJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 6 Onam exam 2025 Answer key-MATHS"><i class="fa-solid fa-key"></i> Key 2</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Key 3</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="class 6 first term onam exam 2024 maths model question 1paper 2025 kerala 6th std first term previous year question papers with answer keys-maths  2025 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -148,11 +186,11 @@
                     </div>
                     <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths model Question 1paper 2025</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1u7vXrPEnWvtRzLcOmMjjlE_8y4wbbjKo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1u7vXrPEnWvtRzLcOmMjjlE_8y4wbbjKo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths model question paper 2025 kerala 6th std first term previous year question papers with answer keys-maths 2025 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="class 6 first term onam exam 2024 maths model question paper 2025 kerala 6th std first term previous year question papers with answer keys-maths  2025 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -160,239 +198,119 @@
                     </div>
                     <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths model Question paper 2025</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/11F5OjdjolNt_TaUD9UB54irtG8tx6jPf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 onam exam 2025 question paper-maths em kerala std 6 first term exam 2025 question papers and answer keys 2025 question paper english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        <span class="meta-pill med-pill">English Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/11F5OjdjolNt_TaUD9UB54irtG8tx6jPf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS EM</h3>
-                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/13XiRMpr3iKQzLLpSFbUeoE0eU5b-3VcY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 onam exam 2025 question paper-maths em kerala 6th std first term previous year question papers with answer keys-maths 2025 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="class 6 first term onam exam 2024 maths question paper (eng med) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2024 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        <span class="meta-pill med-pill">English Medium</span>
-                    </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS EM</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1jXZ2-YaDZLSi2ewf2EttPKnaASxstEO7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 onam exam 2025 question paper-maths mm 1 kerala std 6 first term exam 2025 question papers and answer keys 2025 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
-                    </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS MM 1</h3>
-                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1vU9uGTReaYJhmKreBlPbb5_NTKPcdWno/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 onam exam 2025 question paper-maths mm 1 kerala 6th std first term previous year question papers with answer keys-maths 2025 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
-                    </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Question paper-MATHS MM 1</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1cNaQbqD2j52hdjMOyzpnVC5n3xk56SK1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="class 6 first term onam exam 2025 answer key- maths kerala std 6 first term exam 2025 question papers and answer keys 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
-                    </div>
-                    <h3 class="card-title">Class 6 First Term Onam exam 2025 Answer Key- MATHS</h3>
-                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/16KzDFY57sUPm7XPITpo5Vgpi-IY4FsOF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="class 6 first term onam exam 2025 answer key- maths kerala 6th std first term previous year question papers with answer keys-maths 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
-                    </div>
-                    <h3 class="card-title">Class 6 First Term Onam exam 2025 Answer Key- MATHS</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1Sj9yD72cZLPZg8F-wezuFokBgvVkh93N/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala std 6 onam exam 2025 answer key-maths kerala std 6 first term exam 2025 question papers and answer keys 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Answer key-MATHS</h3>
-                    <p class="card-thread">Kerala STD 6 First term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1nmXRpLpQL3SiRWYSRexEpv10qbK6XOea/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala std 6 onam exam 2025 answer key-maths kerala 6th std first term previous year question papers with answer keys-maths 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala STD 6 Onam exam 2025 Answer key-MATHS</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1a0XDVhSQ1z4qZCFghl9nWA0MD4tNjheJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths question paper (eng med) kerala 6th std first term previous year question papers with answer keys-maths 2024 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
-                        
+                        <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths Question paper (Eng Med)</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1H7z30wD3_SzxfwMLci5mjo_piMEQpBTr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1H7z30wD3_SzxfwMLci5mjo_piMEQpBTr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths question paper (eng med) kerala 6th std first term onam exam 2024 question papers 2024 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="class 6 first term onam exam 2024 maths question paper (mal med) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2024 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths Question paper (Mal Med)</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1M_rIKojIdff9VyrHnv09PY3uN2B4_XpI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="class 6 first term onam exam 2024 maths question paper (eng med) kerala 6th std first term onam exam 2024 question papers  2024 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2024</span>
-                        
+                        <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths Question paper (Eng Med)</h3>
                     <p class="card-thread">Kerala 6th std First Term Onam Exam 2024 Question Papers</p>
-                    <a href="https://drive.google.com/file/d/11iLLbKWBMyTesg2Yl0dvo_Rlg_HsvYMY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths question paper (mal med) kerala 6th std first term previous year question papers with answer keys-maths 2024 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2024</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/11iLLbKWBMyTesg2Yl0dvo_Rlg_HsvYMY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths Question paper (Mal Med)</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1M_rIKojIdff9VyrHnv09PY3uN2B4_XpI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 6 first term onam exam 2024 maths question paper (mal med) kerala 6th std first term onam exam 2024 question papers 2024 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="class 6 first term onam exam 2024 maths question paper (mal med) kerala 6th std first term onam exam 2024 question papers  2024 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2024</span>
-                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Class 6 First Term Onam Exam 2024 Maths Question paper (Mal Med)</h3>
                     <p class="card-thread">Kerala 6th std First Term Onam Exam 2024 Question Papers</p>
-                    <a href="https://drive.google.com/file/d/1G9F7vf-tTytzXVtFuRxkjPLBQHChPOOr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1G9F7vf-tTytzXVtFuRxkjPLBQHChPOOr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam 2023 maths question paper eng med kerala 6th std first term previous year question papers with answer keys-maths 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam 2023 maths question paper eng med kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2023 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
-                        
+                        <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Eng Med</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/14YoRsLSRxmbV6W5F31QE-CuZhkO3Xa_R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/14YoRsLSRxmbV6W5F31QE-CuZhkO3Xa_R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam 2023 maths question paper eng med kerala 6th std onam exam 2023 question papers with answer keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam 2023 maths question paper mal med kerala 6th std first term previous year question papers with answer keys-maths kerala class 6 first term onam exam 2023 maths answer key mal med kerala first term exam 2015 answer key std 6 -maths 2023 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Mal Med</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/12KV29mvWPfTqFkEy-PfR8ER7DHqBJk6j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1KG6hufdCYnSKPqs20fbe_fUHpEwzxSML/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 6 First Term Onam Exam 2023 Maths Answer Key Mal Med"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam 2023 maths question paper mal med kerala 6th std onam exam 2023 question papers with answer keys kerala class 6 first term onam exam 2023 maths answer key mal med 2023 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Mal Med</h3>
+                    <p class="card-thread">Kerala 6th std Onam Exam 2023 Question papers with Answer Keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1-HSphicVrR3b2RQ943wkC-IMANQaljKo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1PmMaMb3BdJYX3LkfpXBSZqHyLxMx8A9b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 6 First Term Onam Exam 2023 Maths Answer Key Mal Med"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 first term onam exam 2023 maths question paper eng med kerala 6th std onam exam 2023 question papers with answer keys  2023 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2023</span>
-                        
+                        <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Eng Med</h3>
                     <p class="card-thread">Kerala 6th std Onam Exam 2023 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1KHxaIYFgXEhCUV3u6KkluruavFpGgXxv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam 2023 maths question paper mal med kerala 6th std first term previous year question papers with answer keys-maths 2023 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1KHxaIYFgXEhCUV3u6KkluruavFpGgXxv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Mal Med</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/12KV29mvWPfTqFkEy-PfR8ER7DHqBJk6j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam 2023 maths question paper mal med kerala 6th std onam exam 2023 question papers with answer keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="std vi kerala first term onam exam 2022 question paper- maths em kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2022 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Question Paper Mal Med</h3>
-                    <p class="card-thread">Kerala 6th std Onam Exam 2023 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1-HSphicVrR3b2RQ943wkC-IMANQaljKo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 6 first term onam exam 2023 maths answer key mal med kerala 6th std first term previous year question papers with answer keys-maths 2023 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Answer Key Mal Med</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1KG6hufdCYnSKPqs20fbe_fUHpEwzxSML/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 6 first term onam exam 2023 maths answer key mal med kerala 6th std onam exam 2023 question papers with answer keys 2023 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam 2023 Maths Answer Key Mal Med</h3>
-                    <p class="card-thread">Kerala 6th std Onam Exam 2023 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1PmMaMb3BdJYX3LkfpXBSZqHyLxMx8A9b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="std vi kerala first term onam exam 2022 question paper- maths em kerala 6th std first term previous year question papers with answer keys-maths 2022 question paper english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2022</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">STD VI Kerala First Term Onam Exam 2022 Question Paper- Maths EM</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1MbfWPCvCuuh5jrUfuTw60uUwI7oK1PB3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1MbfWPCvCuuh5jrUfuTw60uUwI7oK1PB3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std vi kerala first term onam exam 2022 question paper- maths em kerala 6th std onam exam 2022 malayalam and english medium question papers 2022 question paper english medium">
+                <div class="paper-card" data-kind="qp_only" data-search="std vi kerala first term onam exam 2022 question paper- maths em kerala 6th std onam exam 2022 malayalam and english medium question papers  2022 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2022</span>
@@ -400,23 +318,35 @@
                     </div>
                     <h3 class="card-title">STD VI Kerala First Term Onam Exam 2022 Question Paper- Maths EM</h3>
                     <p class="card-thread">Kerala 6th std Onam Exam 2022 Malayalam and English Medium Question papers</p>
-                    <a href="https://drive.google.com/file/d/1wtNQWOQV4jPGod27H_WwuswC9e70IAB6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1wtNQWOQV4jPGod27H_WwuswC9e70IAB6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam question paper 2019- maths (em) kerala 6th std first term previous year question papers with answer keys-maths 2019 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam question paper 2019- maths (em) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2019 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam Question Paper 2019- Maths (EM)</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1EIg8Yt0m3QFFxgIv2R5vKK6ZM86FFira/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1EIg8Yt0m3QFFxgIv2R5vKK6ZM86FFira/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam question paper 2019- maths (em) kerala 6th std onam exam first term question papers 2019 2019 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam question paper 2019- maths (mm) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2019 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam Question Paper 2019- Maths (MM)</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1dJ5bX71cuxuSJnubUH2jywNDCbwby2Qc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 first term onam exam question paper 2019- maths (em) kerala 6th std onam exam first term question papers 2019  2019 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2019</span>
@@ -424,23 +354,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam Question Paper 2019- Maths (EM)</h3>
                     <p class="card-thread">Kerala 6th std Onam Exam First Term Question papers 2019</p>
-                    <a href="https://drive.google.com/file/d/1YIFK7E2yjb4hwznLMR3PJoFxv9_wsDmx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam question paper 2019- maths (mm) kerala 6th std first term previous year question papers with answer keys-maths 2019 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1YIFK7E2yjb4hwznLMR3PJoFxv9_wsDmx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 6 First Term Onam Exam Question Paper 2019- Maths (MM)</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1dJ5bX71cuxuSJnubUH2jywNDCbwby2Qc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam question paper 2019- maths (mm) kerala 6th std onam exam first term question papers 2019 2019 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 first term onam exam question paper 2019- maths (mm) kerala 6th std onam exam first term question papers 2019  2019 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2019</span>
@@ -448,23 +366,35 @@
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam Question Paper 2019- Maths (MM)</h3>
                     <p class="card-thread">Kerala 6th std Onam Exam First Term Question papers 2019</p>
-                    <a href="https://drive.google.com/file/d/1-nnh1Hgn0AIK0JLmjJPG_37uZe6KtXcz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1-nnh1Hgn0AIK0JLmjJPG_37uZe6KtXcz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam english medium question paper 2018- maths kerala 6th std first term previous year question papers with answer keys-maths 2018 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 first term onam exam english medium question paper 2018- maths kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2018 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2018</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam English Medium Question Paper 2018- Maths</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1s0NqyrnRWQAuNFed3XRXnjd2gW6l0Vn0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1s0NqyrnRWQAuNFed3XRXnjd2gW6l0Vn0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 first term onam exam english medium question paper 2018- maths onam exam 2018 question papers of std vi 2018 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="onam exam 2018 question paper std vi- maths (mal med) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 2018 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Onam Exam 2018 Question Paper STD VI- Maths (Mal Med)</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1gsgfpR3W5PyslXXQNUmIYSf1mXsIAUfp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 first term onam exam english medium question paper 2018- maths onam exam 2018 question papers of std vi  2018 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -472,23 +402,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class 6 First Term Onam Exam English Medium Question Paper 2018- Maths</h3>
                     <p class="card-thread">Onam Exam 2018 Question papers of STD VI</p>
-                    <a href="https://drive.google.com/file/d/1zY7CsI6faQu9mMeGHpKj4lWGDnI1bmRe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="onam exam 2018 question paper std vi- maths (mal med) kerala 6th std first term previous year question papers with answer keys-maths 2018 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2018</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1zY7CsI6faQu9mMeGHpKj4lWGDnI1bmRe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Onam Exam 2018 Question Paper STD VI- Maths (Mal Med)</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1gsgfpR3W5PyslXXQNUmIYSf1mXsIAUfp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="onam exam 2018 question paper std vi- maths onam exam 2018 question papers of std vi 2018 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="onam exam 2018 question paper std vi- maths onam exam 2018 question papers of std vi  2018 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -496,95 +414,71 @@
                     </div>
                     <h3 class="card-title">Onam Exam 2018 Question Paper STD VI- Maths</h3>
                     <p class="card-thread">Onam Exam 2018 Question papers of STD VI</p>
-                    <a href="https://drive.google.com/file/d/1fPzGm5rWGh-ShHXr6KoRRO4m3BZGxtAm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1fPzGm5rWGh-ShHXr6KoRRO4m3BZGxtAm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala onam first term exam 2017 std vi question paper- maths english medium kerala 6th std first term previous year question papers with answer keys-maths 2017 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala onam first term exam 2017 std vi question paper- maths english medium kerala 6th std first term previous year question papers with answer keys-maths kerala onam first term exam 2017 std vi answer key- maths kerala first term exam 2015 answer key std 6 -maths 2017 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Question Paper- Maths English Medium</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/103-SZYMDeVH3xK9qvv6VAfzXgfj54Pfb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/103-SZYMDeVH3xK9qvv6VAfzXgfj54Pfb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/14k651QYCi91YSdI0WJOI3w71rF9jNq6S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Onam First Term Exam 2017 Std VI Answer key- Maths"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala onam first term exam 2017 std vi question paper- maths english medium kerala 6 std onam exam question papers with answer keys 2017 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala onam first term exam 2017 std vi question paper- maths english medium kerala 6 std onam exam question papers with answer keys kerala onam first term exam 2017 std vi answer key- maths 2017 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Question Paper- Maths English Medium</h3>
                     <p class="card-thread">Kerala 6 std onam exam question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1Ut-fzjNsCz27DGyZxjld_NgaCojUFvOf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Ut-fzjNsCz27DGyZxjld_NgaCojUFvOf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1iZzTjwR3pJMnn8_l3yjje2Fm-C1oNq6L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Onam First Term Exam 2017 Std VI Answer key- Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6th std first term previous year question papers with answer keys-maths 2017 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6th std first term previous year question papers with answer keys-maths kerala onam first term exam 2017 std vi answer key- maths kerala first term exam 2015 answer key std 6 -maths 2017 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Question Paper- Maths Malayalam Medium</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1hWxX2dHqdhZM6X7vSuKbIcHicGvFJ7xf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1hWxX2dHqdhZM6X7vSuKbIcHicGvFJ7xf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/14k651QYCi91YSdI0WJOI3w71rF9jNq6S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Onam First Term Exam 2017 Std VI Answer key- Maths"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6 std onam exam question papers with answer keys 2017 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6 std onam exam question papers with answer keys kerala onam first term exam 2017 std vi answer key- maths 2017 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Question Paper- Maths Malayalam Medium</h3>
                     <p class="card-thread">Kerala 6 std onam exam question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1jQoOmexPBq8B50r7bJhYm4Q8wyztZD29/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1jQoOmexPBq8B50r7bJhYm4Q8wyztZD29/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1iZzTjwR3pJMnn8_l3yjje2Fm-C1oNq6L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Onam First Term Exam 2017 Std VI Answer key- Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6 std onam exam question papers with answer keys 2017 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala onam first term exam 2017 std vi question paper- maths malayalam medium kerala 6 std onam exam question papers with answer keys kerala onam first term exam 2017 std vi answer key- maths 2017 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Question Paper- Maths Malayalam Medium</h3>
                     <p class="card-thread">Kerala 6 std onam exam question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1Fz8lv8Ur9nRp68tFkZB8rQkUPKL8hWs-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala onam first term exam 2017 std vi answer key- maths kerala 6th std first term previous year question papers with answer keys-maths 2017 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Fz8lv8Ur9nRp68tFkZB8rQkUPKL8hWs-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1iZzTjwR3pJMnn8_l3yjje2Fm-C1oNq6L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Onam First Term Exam 2017 Std VI Answer key- Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Answer key- Maths</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/14k651QYCi91YSdI0WJOI3w71rF9jNq6S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala onam first term exam 2017 std vi answer key- maths kerala 6 std onam exam question papers with answer keys 2017 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Onam First Term Exam 2017 Std VI Answer key- Maths</h3>
-                    <p class="card-thread">Kerala 6 std onam exam question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1iZzTjwR3pJMnn8_l3yjje2Fm-C1oNq6L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="std vi first quarterly onam exam model question paper 2016- maths kerala 6th std first term previous year question papers with answer keys-maths 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="std vi first quarterly onam exam model question paper 2016- maths kerala 6th std first term previous year question papers with answer keys-maths  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -592,11 +486,23 @@
                     </div>
                     <h3 class="card-title">Std VI First Quarterly Onam Exam Model question paper 2016- Maths</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1SGy_AYrit8t75FaiOniz52jaJcfMtcfq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1SGy_AYrit8t75FaiOniz52jaJcfMtcfq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala first term exam 2015 question paper std 6 - maths kerala 6th std first term previous year question papers with answer keys-maths 2015 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala first term exam 2015 question paper std 6 - maths kerala first term exam 2015- class 6 question papers and keys kerala first term exam 2015 answer key std 6 -maths 2015 ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala First Term Exam 2015 Question Paper STD 6 - Maths</h3>
+                    <p class="card-thread">Kerala First Term Exam 2015- Class 6 Question papers and keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1wk7AQrChlPWEGlbE_RRskDoJd3LjAJ5i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/16vrayQJ-iH89HqGAIOts-uoPUTlKYezR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala first term exam 2015 question paper std 6 - maths kerala 6th std first term previous year question papers with answer keys-maths  2015 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2015</span>
@@ -604,47 +510,35 @@
                     </div>
                     <h3 class="card-title">Kerala First Term Exam 2015 Question Paper STD 6 - Maths</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1d2fq8FhCViyGweacIvOK1DLMidr1Srie/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala first term exam 2015 question paper std 6 - maths kerala first term exam 2015- class 6 question papers and keys 2015 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2015</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1d2fq8FhCViyGweacIvOK1DLMidr1Srie/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala First Term Exam 2015 Question Paper STD 6 - Maths</h3>
-                    <p class="card-thread">Kerala First Term Exam 2015- Class 6 Question papers and keys</p>
-                    <a href="https://drive.google.com/file/d/1wk7AQrChlPWEGlbE_RRskDoJd3LjAJ5i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala first term exam 2015 answer key std 6 -maths kerala 6th std first term previous year question papers with answer keys-maths 2015 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std first term official model question paper maths (english medium) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 0 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2015</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         
+                        <span class="meta-pill med-pill">English Medium</span>
                     </div>
-                    <h3 class="card-title">Kerala First Term Exam 2015 Answer Key STD 6 -Maths</h3>
+                    <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (English Medium)</h3>
                     <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala first term exam 2015 answer key std 6 -maths kerala first term exam 2015- class 6 question papers and keys 2015 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2015</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1SFZlk-fMUsaGtXGOczthuRE55woJjXac/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala First Term Exam 2015 Answer Key STD 6 -Maths</h3>
-                    <p class="card-thread">Kerala First Term Exam 2015- Class 6 Question papers and keys</p>
-                    <a href="https://drive.google.com/file/d/16vrayQJ-iH89HqGAIOts-uoPUTlKYezR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term official model question paper maths (english medium) kerala 6th std first term official model question papers 0 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std first term official model question paper maths (malayalam medium) kerala 6th std first term previous year question papers with answer keys-maths kerala first term exam 2015 answer key std 6 -maths 0 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (Malayalam Medium)</h3>
+                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/17P1BGeI2EzhOl--aiLiEJ7OrWec-OZLp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1sjIq5JWmnJgaDgSW_2vH6rV131uTJmgb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala First Term Exam 2015 Answer Key STD 6 -Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std first term official model question paper maths (english medium) kerala 6th std first term official model question papers  0 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -652,23 +546,11 @@
                     </div>
                     <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (English Medium)</h3>
                     <p class="card-thread">Kerala 6th std First Term Official Model Question Papers</p>
-                    <a href="https://drive.google.com/file/d/1t5GlcLQz3Us5sfYYJgj0ffJsbwX1T9sB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term official model question paper maths (english medium) kerala 6th std first term previous year question papers with answer keys-maths 0 question paper english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        
-                        <span class="meta-pill med-pill">English Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1t5GlcLQz3Us5sfYYJgj0ffJsbwX1T9sB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (English Medium)</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/1SFZlk-fMUsaGtXGOczthuRE55woJjXac/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term official model question paper maths (malayalam medium) kerala 6th std first term official model question papers 0 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std first term official model question paper maths (malayalam medium) kerala 6th std first term official model question papers  0 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -676,21 +558,9 @@
                     </div>
                     <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (Malayalam Medium)</h3>
                     <p class="card-thread">Kerala 6th std First Term Official Model Question Papers</p>
-                    <a href="https://drive.google.com/file/d/1r-fMmuaQMF2SZx2wzWJGdlESSGsN9u8P/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std first term official model question paper maths (malayalam medium) kerala 6th std first term previous year question papers with answer keys-maths 0 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1r-fMmuaQMF2SZx2wzWJGdlESSGsN9u8P/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala 6th std First Term Official Model Question Paper Maths (Malayalam Medium)</h3>
-                    <p class="card-thread">Kerala 6th std First Term Previous Year Question Papers with answer Keys-Maths</p>
-                    <a href="https://drive.google.com/file/d/17P1BGeI2EzhOl--aiLiEJ7OrWec-OZLp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
             </div>
         </section>
@@ -700,23 +570,23 @@
                     <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>Second Term (Christmas Exam)</h2>
                 </div>
-                <span class="badge-count">27 files</span>
+                <span class="badge-count">20 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 second term exam model question paper-maths em std 6 second term exam 2025- model question papers and answer keys 2025 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala std 6 second term exam model question paper-maths em std 6 second term exam 2025- model question papers and answer keys kerala std 6 second term exam answer key-maths em 2025 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2025</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala STD 6 Second term exam Model Question paper-MATHS EM</h3>
                     <p class="card-thread">STD 6 Second term exam 2025- Model question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1Ek7Wc24N3XkSywNmXVoSbYxaF8GJJwmo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Ek7Wc24N3XkSywNmXVoSbYxaF8GJJwmo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1hQDQBPMfFH3mmv3FRWMKQvv30wDfUCYI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 6 Second term exam Answer key-MATHS EM"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 6 second term exam 2025 question paper- maths em std 6 second term exam 2025 question papers and answer keys 2025 question paper english medium">
+                <div class="paper-card" data-kind="qp_only" data-search="std 6 second term exam 2025 question paper- maths em std 6 second term exam 2025 question papers and answer keys  2025 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -724,11 +594,11 @@
                     </div>
                     <h3 class="card-title">STD 6 Second Term Exam 2025 Question paper- Maths EM</h3>
                     <p class="card-thread">Std 6 Second term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1uXNZq4-uKKRiB2JUdqwBlxB4jC4YLPAr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1uXNZq4-uKKRiB2JUdqwBlxB4jC4YLPAr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 6 second term exam 2025 question paper- maths mm std 6 second term exam 2025 question papers and answer keys 2025 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="std 6 second term exam 2025 question paper- maths mm std 6 second term exam 2025 question papers and answer keys  2025 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -736,47 +606,47 @@
                     </div>
                     <h3 class="card-title">STD 6 Second Term Exam 2025 Question paper- Maths MM</h3>
                     <p class="card-thread">Std 6 Second term exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1DKF6XyXZ6_iyb3RoIYuVN45B_yHmdlUH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala std 6 second term exam answer key-maths em std 6 second term exam 2025- model question papers and answer keys 2025 answer key english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        <span class="meta-pill med-pill">English Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1DKF6XyXZ6_iyb3RoIYuVN45B_yHmdlUH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala STD 6 Second term exam Answer key-MATHS EM</h3>
-                    <p class="card-thread">STD 6 Second term exam 2025- Model question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1hQDQBPMfFH3mmv3FRWMKQvv30wDfUCYI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 mid term exam maths question paper 2023 (mal med) kerala class 6 second term christmas exam 2023 question papers with answer keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 6 mid term exam maths question paper 2023 (mal med) class 6 maths second term previous year question papers with keys(mm/em) kerala class vi second term exam 2016-17 answer key maths 2023 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 6 Mid term Exam MATHS Question Paper 2023 (Mal Med)</h3>
-                    <p class="card-thread">Kerala Class 6 Second Term Christmas Exam 2023 Question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1TfIyePaOnniqFuzUHBFXnF64ti8qeZop/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 mid term exam maths question paper 2023 (mal med) class 6 maths second term previous year question papers with keys(mm/em) 2023 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala Class 6 Mid term Exam MATHS Question Paper 2023 (Mal Med)</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1a5RZb7JM5OjyNSsBA49hxBEcDtIBwAKI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1a5RZb7JM5OjyNSsBA49hxBEcDtIBwAKI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala second term exam 2022 previous question paper std 6 maths mm kerala class 6 second term exam 2022 question papers 2022 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 mid term exam maths question paper 2023 (mal med) kerala class 6 second term christmas exam 2023 question papers with answer keys  2023 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 6 Mid term Exam MATHS Question Paper 2023 (Mal Med)</h3>
+                    <p class="card-thread">Kerala Class 6 Second Term Christmas Exam 2023 Question papers with answer keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1TfIyePaOnniqFuzUHBFXnF64ti8qeZop/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="paired" data-search="kerala second term exam 2022 previous question paper std 6 maths mm class 6 maths second term previous year question papers with keys(mm/em) kerala class vi second term exam 2016-17 answer key maths 2022 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Second Term exam 2022 previous Question paper STD 6 Maths MM</h3>
+                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/11tr5LwMgO3fREvNVZTmyF_J0hYan2NCd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala second term exam 2022 previous question paper std 6 maths mm kerala class 6 second term exam 2022 question papers  2022 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2022</span>
@@ -784,83 +654,59 @@
                     </div>
                     <h3 class="card-title">Kerala Second Term exam 2022 previous Question paper STD 6 Maths MM</h3>
                     <p class="card-thread">Kerala class 6 Second Term Exam 2022 Question papers</p>
-                    <a href="https://drive.google.com/file/d/1uzWv4ninXyTA5Viwr-FdDechb4oRlKzm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala second term exam 2022 previous question paper std 6 maths mm class 6 maths second term previous year question papers with keys(mm/em) 2022 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2022</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1uzWv4ninXyTA5Viwr-FdDechb4oRlKzm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala Second Term exam 2022 previous Question paper STD 6 Maths MM</h3>
-                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/11tr5LwMgO3fREvNVZTmyF_J0hYan2NCd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class vi second term christmas exam 2019 class 6 maths second term previous year question papers with keys(mm/em) 2019 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="maths (mm) question paper kerala class vi second term christmas exam 2019 class 6 maths second term previous year question papers with keys(mm/em) maths (mm) answer key kerala class vi second term christmas exam 2019 kerala class vi second term exam 2016-17 answer key maths 2019 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">MATHS (MM) Question Paper Kerala Class VI Second Term Christmas Exam 2019</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1BfP4AvFCj-3sqxIcNakvWhwT43I-j83C/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1BfP4AvFCj-3sqxIcNakvWhwT43I-j83C/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1l7cC7cSj9B7fsK87-X2GRndx8DauISpC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="MATHS (MM) Answer Key Kerala Class VI Second Term Christmas Exam 2019"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class vi second term christmas exam 2019 kerala vi std second term christmas exam dec 2019 question papers with answer keys 2019 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="maths (mm) question paper kerala class vi second term christmas exam 2019 kerala vi std second term christmas exam dec 2019 question papers with answer keys maths (mm) answer key kerala class vi second term christmas exam 2019 2019 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">MATHS (MM) Question Paper Kerala Class VI Second Term Christmas Exam 2019</h3>
                     <p class="card-thread">Kerala VI std Second Term Christmas Exam Dec 2019 question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1wCwMaF2MJu89oOZCT9AeqxXCPeg7GDX-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="maths (mm) answer key kerala class vi second term christmas exam 2019 class 6 maths second term previous year question papers with keys(mm/em) 2019 answer key malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1wCwMaF2MJu89oOZCT9AeqxXCPeg7GDX-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1rq7Joxqlcuzs6Fe-WSmS31D-CaNP8h-b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="MATHS (MM) Answer Key Kerala Class VI Second Term Christmas Exam 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">MATHS (MM) Answer Key Kerala Class VI Second Term Christmas Exam 2019</h3>
-                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1l7cC7cSj9B7fsK87-X2GRndx8DauISpC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="maths (mm) answer key kerala class vi second term christmas exam 2019 kerala vi std second term christmas exam dec 2019 question papers with answer keys 2019 answer key malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="maths (em) question paper kerala class vi second term christmas exam dec 2018 class 6 maths second term previous year question papers with keys(mm/em) kerala class vi second term exam 2016-17 answer key maths 2018 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
-                    </div>
-                    <h3 class="card-title">MATHS (MM) Answer Key Kerala Class VI Second Term Christmas Exam 2019</h3>
-                    <p class="card-thread">Kerala VI std Second Term Christmas Exam Dec 2019 question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1rq7Joxqlcuzs6Fe-WSmS31D-CaNP8h-b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class vi second term christmas exam dec 2018 class 6 maths second term previous year question papers with keys(mm/em) 2018 question paper english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2018</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">MATHS (EM) Question Paper Kerala Class VI Second Term Christmas Exam Dec 2018</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1QGMaGFBlOnhouEEOz3QgFWenFyoE1M4f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1QGMaGFBlOnhouEEOz3QgFWenFyoE1M4f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class vi second term christmas exam dec 2018 kerala class 6 second term christmas exam question papers dec 2018 2018 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="maths (mm) question paper kerala class vi second term christmas exam dec 2018 class 6 maths second term previous year question papers with keys(mm/em) kerala class vi second term exam 2016-17 answer key maths 2018 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class VI Second Term Christmas Exam Dec 2018</h3>
+                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1zml-zZFV5jAW1PFtfj1irJC0uumiD3Wf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="maths (em) question paper kerala class vi second term christmas exam dec 2018 kerala class 6 second term christmas exam question papers dec 2018  2018 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -868,23 +714,11 @@
                     </div>
                     <h3 class="card-title">MATHS (EM) Question Paper Kerala Class VI Second Term Christmas Exam Dec 2018</h3>
                     <p class="card-thread">Kerala Class 6 Second Term Christmas Exam Question papers Dec 2018</p>
-                    <a href="https://drive.google.com/file/d/1FQoZbYwlKiHIPKp2nZcyNLxk-Nm2TzjT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class vi second term christmas exam dec 2018 class 6 maths second term previous year question papers with keys(mm/em) 2018 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2018</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1FQoZbYwlKiHIPKp2nZcyNLxk-Nm2TzjT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class VI Second Term Christmas Exam Dec 2018</h3>
-                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1zml-zZFV5jAW1PFtfj1irJC0uumiD3Wf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class vi second term christmas exam dec 2018 kerala class 6 second term christmas exam question papers dec 2018 2018 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="maths (mm) question paper kerala class vi second term christmas exam dec 2018 kerala class 6 second term christmas exam question papers dec 2018  2018 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -892,83 +726,71 @@
                     </div>
                     <h3 class="card-title">MATHS (MM) Question Paper Kerala Class VI Second Term Christmas Exam Dec 2018</h3>
                     <p class="card-thread">Kerala Class 6 Second Term Christmas Exam Question papers Dec 2018</p>
-                    <a href="https://drive.google.com/file/d/1dFE7a3pB7H1R97JcFrjhM0430Curh1Th/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1dFE7a3pB7H1R97JcFrjhM0430Curh1Th/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="second term exam 2017- class 6 question paper- maths- english medium class 6 maths second term previous year question papers with keys(mm/em) 2017 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="second term exam 2017- class 6 question paper- maths- english medium class 6 maths second term previous year question papers with keys(mm/em) second term exam 2017- class 6 answer key- maths kerala class vi second term exam 2016-17 answer key maths 2017 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Second Term Exam 2017- Class 6 Question Paper- Maths- English Medium</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1kMnH4XI1-mxUUpI-EbIWuB5MSb3VthxP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1kMnH4XI1-mxUUpI-EbIWuB5MSb3VthxP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1DE0F2UG554ypiAjzGUKP8JZ4f_YO3kAL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Second Term Exam 2017- Class 6 Answer Key- Maths"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="second term exam 2017- class 6 question paper- maths- english medium class 6 christmas exam question papers and keys 2017 december 2017 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="second term exam 2017- class 6 question paper- maths- english medium class 6 christmas exam question papers and keys 2017 december second term exam 2017- class 6 answer key- maths 2017 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Second Term Exam 2017- Class 6 Question Paper- Maths- English Medium</h3>
                     <p class="card-thread">Class 6 Christmas Exam Question papers and Keys 2017 December</p>
-                    <a href="https://drive.google.com/file/d/1HMTmsauGGqvzyIuj9WyJ7LYU_2GGeqGL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1HMTmsauGGqvzyIuj9WyJ7LYU_2GGeqGL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1JIqY5M2CRTWzwWX3DWRZyd-QeE09wcjB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Second Term Exam 2017- Class 6 Answer Key- Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="second term exam 2017- class 6 question paper- maths- malayalam medium class 6 maths second term previous year question papers with keys(mm/em) 2017 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="second term exam 2017- class 6 question paper- maths- malayalam medium class 6 maths second term previous year question papers with keys(mm/em) second term exam 2017- class 6 answer key- maths kerala class vi second term exam 2016-17 answer key maths 2017 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Second Term Exam 2017- Class 6 Question Paper- Maths- Malayalam Medium</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1B6T3cEzOa0S0HTLnFEl8bCPWUqYKqoub/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1B6T3cEzOa0S0HTLnFEl8bCPWUqYKqoub/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1DE0F2UG554ypiAjzGUKP8JZ4f_YO3kAL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Second Term Exam 2017- Class 6 Answer Key- Maths"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="second term exam 2017- class 6 question paper- maths- malayalam medium class 6 christmas exam question papers and keys 2017 december 2017 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="second term exam 2017- class 6 question paper- maths- malayalam medium class 6 christmas exam question papers and keys 2017 december second term exam 2017- class 6 answer key- maths 2017 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Second Term Exam 2017- Class 6 Question Paper- Maths- Malayalam Medium</h3>
                     <p class="card-thread">Class 6 Christmas Exam Question papers and Keys 2017 December</p>
-                    <a href="https://drive.google.com/file/d/1bsvuxYigqwkdBgD4p7y2kA7YNzWmcO_k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1bsvuxYigqwkdBgD4p7y2kA7YNzWmcO_k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1JIqY5M2CRTWzwWX3DWRZyd-QeE09wcjB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Second Term Exam 2017- Class 6 Answer Key- Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="second term exam 2017- class 6 answer key- maths class 6 maths second term previous year question papers with keys(mm/em) 2017 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="std 6 christmas exam question paper maths kerala second term exam 2016-17 solved question papers std 6 kerala class vi second term exam 2016-17 answer key maths 2016 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
                         
                     </div>
-                    <h3 class="card-title">Second Term Exam 2017- Class 6 Answer Key- Maths</h3>
-                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1DE0F2UG554ypiAjzGUKP8JZ4f_YO3kAL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="second term exam 2017- class 6 answer key- maths class 6 christmas exam question papers and keys 2017 december 2017 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
+                    <h3 class="card-title">STD 6 Christmas Exam question paper Maths</h3>
+                    <p class="card-thread">Kerala Second Term Exam 2016-17 solved question papers Std 6</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1hTIyI7ilixCsQv2snN3EDRrMegcV9K1K/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1wwUeyhYVj41Yz39IgrkB7gOHixa-fxBr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class VI Second Term Exam 2016-17 Answer Key Maths"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Second Term Exam 2017- Class 6 Answer Key- Maths</h3>
-                    <p class="card-thread">Class 6 Christmas Exam Question papers and Keys 2017 December</p>
-                    <a href="https://drive.google.com/file/d/1JIqY5M2CRTWzwWX3DWRZyd-QeE09wcjB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 6 christmas exam question paper maths 2016-17 class 6 maths second term previous year question papers with keys(mm/em) 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="std 6 christmas exam question paper maths 2016-17 class 6 maths second term previous year question papers with keys(mm/em)  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -976,47 +798,11 @@
                     </div>
                     <h3 class="card-title">STD 6 Christmas Exam question paper Maths 2016-17</h3>
                     <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1FlsEj6QHToma7l2aE9JWCGyjtI9Mx5w7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 6 christmas exam question paper maths kerala second term exam 2016-17 solved question papers std 6 2016 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2016</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1FlsEj6QHToma7l2aE9JWCGyjtI9Mx5w7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">STD 6 Christmas Exam question paper Maths</h3>
-                    <p class="card-thread">Kerala Second Term Exam 2016-17 solved question papers Std 6</p>
-                    <a href="https://drive.google.com/file/d/1hTIyI7ilixCsQv2snN3EDRrMegcV9K1K/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class vi second term exam 2016-17 answer key maths class 6 maths second term previous year question papers with keys(mm/em) 2016 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2016</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class VI Second Term Exam 2016-17 Answer Key Maths</h3>
-                    <p class="card-thread">Class 6 Maths Second Term previous year Question Papers with keys(MM/EM)</p>
-                    <a href="https://drive.google.com/file/d/1rqZBodUpwOaV8VzXnDL8GHVWroQQN4jc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class vi second term exam 2016-17 answer key maths kerala second term exam 2016-17 solved question papers std 6 2016 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2016</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class VI Second Term Exam 2016-17 Answer Key Maths</h3>
-                    <p class="card-thread">Kerala Second Term Exam 2016-17 solved question papers Std 6</p>
-                    <a href="https://drive.google.com/file/d/1wwUeyhYVj41Yz39IgrkB7gOHixa-fxBr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 6 second term exam model question paper maths kerala up classes christmas exam model papers std 5, 6, 7 0 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class 6 second term exam model question paper maths kerala up classes christmas exam model papers std 5, 6, 7  0 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -1024,9 +810,9 @@
                     </div>
                     <h3 class="card-title">Kerala Class 6 Second Term Exam Model Question paper Maths</h3>
                     <p class="card-thread">Kerala UP Classes Christmas Exam Model papers STD 5, 6, 7</p>
-                    <a href="https://drive.google.com/file/d/1COkbI5Lz_f1Tcs_bQZUHZ7adv63Yeoeb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1COkbI5Lz_f1Tcs_bQZUHZ7adv63Yeoeb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1036,47 +822,35 @@
                     <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>Annual / Final Exam</h2>
                 </div>
-                <span class="badge-count">23 files</span>
+                <span class="badge-count">21 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam 2024 maths question paper (em) kerala class 6 annual exam 2024 question papers and answer keys 2024 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std annual exam 2024 maths question paper (em) kerala class 6 annual exam 2024 question papers and answer keys kerala 6th std annual exam 2024 maths answer key 2024 english medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
                         <span class="meta-pill med-pill">English Medium</span>
                     </div>
                     <h3 class="card-title">Kerala 6th std Annual Exam 2024 Maths Question Paper (EM)</h3>
                     <p class="card-thread">Kerala Class 6 Annual Exam 2024 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1yFWUmhfpSllFXdvpwZIY4Qgx1P6qLj1z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1yFWUmhfpSllFXdvpwZIY4Qgx1P6qLj1z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1dg8vNtscu0HWGZpNe55p33IFOWLkPmK5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala 6th std Annual Exam 2024 Maths Answer Key"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam 2024 maths question paper (mm) kerala class 6 annual exam 2024 question papers and answer keys 2024 question paper malayalam medium">
+                <div class="paper-card" data-kind="paired" data-search="kerala 6th std annual exam 2024 maths question paper (mm) kerala class 6 annual exam 2024 question papers and answer keys kerala 6th std annual exam 2024 maths answer key 2024 malayalam medium">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
                         <span class="meta-pill med-pill">Malayalam Medium</span>
                     </div>
                     <h3 class="card-title">Kerala 6th std Annual Exam 2024 Maths Question Paper (MM)</h3>
                     <p class="card-thread">Kerala Class 6 Annual Exam 2024 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1EigcrGvBvhlhZNZ3DUJzA2sMO9lNvUgd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala 6th std annual exam 2024 maths answer key kerala class 6 annual exam 2024 question papers and answer keys 2024 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2024</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1EigcrGvBvhlhZNZ3DUJzA2sMO9lNvUgd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1dg8vNtscu0HWGZpNe55p33IFOWLkPmK5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala 6th std Annual Exam 2024 Maths Answer Key"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala 6th std Annual Exam 2024 Maths Answer Key</h3>
-                    <p class="card-thread">Kerala Class 6 Annual Exam 2024 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1dg8vNtscu0HWGZpNe55p33IFOWLkPmK5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam maths question paper 2023 kerala class 6 annual exam question papers 2023 2023 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std annual exam maths question paper 2023 kerala class 6 annual exam question papers 2023  2023 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2023</span>
@@ -1084,11 +858,11 @@
                     </div>
                     <h3 class="card-title">Kerala 6th Std Annual Exam Maths Question Paper 2023</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam Question papers 2023</p>
-                    <a href="https://drive.google.com/file/d/183yF9ROjaeEE37cs2-0NHw0ltq10-a1j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/183yF9ROjaeEE37cs2-0NHw0ltq10-a1j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam maths question paper 2023 kerala class 6 annual exam maths previous year question papers with keys 2023 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std annual exam maths question paper 2023 kerala class 6 annual exam maths previous year question papers with keys  2023 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2023</span>
@@ -1096,11 +870,11 @@
                     </div>
                     <h3 class="card-title">Kerala 6th Std Annual Exam Maths Question Paper 2023</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/1VUXaHBq_VPIUNsn_R4Crgi-FDS_xYwwz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1VUXaHBq_VPIUNsn_R4Crgi-FDS_xYwwz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam maths question paper 2022 kerala class 6 annual exam maths previous year question papers with keys 2022 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std annual exam maths question paper 2022 kerala class 6 annual exam maths previous year question papers with keys  2022 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2022</span>
@@ -1108,11 +882,11 @@
                     </div>
                     <h3 class="card-title">Kerala 6th Std Annual Exam MATHS Question Paper 2022</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/1CSF-pbHoLfc_eCVnEq1Zfo7iNiEdKq6f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1CSF-pbHoLfc_eCVnEq1Zfo7iNiEdKq6f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 6th std annual exam maths question paper 2022 kerala class 6 annual exam 2022 question papers 2022 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 6th std annual exam maths question paper 2022 kerala class 6 annual exam 2022 question papers  2022 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2022</span>
@@ -1120,11 +894,11 @@
                     </div>
                     <h3 class="card-title">Kerala 6th Std Annual Exam MATHS Question Paper 2022</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam 2022 Question papers</p>
-                    <a href="https://drive.google.com/file/d/12S43S4nicq0_Y7gb_5mvcr0d2ZGzACXP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/12S43S4nicq0_Y7gb_5mvcr0d2ZGzACXP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala vith std maths question paper annual exam march 2020 kerala class vi annual exam question papers march 2020 with answer keys 2020 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala vith std maths question paper annual exam march 2020 kerala class vi annual exam question papers march 2020 with answer keys  2020 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2020</span>
@@ -1132,83 +906,71 @@
                     </div>
                     <h3 class="card-title">Kerala VIth std MATHS Question Paper Annual Exam March 2020</h3>
                     <p class="card-thread">Kerala Class VI Annual Exam Question papers March 2020 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1teAKjXn_3fRNPZuWhPTbwso4G2Uvfhp-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 6 annual exam march 2019 kerala class 6 annual exam maths previous year question papers with keys 2019 question paper english medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">English Medium</span>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1teAKjXn_3fRNPZuWhPTbwso4G2Uvfhp-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/1ZO9OehMw4ZF5jRNhnVFABFlJD4vq3QSZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 6 annual exam march 2019 kerala vi std annual exam question papers march 2019 with answer keys 2019 question paper english medium">
+                <div class="paper-card" data-kind="paired" data-search="maths question paper std vi- annual exam march 2019 std vi annual exam question papers march 2019 maths answer key ss std vi- annual exam march 2019 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">English Medium</span>
-                    </div>
-                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala VI STD Annual Exam Question papers March 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/175Q7jPjpz5NZWu5EAvkpuDx-K5HR1JUw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 6 annual exam march 2019 kerala class 6 annual exam maths previous year question papers with keys 2019 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
-                    </div>
-                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/17PRnwkFFulEsWEahcluSRyDQnzVZ7xqh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 6 annual exam march 2019 kerala vi std annual exam question papers march 2019 with answer keys 2019 question paper malayalam medium">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        <span class="meta-pill med-pill">Malayalam Medium</span>
-                    </div>
-                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala VI STD Annual Exam Question papers March 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1t4Igzh0FblfILhzK8BEriARR5tv2IsGL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="maths question paper std vi- annual exam march 2019 std vi annual exam question papers march 2019 2019 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">MATHS Question paper STD VI- Annual Exam March 2019</h3>
                     <p class="card-thread">STD VI Annual Exam Question papers March 2019</p>
-                    <a href="https://drive.google.com/file/d/1GVACNyNgpwgOGvLXL15wZLhLShBZ8GPn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="maths answer key ss std vi- annual exam march 2019 std vi annual exam question papers march 2019 2019 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1GVACNyNgpwgOGvLXL15wZLhLShBZ8GPn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1MhUUXkpJHP4QTVmyKXTgHSpqocIlbt-E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="MATHS Answer Key SS STD VI- Annual Exam March 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">MATHS Answer Key SS STD VI- Annual Exam March 2019</h3>
-                    <p class="card-thread">STD VI Annual Exam Question papers March 2019</p>
-                    <a href="https://drive.google.com/file/d/1MhUUXkpJHP4QTVmyKXTgHSpqocIlbt-E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class vi annual exam question paper march 2018-  maths- em kerala class vi annual exam question papers march 2018 2018 question paper english medium">
+                <div class="paper-card" data-kind="qp_only" data-search="maths (em) question paper kerala class 6 annual exam march 2019 kerala class 6 annual exam maths previous year question papers with keys  2019 english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1ZO9OehMw4ZF5jRNhnVFABFlJD4vq3QSZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="maths (em) question paper kerala class 6 annual exam march 2019 kerala vi std annual exam question papers march 2019 with answer keys  2019 english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala VI STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/175Q7jPjpz5NZWu5EAvkpuDx-K5HR1JUw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="maths (mm) question paper kerala class 6 annual exam march 2019 kerala class 6 annual exam maths previous year question papers with keys  2019 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/17PRnwkFFulEsWEahcluSRyDQnzVZ7xqh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="maths (mm) question paper kerala class 6 annual exam march 2019 kerala vi std annual exam question papers march 2019 with answer keys  2019 malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 6 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala VI STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1t4Igzh0FblfILhzK8BEriARR5tv2IsGL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class vi annual exam question paper march 2018-  maths- em kerala class vi annual exam question papers march 2018  2018 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -1216,11 +978,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class VI Annual Exam Question Paper March 2018-  MATHS- EM</h3>
                     <p class="card-thread">Kerala Class VI Annual Exam Question Papers March 2018</p>
-                    <a href="https://drive.google.com/file/d/1zlifMPVnDYPpnavWXPH3nbZaqracAaJY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1zlifMPVnDYPpnavWXPH3nbZaqracAaJY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class vi annual exam question paper march 2018- maths (mm) kerala class 6 annual exam maths previous year question papers with keys 2018 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class vi annual exam question paper march 2018- maths (mm) kerala class 6 annual exam maths previous year question papers with keys  2018 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -1228,11 +990,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class VI Annual Exam Question Paper March 2018- MATHS (MM)</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/11B2f4c6jwDhOR_diz7U5I_oTqom7kV5a/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/11B2f4c6jwDhOR_diz7U5I_oTqom7kV5a/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class vi annual exam question paper march 2018- maths (mm) kerala class vi annual exam question papers march 2018 2018 question paper malayalam medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class vi annual exam question paper march 2018- maths (mm) kerala class vi annual exam question papers march 2018  2018 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -1240,11 +1002,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class VI Annual Exam Question Paper March 2018- MATHS (MM)</h3>
                     <p class="card-thread">Kerala Class VI Annual Exam Question Papers March 2018</p>
-                    <a href="https://drive.google.com/file/d/1lLQKMfAyhhDtIw2KJItsejHN9mVTxLN2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1lLQKMfAyhhDtIw2KJItsejHN9mVTxLN2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class vi annual exam question paper march 2018- maths- em kerala class 6 annual exam maths previous year question papers with keys 2018 question paper english medium">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala class vi annual exam question paper march 2018- maths- em kerala class 6 annual exam maths previous year question papers with keys  2018 english medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -1252,11 +1014,11 @@
                     </div>
                     <h3 class="card-title">Kerala Class VI Annual Exam Question Paper March 2018- MATHS- EM</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/17er5szwtK1PoqijqAuzvjQ0758Z1wpVy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/17er5szwtK1PoqijqAuzvjQ0758Z1wpVy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std vi annual exam march 2018 question paper maths annual exam class vi question papers march 2018 2018 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="std vi annual exam march 2018 question paper maths annual exam class vi question papers march 2018  2018 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -1264,11 +1026,11 @@
                     </div>
                     <h3 class="card-title">STD VI Annual Exam March 2018 Question Paper Maths</h3>
                     <p class="card-thread">Annual Exam Class VI Question papers March 2018</p>
-                    <a href="https://drive.google.com/file/d/1TJBIekD-CQh8_LJbJmwyAl6BsqNVuRNr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1TJBIekD-CQh8_LJbJmwyAl6BsqNVuRNr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 annual exam march 2017 question paper- maths kerala class 6 annual exam maths previous year question papers with keys 2017 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala std 6 annual exam march 2017 question paper- maths kerala class 6 annual exam maths previous year question papers with keys  2017 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2017</span>
@@ -1276,11 +1038,11 @@
                     </div>
                     <h3 class="card-title">Kerala STD 6 Annual Exam March 2017 Question paper- Maths</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/1RoAbo-4X-Jg0MKRO2L2nOPKJ0sndL_A8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1RoAbo-4X-Jg0MKRO2L2nOPKJ0sndL_A8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 6 annual exam march 2017 question paper- maths kerala class vi annual exam march 2017 question papers 2017 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala std 6 annual exam march 2017 question paper- maths kerala class vi annual exam march 2017 question papers  2017 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2017</span>
@@ -1288,11 +1050,11 @@
                     </div>
                     <h3 class="card-title">Kerala STD 6 Annual Exam March 2017 Question paper- Maths</h3>
                     <p class="card-thread">Kerala Class VI Annual Exam March 2017 question papers</p>
-                    <a href="https://drive.google.com/file/d/1XivoLQXabG_CNZI-3CA00SEI9Jlg2HbS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1XivoLQXabG_CNZI-3CA00SEI9Jlg2HbS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class vi annual exam march 2016 question paper- maths kerala class 6 annual exam maths previous year question papers with keys 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="class vi annual exam march 2016 question paper- maths kerala class 6 annual exam maths previous year question papers with keys  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -1300,11 +1062,11 @@
                     </div>
                     <h3 class="card-title">Class VI Annual Exam March 2016 Question paper- Maths</h3>
                     <p class="card-thread">Kerala class 6 Annual Exam MATHS Previous Year Question papers with Keys</p>
-                    <a href="https://drive.google.com/file/d/1zGHn5es5KxajweAjK5LZbmZZ4PLRcT8n/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1zGHn5es5KxajweAjK5LZbmZZ4PLRcT8n/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class vi annual exam march 2016 question paper- maths class 6 annual exam question papers march 2016 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="class vi annual exam march 2016 question paper- maths class 6 annual exam question papers march 2016  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -1312,9 +1074,9 @@
                     </div>
                     <h3 class="card-title">Class VI Annual Exam March 2016 Question paper- Maths</h3>
                     <p class="card-thread">Class 6 Annual Exam question papers March 2016</p>
-                    <a href="https://drive.google.com/file/d/1TqfEhj4AvUD84dDdXo-9E1VBzIB3Ui9-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1TqfEhj4AvUD84dDdXo-9E1VBzIB3Ui9-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1328,14 +1090,14 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
             const cards = document.querySelectorAll('.paper-card');
             const sections = document.querySelectorAll('.exam-section');
-            let activeType = 'all';
+            let activeKind = 'all';
 
             function applyFilters() {
                 const q = searchInput.value.trim().toLowerCase();
                 cards.forEach(card => {
-                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesKind = activeKind === 'all' || card.dataset.kind === activeKind;
                     const matchesText = !q || card.dataset.search.includes(q);
-                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                    card.style.display = (matchesKind && matchesText) ? '' : 'none';
                 });
                 sections.forEach(sec => {
                     const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
@@ -1348,7 +1110,7 @@
                 btn.addEventListener('click', () => {
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    activeType = btn.dataset.filter;
+                    activeKind = btn.dataset.filter;
                     applyFilters();
                 });
             });

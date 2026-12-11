@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Hindi - Class 9 Question Papers &amp; Keys | EduHome</title>
-    <meta name="description" content="Download Kerala State Board Class 9 Hindi Previous Year Question Papers and Answer Keys on Google Drive.">
+    <meta name="description" content="Download Kerala State Board Class 9 Hindi Previous Year Question Papers with paired Answer Keys on Google Drive.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../styles.css">
     <style>
@@ -46,18 +46,20 @@
         .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
         .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
         .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
-        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }
         .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
         .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
         .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
-        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }
+        .badge-paired { background: #ede9fe; color: #6d28d9; }
         .badge-qp { background: #e0f2fe; color: #0369a1; }
         .badge-key { background: #dcfce7; color: #15803d; }
         .year-pill { background: #f1f5f9; color: #334155; }
         .med-pill { background: #fef3c7; color: #92400e; }
         .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
         .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
-        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .card-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+        .drive-btn { flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: background 0.15s ease; white-space: nowrap; }
         .btn-qp { background: var(--btn-qp); }
         .btn-qp:hover { background: var(--btn-qp-hover); }
         .btn-key { background: var(--btn-key); }
@@ -69,7 +71,7 @@
     <header class="subject-header">
         <i class="fa-solid fa-language fa-2x"></i>
         <h1>Class 9 - Hindi</h1>
-        <p>Kerala State Board &bull; 40 Question Papers &bull; 28 Answer Keys</p>
+        <p>Kerala State Board &bull; 43 Papers (29 with Answer Keys)</p>
     </header>
     <div class="container">
         <nav class="breadcrumbs">
@@ -81,13 +83,13 @@
         <div class="back-btn-box">
             <a href="kerala-state-class9.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 9 Subjects</a>
             <div class="filter-pills">
-                <button class="filter-btn active" data-filter="all">All (68)</button>
-                <button class="filter-btn" data-filter="question_paper">Question Papers (40)</button>
-                <button class="filter-btn" data-filter="answer_key">Answer Keys (28)</button>
+                <button class="filter-btn active" data-filter="all">All (43)</button>
+                <button class="filter-btn" data-filter="paired">With Answer Key (29)</button>
+                <button class="filter-btn" data-filter="qp_only">Question Paper Only (11)</button>
             </div>
         </div>
         <div class="section-nav-pills">
-            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (16)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (22)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (27)</a><a href="#sec-other" class="section-nav-pill"><i class="fa-solid fa-file-lines"></i> Model &amp; Other Papers (3)</a>
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (12)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (14)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (15)</a><a href="#sec-other" class="section-nav-pill"><i class="fa-solid fa-file-lines"></i> Model &amp; Other Papers (2)</a>
         </div>
         <div class="search-box-wrapper">
             <i class="fa-solid fa-magnifying-glass search-icon"></i>
@@ -100,35 +102,23 @@
                     <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>First Term (Onam Exam)</h2>
                 </div>
-                <span class="badge-count">16 files</span>
+                <span class="badge-count">12 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper-kerala std 9 first term exam 2026 kerala class 9 first term onam exam 2026 – question papers &amp; answer keys 2026 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper-kerala std 9 first term exam 2026 kerala class 9 first term onam exam 2026 – question papers &amp; answer keys hindi  answer key &amp; valuation scheme - std 9 first term assessment 2026 2026 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2026</span>
                         
                     </div>
                     <h3 class="card-title">Hindi Question paper-Kerala STD 9 First term exam 2026</h3>
                     <p class="card-thread">Kerala Class 9 First term Onam exam 2026 – Question Papers &amp; Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/14CkV4YGmYMfr6ghCGqpMmY8MbLIicag0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="hindi  answer key &amp; valuation scheme - std 9 first term assessment 2026 kerala class 9 first term onam exam 2026 – question papers &amp; answer keys 2026 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2026</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/14CkV4YGmYMfr6ghCGqpMmY8MbLIicag0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1kTBStRkoX6udt4hfUdKqbQWfHqBerAJF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Hindi  Answer Key &amp; Valuation Scheme - STD 9 First Term Assessment 2026"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Hindi  Answer Key &amp; Valuation Scheme - STD 9 First Term Assessment 2026</h3>
-                    <p class="card-thread">Kerala Class 9 First term Onam exam 2026 – Question Papers &amp; Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1kTBStRkoX6udt4hfUdKqbQWfHqBerAJF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 9th first term onam exam 2025 hindi question paper kerala class 9 first term onam exam 2025 question papers with answer keys 2025 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 9th first term onam exam 2025 hindi question paper kerala class 9 first term onam exam 2025 question papers with answer keys  2025 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -136,11 +126,11 @@
                     </div>
                     <h3 class="card-title">Kerala 9th First Term Onam Exam 2025 Hindi Question Paper</h3>
                     <p class="card-thread">Kerala Class 9 First Term Onam Exam 2025 question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1V9KLz2D00MT4X9j1HraV6dGIk3-OCMO2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1V9KLz2D00MT4X9j1HraV6dGIk3-OCMO2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam latest model paper by scert- hindi latest scert model question papers for std 9 first term exam 2025 2025 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="std 9 first term exam latest model paper by scert- hindi latest scert model question papers for std 9 first term exam 2025  2025 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2025</span>
@@ -148,83 +138,47 @@
                     </div>
                     <h3 class="card-title">STD 9 First term exam latest model paper by SCERT- Hindi</h3>
                     <p class="card-thread">Latest SCERT Model question papers for STD 9 First term exam 2025</p>
-                    <a href="https://drive.google.com/file/d/1VxTtAcX0d8UhXvrMDaRaw7AyfrPMQ2x2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1VxTtAcX0d8UhXvrMDaRaw7AyfrPMQ2x2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam 2024- hindi question paper kerala std 9 first term exam 2024- question papers and answer keys. 2024 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="std 9 first term exam 2024- hindi question paper kerala std 9 first term exam 2024- question papers and answer keys. std 9 first term exam 2024 answer key- hindi- sreejith kovoor sir 2024 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
                         
                     </div>
                     <h3 class="card-title">STD 9 First Term exam 2024- HINDI question paper</h3>
                     <p class="card-thread">Kerala STD 9 First term exam 2024- Question papers and answer keys.</p>
-                    <a href="https://drive.google.com/file/d/1fuUzmMBLEv0qLKe8bhmOWj4P4ViOtW4E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="std 9 first term exam 2024 answer key- hindi- sreejith kovoor sir kerala std 9 first term exam 2024- question papers and answer keys. 2024 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2024</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1fuUzmMBLEv0qLKe8bhmOWj4P4ViOtW4E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1F5DIcJYUXb5jLGhS2HNmTvBi8-Jox5Xj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="STD 9 First Term exam 2024 Answer key- Hindi- Sreejith Kovoor Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">STD 9 First Term exam 2024 Answer key- Hindi- Sreejith Kovoor Sir</h3>
-                    <p class="card-thread">Kerala STD 9 First term exam 2024- Question papers and answer keys.</p>
-                    <a href="https://drive.google.com/file/d/1F5DIcJYUXb5jLGhS2HNmTvBi8-Jox5Xj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam hindi question paper 2023 std 9 first term exam 2023- question papers and answer keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 first term onam exam hindi question paper 2023 std 9 first term exam 2023- question papers and answer keys kerala class 9 first term onam exam 2023 hindi answer key by sreejith sir 2023 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 First Term Onam Exam Hindi Question Paper 2023</h3>
                     <p class="card-thread">STD 9 First Term exam 2023- Question papers and Answer keys</p>
-                    <a href="https://drive.google.com/file/d/1_QrojdVyq6m91voeY0qBKdlIYIa7brLj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 first term onam exam 2023 hindi answer key by sreejith sir std 9 first term exam 2023- question papers and answer keys 2023 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1_QrojdVyq6m91voeY0qBKdlIYIa7brLj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1etT6lfqoUiSkiWGNH14L0jaySJiuikYV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 First Term Onam Exam 2023 Hindi Answer Key by Sreejith Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam 2023 Hindi Answer Key by Sreejith Sir</h3>
-                    <p class="card-thread">STD 9 First Term exam 2023- Question papers and Answer keys</p>
-                    <a href="https://drive.google.com/file/d/1etT6lfqoUiSkiWGNH14L0jaySJiuikYV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam question paper 2019- hindi kerala class 9 onam first term exam 2019 question papers with answer keys 2019 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 first term onam exam question paper 2019- hindi kerala class 9 onam first term exam 2019 question papers with answer keys kerala class 9 first term onam exam hindi answer key 2019 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 First Term Onam Exam Question Paper 2019- Hindi</h3>
                     <p class="card-thread">Kerala Class 9 Onam First Term Exam 2019 Question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1EP6gbqHfBYbwh-mf01aacuvU59phinqO/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 first term onam exam hindi answer key 2019 kerala class 9 onam first term exam 2019 question papers with answer keys 2019 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1EP6gbqHfBYbwh-mf01aacuvU59phinqO/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1iI4ODpjNGtliZehOWc5RHTVv9bqw0FFh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 First Term Onam Exam Hindi Answer Key 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Hindi Answer Key 2019</h3>
-                    <p class="card-thread">Kerala Class 9 Onam First Term Exam 2019 Question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1iI4ODpjNGtliZehOWc5RHTVv9bqw0FFh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi - std ix kerala first term exam 2018 question paper class ix first term exam question papers 2018 2018 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="hindi - std ix kerala first term exam 2018 question paper class ix first term exam question papers 2018  2018 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2018</span>
@@ -232,11 +186,11 @@
                     </div>
                     <h3 class="card-title">HINDI - STD IX Kerala First Term Exam 2018 Question paper</h3>
                     <p class="card-thread">Class IX First Term Exam Question Papers 2018</p>
-                    <a href="https://drive.google.com/file/d/1Ed1_irGfNbXbLczb7Luk9hOcLdgPd6Cj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Ed1_irGfNbXbLczb7Luk9hOcLdgPd6Cj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="std 9 hindi term 1 exam answer key  first term exam kerala 2017 solved question papers std ix 2017 answer key ">
+                <div class="paper-card" data-kind="key_only" data-search="std 9 hindi term 1 exam answer key  first term exam kerala 2017 solved question papers std ix std 9 hindi term 1 exam answer key  2017 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-key">Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
@@ -244,11 +198,11 @@
                     </div>
                     <h3 class="card-title">Std 9 Hindi Term 1 exam Answer key </h3>
                     <p class="card-thread">First Term Exam Kerala 2017 Solved question papers Std IX</p>
-                    <a href="https://drive.google.com/file/d/1HGi1alA5nyawKkGJdgg5Qy_VwGFDjMRF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1HGi1alA5nyawKkGJdgg5Qy_VwGFDjMRF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Std 9 Hindi Term 1 exam Answer key "><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala ixth first mid term hindi question paper 2016 kerala std 9 first term exam question papers 2016 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala ixth first mid term hindi question paper 2016 kerala std 9 first term exam question papers 2016  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -256,11 +210,11 @@
                     </div>
                     <h3 class="card-title">Kerala IXth First Mid Term Hindi Question Paper 2016</h3>
                     <p class="card-thread">Kerala Std 9 First term Exam Question Papers 2016</p>
-                    <a href="https://drive.google.com/file/d/1_M3rRbQqMoIO3-fR6IulvhVXcIs0dxgu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1_M3rRbQqMoIO3-fR6IulvhVXcIs0dxgu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std ix hindi question paper for first term onam exam 2015 kerala std 9 first term exam question papers 2015 with answers 2015 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="std ix hindi question paper for first term onam exam 2015 kerala std 9 first term exam question papers 2015 with answers  2015 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2015</span>
@@ -268,11 +222,11 @@
                     </div>
                     <h3 class="card-title">Std IX Hindi Question Paper for First Term Onam Exam 2015</h3>
                     <p class="card-thread">Kerala Std 9 First term Exam Question Papers 2015 with answers</p>
-                    <a href="https://drive.google.com/file/d/1k2Tf1kk6G-NzQJIbspHs-5Cy9kNfCP4m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1k2Tf1kk6G-NzQJIbspHs-5Cy9kNfCP4m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala ixth first mid term hindi model question paper kerala std 9 first term exam model question papers 0 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala ixth first mid term hindi model question paper kerala std 9 first term exam model question papers  0 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -280,11 +234,11 @@
                     </div>
                     <h3 class="card-title">Kerala IXth First Mid Term Hindi Model Question Paper</h3>
                     <p class="card-thread">Kerala Std 9 First term Exam Model Question Papers</p>
-                    <a href="https://drive.google.com/file/d/1cy6cc5Rm76gagpwVRtBCNza_2Gq99Sam/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1cy6cc5Rm76gagpwVRtBCNza_2Gq99Sam/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="onam first term examination 9th std model question paper hindi_opt kerala ix std model question papers for first term exam 0 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="onam first term examination 9th std model question paper hindi_opt kerala ix std model question papers for first term exam  0 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -292,9 +246,9 @@
                     </div>
                     <h3 class="card-title">Onam First Term Examination 9th Std Model Question paper Hindi_opt</h3>
                     <p class="card-thread">Kerala IX Std Model Question papers for First Term Exam</p>
-                    <a href="https://drive.google.com/file/d/1WWlUzGZV41_JEWcJCiFl0X3uh8cEuIne/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1WWlUzGZV41_JEWcJCiFl0X3uh8cEuIne/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -304,59 +258,35 @@
                     <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>Second Term (Christmas Exam)</h2>
                 </div>
-                <span class="badge-count">22 files</span>
+                <span class="badge-count">14 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="kerala-class-9-hindi-second-term-question-paper-2026-27 9th second term exam 2026- question papers and answer keys 2026 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala-class-9-hindi-second-term-question-paper-2026-27 9th second term exam 2026- question papers and answer keys kerala-class-9-hindi-second-term-answer-key-2026-27 2026 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2026</span>
                         
                     </div>
                     <h3 class="card-title">kerala-class-9-hindi-second-term-question-paper-2026-27</h3>
                     <p class="card-thread">9th Second term exam 2026- Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1y5u5KV_2Wb5HEzLIjjpTuYLW25AFpr1m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala-class-9-hindi-second-term-answer-key-2026-27 9th second term exam 2026- question papers and answer keys 2026 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2026</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1y5u5KV_2Wb5HEzLIjjpTuYLW25AFpr1m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1MmjBJVoPvAzY3D6GWBPW1QwJXoY0rdV3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="kerala-class-9-hindi-second-term-answer-key-2026-27"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">kerala-class-9-hindi-second-term-answer-key-2026-27</h3>
-                    <p class="card-thread">9th Second term exam 2026- Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1MmjBJVoPvAzY3D6GWBPW1QwJXoY0rdV3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2025 question paper-hindi  std 9 second term exam 2025- model question papers and answer keys 2025 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="std 9 second term exam 2025 question paper-hindi  std 9 second term exam 2025- model question papers and answer keys std 9 second term exam 2025- hindi answer key by hindi adhyapak manch 2025 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2025</span>
                         
                     </div>
                     <h3 class="card-title">STD 9 Second term exam 2025 Question paper-Hindi </h3>
                     <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1ArjqQ86q2W4qQfTW1o5xNshgL6YVU4rm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="std 9 second term exam 2025- hindi answer key by hindi adhyapak manch std 9 second term exam 2025- model question papers and answer keys 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1ArjqQ86q2W4qQfTW1o5xNshgL6YVU4rm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1iILLP6ETlkz3DvyAduCyT__FDJPmcubq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="STD 9 Second Term Exam 2025- Hindi Answer key by Hindi Adhyapak Manch"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">STD 9 Second Term Exam 2025- Hindi Answer key by Hindi Adhyapak Manch</h3>
-                    <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1iILLP6ETlkz3DvyAduCyT__FDJPmcubq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="std 9 second term exam 2024 hindi answer key mm  by sreejith kovoor sir std 9 second term exam 2024 question papers and answer keys 2024 answer key malayalam medium">
+                <div class="paper-card" data-kind="key_only" data-search="std 9 second term exam 2024 hindi answer key mm  by sreejith kovoor sir std 9 second term exam 2024 question papers and answer keys std 9 second term exam 2024 hindi answer key mm  by sreejith kovoor sir 2024 malayalam medium">
                     <div class="card-badges">
                         <span class="meta-pill badge-key">Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
@@ -364,59 +294,47 @@
                     </div>
                     <h3 class="card-title">STD 9 Second Term exam 2024 HINDI Answer key MM  by Sreejith Kovoor sir</h3>
                     <p class="card-thread">STD 9 Second Term exam 2024 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/174RDi8DiraQLu2xfv-Flvuq5uiZPg1Nv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/174RDi8DiraQLu2xfv-Flvuq5uiZPg1Nv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="STD 9 Second Term exam 2024 HINDI Answer key MM  by Sreejith Kovoor sir"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 second term exam 2023 - hindi question paper kerala class 9 second term exam 2023 question papers with answer keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala std 9 second term exam 2023 - hindi question paper kerala class 9 second term exam 2023 question papers with answer keys kerala std 9 second term exam 2023 - hindi answer key by sreejith kovoor sir 2023 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
                         
                     </div>
                     <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 - Hindi question paper</h3>
                     <p class="card-thread">Kerala class 9 Second Term Exam 2023 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1kpDGxDoXKdPdE1C2lQ34lVQLA3tpqPYP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1kpDGxDoXKdPdE1C2lQ34lVQLA3tpqPYP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1lYcHn7K3iQMb_NmY3pZFo9Ed_UfgqOw-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 9 Second Term Exam 2023 - Hindi Answer key by Sreejith Kovoor sir"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 second term exam 2023 hindi question paper class 9 hindi xmas exam previous year question papers with answers 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala std 9 second term exam 2023 hindi question paper class 9 hindi xmas exam previous year question papers with answers kerala std 9 second term exam 2023 hindi answer key kerala class 9 second term christmas exam answer key hindi 2023 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
                         
                     </div>
                     <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 Hindi question paper</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1L5TgdB6NieGFCU8Xc8sfVxwGBZCNB_PK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1L5TgdB6NieGFCU8Xc8sfVxwGBZCNB_PK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/10c4B-g1tEUKZdAM4vl72lwkn7VUaXpCF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala STD 9 Second Term Exam 2023 Hindi Answer key"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 second term exam 2023 - hindi answer key by sreejith kovoor sir kerala class 9 second term exam 2023 question papers with answer keys 2023 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="kerala 9th std second term exam 2022 hindi question paper class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi 2022 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
                         
                     </div>
-                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 - Hindi Answer key by Sreejith Kovoor sir</h3>
-                    <p class="card-thread">Kerala class 9 Second Term Exam 2023 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1lYcHn7K3iQMb_NmY3pZFo9Ed_UfgqOw-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 second term exam 2023 hindi answer key class 9 hindi xmas exam previous year question papers with answers 2023 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 Hindi Answer key</h3>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 HINDI Question Paper</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/10c4B-g1tEUKZdAM4vl72lwkn7VUaXpCF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1hRmEhh8gpioeI1a4pDl7pOq4fWaaOIHY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 hindi question paper kerala class 9 second term exam 2022 question papers with answer keys 2022 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala 9th std second term exam 2022 hindi question paper kerala class 9 second term exam 2022 question papers with answer keys  2022 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2022</span>
@@ -424,107 +342,83 @@
                     </div>
                     <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 HINDI Question Paper</h3>
                     <p class="card-thread">Kerala class 9 Second Term Exam 2022 Question papers with Answer Keys</p>
-                    <a href="https://drive.google.com/file/d/1enRaoE0FtI_DH0kkmXtzBMvegcGT-Jzy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 hindi question paper class 9 hindi xmas exam previous year question papers with answers 2022 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        <span class="meta-pill year-pill">2022</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1enRaoE0FtI_DH0kkmXtzBMvegcGT-Jzy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 HINDI Question Paper</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1hRmEhh8gpioeI1a4pDl7pOq4fWaaOIHY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala class 9 christmas exam dec 2019 class 9 hindi xmas exam previous year question papers with answers 2019 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala class 9 christmas exam dec 2019 class 9 hindi xmas exam previous year question papers with answers hindi answer key kerala class 9 christmas exam dec 2019 kerala class 9 second term christmas exam answer key hindi 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala Class 9 Christmas Exam Dec 2019</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1C-ZFZvlMCuAfNHS2QdiRcQxz11IKKnrM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1C-ZFZvlMCuAfNHS2QdiRcQxz11IKKnrM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/147jpQsTxYVJ620TZVfOvShInEWYYER2u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="HINDI Answer Key Kerala Class 9 Christmas Exam Dec 2019"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala class 9 christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala class 9 christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys hindi answer key kerala class 9 christmas exam dec 2019 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala Class 9 Christmas Exam Dec 2019</h3>
                     <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1tBHrBrZmVccrXHv3xlp2JRXuCxNt2RhU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="hindi answer key kerala class 9 christmas exam dec 2019 class 9 hindi xmas exam previous year question papers with answers 2019 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1tBHrBrZmVccrXHv3xlp2JRXuCxNt2RhU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1ZmMVh-plEo8BWYEYNPvkOWECXqnCAM3R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="HINDI Answer Key Kerala Class 9 Christmas Exam Dec 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">HINDI Answer Key Kerala Class 9 Christmas Exam Dec 2019</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/147jpQsTxYVJ620TZVfOvShInEWYYER2u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="hindi answer key kerala class 9 christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="std 9 second term exam 2018- question paper hindi class 9 christmas exam question papers and keys 2017 december class 9 term ii hindi answer key 2017 2018 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
-                    </div>
-                    <h3 class="card-title">HINDI Answer Key Kerala Class 9 Christmas Exam Dec 2019</h3>
-                    <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1ZmMVh-plEo8BWYEYNPvkOWECXqnCAM3R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2018- question paper hindi class 9 christmas exam question papers and keys 2017 december 2018 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2018</span>
                         
                     </div>
                     <h3 class="card-title">STD 9 Second Term Exam 2018- Question Paper Hindi</h3>
                     <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
-                    <a href="https://drive.google.com/file/d/1ihn3FJPgy0MTdnnP_9kRKxeYfJ-2HFfi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1ihn3FJPgy0MTdnnP_9kRKxeYfJ-2HFfi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1c2INhFKsgI2lX6dYj_-h7xL82uIlvObi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 9 Term II Hindi Answer key 2017"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2017- question paper hindi class 9 hindi xmas exam previous year question papers with answers 2017 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="std 9 second term exam 2017- question paper hindi class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi class 9 term ii hindi answer key 2017 2017 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         
                     </div>
                     <h3 class="card-title">STD 9 Second Term Exam 2017- Question Paper Hindi</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1Or6EJxr5kuJ-JAoe-faFCkwgJdABgwtF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Or6EJxr5kuJ-JAoe-faFCkwgJdABgwtF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Key 1</a><a href="https://drive.google.com/file/d/1Eqb7G5FapIvVwyS6or_TIM9IKVbA5IVV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Class 9 Term II Hindi Answer key 2017"><i class="fa-solid fa-key"></i> Key 2</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii hindi answer key 2017 class 9 christmas exam question papers and keys 2017 december 2017 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="class 9 christmas exam model paper hindi set 1 class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi 0 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        
                         
                     </div>
-                    <h3 class="card-title">Class 9 Term II Hindi Answer key 2017</h3>
-                    <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
-                    <a href="https://drive.google.com/file/d/1c2INhFKsgI2lX6dYj_-h7xL82uIlvObi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
+                    <h3 class="card-title">Class 9 Christmas Exam Model Paper Hindi Set 1</h3>
+                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1dJcwB1g6Z2TVuvzkehqBwo9b433VnCrE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 9 christmas exam model paper hindi set 1 2 sets of model papers for class ix christmas exam 0 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 second term christmas exam model question paper hindi class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi 0 ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Second Term Christmas Exam Model Question Paper Hindi</h3>
+                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1PFTqQyHy75haJgV4BwZraJiq0WbgOevv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
+                </div>
+                <div class="paper-card" data-kind="qp_only" data-search="class 9 christmas exam model paper hindi set 1 2 sets of model papers for class ix christmas exam  0 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         
@@ -532,45 +426,9 @@
                     </div>
                     <h3 class="card-title">Class 9 Christmas Exam Model Paper Hindi Set 1</h3>
                     <p class="card-thread">2 sets of Model papers for Class IX Christmas exam</p>
-                    <a href="https://drive.google.com/file/d/1H5SfT4aSD6P6SEIEtBg-l-4E27YdtAtz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="class 9 christmas exam model paper hindi set 1 class 9 hindi xmas exam previous year question papers with answers 0 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1H5SfT4aSD6P6SEIEtBg-l-4E27YdtAtz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
                     </div>
-                    <h3 class="card-title">Class 9 Christmas Exam Model Paper Hindi Set 1</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1dJcwB1g6Z2TVuvzkehqBwo9b433VnCrE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 second term christmas exam model question paper hindi class 9 hindi xmas exam previous year question papers with answers 0 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
-                        
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 Second Term Christmas Exam Model Question Paper Hindi</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1PFTqQyHy75haJgV4BwZraJiq0WbgOevv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 second term christmas exam answer key hindi class 9 hindi xmas exam previous year question papers with answers 0 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 Second Term Christmas Exam Answer Key Hindi</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
             </div>
         </section>
@@ -580,155 +438,83 @@
                     <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>Annual / Final Exam</h2>
                 </div>
-                <span class="badge-count">27 files</span>
+                <span class="badge-count">15 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam question paper 2025 hindi kerala std 9 annual exam 2025 question papers and answer keys 2025 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala 9th std annual exam question paper 2025 hindi kerala std 9 annual exam 2025 question papers and answer keys kerala 9th std annual exam 2025 hindi answer key 2025 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2025</span>
                         
                     </div>
                     <h3 class="card-title">Kerala 9th std Annual Exam Question Paper 2025 Hindi</h3>
                     <p class="card-thread">Kerala STD 9 Annual exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1-fKFXmxiOBiBU2e5dJ6LtT9DxM5lL22B/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std annual exam 2025 hindi answer key kerala std 9 annual exam 2025 question papers and answer keys 2025 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2025</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1-fKFXmxiOBiBU2e5dJ6LtT9DxM5lL22B/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1vC_1EDSnzwCj5K3qM9s7CbIg_VN7ckav/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala 9th std Annual Exam 2025 Hindi Answer key"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala 9th std Annual Exam 2025 Hindi Answer key</h3>
-                    <p class="card-thread">Kerala STD 9 Annual exam 2025 Question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1vC_1EDSnzwCj5K3qM9s7CbIg_VN7ckav/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam 2024 hindi question paper kerala 9th std annual exam 2024 question papers with answer keys 2024 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala 9th std annual exam 2024 hindi question paper kerala 9th std annual exam 2024 question papers with answer keys kerala 9th std annual exam 2024 hindi answer key 2024 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2024</span>
                         
                     </div>
                     <h3 class="card-title">Kerala 9th std Annual Exam 2024 Hindi Question Paper</h3>
                     <p class="card-thread">Kerala 9th std Annual Exam 2024 Question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1Gq2B8Ymua7yGyIOp-vbRhwdukm61pILj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std annual exam 2024 hindi answer key kerala 9th std annual exam 2024 question papers with answer keys 2024 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2024</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1Gq2B8Ymua7yGyIOp-vbRhwdukm61pILj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1RKnMigCJ3l2sjjmaTGaadUBjENhBsu2x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala 9th std Annual Exam 2024 Hindi Answer Key"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala 9th std Annual Exam 2024 Hindi Answer Key</h3>
-                    <p class="card-thread">Kerala 9th std Annual Exam 2024 Question papers with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1RKnMigCJ3l2sjjmaTGaadUBjENhBsu2x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam 2023 question papers with answer keys (mm &amp; em) kerala class 9 annual exam hindi answer key march 2023 by sreejith sir 2023 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala Class 9 Annual Exam March 2023</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
-                    <a href="https://drive.google.com/file/d/1mvRjAS0_6C9lkzBWpk4Mgf4dUZ6aIjMu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1mvRjAS0_6C9lkzBWpk4Mgf4dUZ6aIjMu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1v-O68XXGIF1bgnv39qVuR4MZvCL2IExD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam HINDI Answer Key March 2023 by Sreejith Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam hindi previous year question papers with keys 2023 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam hindi previous year question papers with keys kerala class 9 annual exam hindi answer key march 2023 by sreejith sir 2023 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2023</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala Class 9 Annual Exam March 2023</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1V9Ey-VDitRfXw5BauUZW7FH4h07P8w8-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam hindi answer key march 2023 by sreejith sir kerala class 9 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1V9Ey-VDitRfXw5BauUZW7FH4h07P8w8-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1qaWCVMsuWhkUOodAENEOodUL-uRlNEUh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam HINDI Answer Key March 2023 by Sreejith Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam HINDI Answer Key March 2023 by Sreejith Sir</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
-                    <a href="https://drive.google.com/file/d/1v-O68XXGIF1bgnv39qVuR4MZvCL2IExD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam hindi answer key march 2023 by sreejith sir kerala class 9 annual exam hindi previous year question papers with keys 2023 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 annual exam 2022 question paper - hindi kerala class 9 annual exam hindi previous year question papers with keys kerala class 9 annual exam 2022 answer key - hindi by anandakrishnan sir 2022 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2023</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam HINDI Answer Key March 2023 by Sreejith Sir</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1qaWCVMsuWhkUOodAENEOodUL-uRlNEUh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - hindi kerala class 9 annual exam hindi previous year question papers with keys 2022 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2022</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - HINDI</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1F8wTsH-YMJild6HV_f43UuJtWP_JA5U2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1F8wTsH-YMJild6HV_f43UuJtWP_JA5U2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1ZRn2eKNyweichrZRh2Bqs5rafkJX8yjI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam 2022 Answer Key - Hindi by Anandakrishnan Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - hindi kerala 9th std annual exam question papers march 2022 with answer keys 2022 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 annual exam 2022 question paper - hindi kerala 9th std annual exam question papers march 2022 with answer keys kerala class 9 annual exam 2022 answer key - hindi by anandakrishnan sir 2022 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2022</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - HINDI</h3>
                     <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2022 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1CAj3jEpjz971g0RJpBLi5MJ_9cyxqCqh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam 2022 answer key - hindi by anandakrishnan sir kerala class 9 annual exam hindi previous year question papers with keys 2022 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2022</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1CAj3jEpjz971g0RJpBLi5MJ_9cyxqCqh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1ZMqJukBTqsGyIW2kFHSiUYyqoZ0ZWk-J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam 2022 Answer Key - Hindi by Anandakrishnan Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Answer Key - Hindi by Anandakrishnan Sir</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1ZRn2eKNyweichrZRh2Bqs5rafkJX8yjI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam 2022 answer key - hindi by anandakrishnan sir kerala 9th std annual exam question papers march 2022 with answer keys 2022 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2022</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Answer Key - Hindi by Anandakrishnan Sir</h3>
-                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2022 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1ZMqJukBTqsGyIW2kFHSiUYyqoZ0ZWk-J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std hindi answer key annual exam march 2020 by  pankajakshan sir kerala 9th std annual exam question papers march 2020 with answer keys 2020 answer key ">
+                <div class="paper-card" data-kind="key_only" data-search="kerala 9th std hindi answer key annual exam march 2020 by  pankajakshan sir kerala 9th std annual exam question papers march 2020 with answer keys kerala 9th std hindi answer key annual exam march 2020 by  pankajakshan sir 2020 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-key">Answer Key</span>
                         <span class="meta-pill year-pill">2020</span>
@@ -736,155 +522,83 @@
                     </div>
                     <h3 class="card-title">Kerala 9th std HINDI Answer Key Annual Exam March 2020 by  Pankajakshan Sir</h3>
                     <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2020 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1oEd3ZVn0FcydbP7UzgFFvgLby0Fj46CD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1oEd3ZVn0FcydbP7UzgFFvgLby0Fj46CD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala 9th std HINDI Answer Key Annual Exam March 2020 by  Pankajakshan Sir"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala 9th std annual exam march 2019 kerala class 9 annual exam hindi previous year question papers with keys 2019 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala 9th std annual exam march 2019 kerala class 9 annual exam hindi previous year question papers with keys hindi answer key kerala class 9 annual exam march 2019 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala 9th std Annual Exam March 2019</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1DyuTUtwqVlZbwjSSNA5rLlABzLCig3Hi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1DyuTUtwqVlZbwjSSNA5rLlABzLCig3Hi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1yeoQAZBy4_vJloypKROVoA5il3IWQAMG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="HINDI Answer Key Kerala Class 9 Annual Exam March 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="hindi question paper kerala 9th std annual exam march 2019 kerala 9th std annual exam question papers march 2019 with answer keys 2019 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="hindi question paper kerala 9th std annual exam march 2019 kerala 9th std annual exam question papers march 2019 with answer keys hindi answer key kerala class 9 annual exam march 2019 2019 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2019</span>
                         
                     </div>
                     <h3 class="card-title">HINDI Question Paper Kerala 9th std Annual Exam March 2019</h3>
                     <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1KYLvLh9RTA_D1L3Fo2f4kZqNfS7FQRHu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="hindi answer key kerala class 9 annual exam march 2019 kerala class 9 annual exam hindi previous year question papers with keys 2019 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1KYLvLh9RTA_D1L3Fo2f4kZqNfS7FQRHu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1P1V_5m_H_QMCrvgcDU2gUw2-TNoq_oIT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="HINDI Answer Key Kerala Class 9 Annual Exam March 2019"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">HINDI Answer Key Kerala Class 9 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1yeoQAZBy4_vJloypKROVoA5il3IWQAMG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="hindi answer key kerala class 9 annual exam march 2019 kerala 9th std annual exam question papers march 2019 with answer keys 2019 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 march 2018 hindi question paper kerala class 9 annual exam hindi previous year question papers with keys kerala class 9 march 2018 hindi answer key 2018 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2019</span>
-                        
-                    </div>
-                    <h3 class="card-title">HINDI Answer Key Kerala Class 9 Annual Exam March 2019</h3>
-                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2019 with answer keys</p>
-                    <a href="https://drive.google.com/file/d/1P1V_5m_H_QMCrvgcDU2gUw2-TNoq_oIT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 hindi question paper kerala class 9 annual exam hindi previous year question papers with keys 2018 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2018</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 March 2018 Hindi question paper</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1VtjkI5Zsc8Ne3Q25dfGK5lAVnv104rA6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1VtjkI5Zsc8Ne3Q25dfGK5lAVnv104rA6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/10JacsaERmV0ZtZMd5NwMkQNEbmQF3JIa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 March 2018 Hindi Answer Key"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 hindi question paper kerala class ix annual exam march 2018 question papers and answer keys 2018 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class 9 march 2018 hindi question paper kerala class ix annual exam march 2018 question papers and answer keys kerala class 9 march 2018 hindi answer key 2018 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2018</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class 9 March 2018 Hindi question paper</h3>
                     <p class="card-thread">Kerala Class IX Annual Exam March 2018 question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1V9LS0XZjan-XFMfqKLhwa4YtMHWBJ5Om/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 march 2018 hindi answer key kerala class 9 annual exam hindi previous year question papers with keys 2018 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2018</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1V9LS0XZjan-XFMfqKLhwa4YtMHWBJ5Om/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1kLuw1dXljPdfreZfayBCwR2i0rnWK891/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 March 2018 Hindi Answer Key"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 March 2018 Hindi Answer Key</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/10JacsaERmV0ZtZMd5NwMkQNEbmQF3JIa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 march 2018 hindi answer key kerala class ix annual exam march 2018 question papers and answer keys 2018 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class ix annual exam hindi question paper march 2017 kerala class 9 annual exam hindi previous year question papers with keys kerala class 9 annual exam march 2017 hindi answer key 2017 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2018</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 March 2018 Hindi Answer Key</h3>
-                    <p class="card-thread">Kerala Class IX Annual Exam March 2018 question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1kLuw1dXljPdfreZfayBCwR2i0rnWK891/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class ix annual exam hindi question paper march 2017 kerala class 9 annual exam hindi previous year question papers with keys 2017 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class IX Annual exam Hindi Question Paper March 2017</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1v1zEdJl2spc-wnlDaFW3u1WBFFgUNnu-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1v1zEdJl2spc-wnlDaFW3u1WBFFgUNnu-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1572IKLgewLjRHuRt5VeqK8eeJi5WO82M/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam March 2017 Hindi Answer key"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala class ix annual exam hindi question paper march 2017 kerala class ix annual exam march 2017 question papers and answer keys 2017 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="kerala class ix annual exam hindi question paper march 2017 kerala class ix annual exam march 2017 question papers and answer keys kerala class 9 annual exam march 2017 hindi answer key 2017 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         <span class="meta-pill year-pill">2017</span>
                         
                     </div>
                     <h3 class="card-title">Kerala Class IX Annual exam Hindi Question Paper March 2017</h3>
                     <p class="card-thread">Kerala Class IX Annual Exam March 2017 question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1DTgUWCY-ed0CrvuMtQuhyL96m81Z_HZ4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam march 2017 hindi answer key kerala class 9 annual exam hindi previous year question papers with keys 2017 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1DTgUWCY-ed0CrvuMtQuhyL96m81Z_HZ4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1wPJmGQA5b7pjoJKhi1bgvKrQpSHbEEO1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Annual Exam March 2017 Hindi Answer key"><i class="fa-solid fa-key"></i> Answer Key</a>
                     </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam March 2017 Hindi Answer key</h3>
-                    <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1572IKLgewLjRHuRt5VeqK8eeJi5WO82M/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
                 </div>
-                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam march 2017 hindi answer key kerala class ix annual exam march 2017 question papers and answer keys 2017 answer key ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
-                    </div>
-                    <h3 class="card-title">Kerala Class 9 Annual Exam March 2017 Hindi Answer key</h3>
-                    <p class="card-thread">Kerala Class IX Annual Exam March 2017 question papers and answer keys</p>
-                    <a href="https://drive.google.com/file/d/1wPJmGQA5b7pjoJKhi1bgvKrQpSHbEEO1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 annual exam march 2016 question paper- hindi kerala class 9 annual exam hindi previous year question papers with keys 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala std 9 annual exam march 2016 question paper- hindi kerala class 9 annual exam hindi previous year question papers with keys  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -892,11 +606,11 @@
                     </div>
                     <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Question Paper- Hindi</h3>
                     <p class="card-thread">Kerala class 9 Annual Exam HINDI Previous Year Question papers with keys</p>
-                    <a href="https://drive.google.com/file/d/1PWJy_La1W9ED8FtmAgt_jNKSFsL7t2qD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1PWJy_La1W9ED8FtmAgt_jNKSFsL7t2qD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 annual exam march 2016 question paper- hindi kerala class 9 march 2016 question papers with answers 2016 question paper ">
+                <div class="paper-card" data-kind="qp_only" data-search="kerala std 9 annual exam march 2016 question paper- hindi kerala class 9 march 2016 question papers with answers  2016 ">
                     <div class="card-badges">
                         <span class="meta-pill badge-qp">Question Paper</span>
                         <span class="meta-pill year-pill">2016</span>
@@ -904,9 +618,9 @@
                     </div>
                     <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Question Paper- Hindi</h3>
                     <p class="card-thread">Kerala Class 9 March 2016 question papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1D8mLnYG1Gq-1S3rQF3V9Jj-NzpU5Q_uy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1D8mLnYG1Gq-1S3rQF3V9Jj-NzpU5Q_uy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -916,45 +630,33 @@
                     <i class="fa-solid fa-file-lines" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>Model &amp; Other Papers</h2>
                 </div>
-                <span class="badge-count">3 files</span>
+                <span class="badge-count">2 items</span>
             </div>
             <div class="cards-grid">
                 
-                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii hindi answer key 2017 class 9 hindi xmas exam previous year question papers with answers 2017 answer key ">
+                <div class="paper-card" data-kind="paired" data-search="std9_ak_hindi_hindi-adhyapak-manch class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi 0 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-key">Answer Key</span>
-                        <span class="meta-pill year-pill">2017</span>
-                        
-                    </div>
-                    <h3 class="card-title">Class 9 Term II Hindi Answer key 2017</h3>
-                    <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1Eqb7G5FapIvVwyS6or_TIM9IKVbA5IVV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
-                        <i class="fa-solid fa-key"></i> View / Download PDF
-                    </a>
-                </div>
-                <div class="paper-card" data-type="question_paper" data-search="std9_ak_hindi_hindi-adhyapak-manch class 9 hindi xmas exam previous year question papers with answers 0 question paper ">
-                    <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         
                         
                     </div>
                     <h3 class="card-title">STD9_AK_Hindi_Hindi-Adhyapak-Manch</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/17eE3LcFUshOmpuwIKX1-pnPuIL65tQA3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/17eE3LcFUshOmpuwIKX1-pnPuIL65tQA3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
-                <div class="paper-card" data-type="question_paper" data-search="std9_qp_hindi class 9 hindi xmas exam previous year question papers with answers 0 question paper ">
+                <div class="paper-card" data-kind="paired" data-search="std9_qp_hindi class 9 hindi xmas exam previous year question papers with answers kerala class 9 second term christmas exam answer key hindi 0 ">
                     <div class="card-badges">
-                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>
                         
                         
                     </div>
                     <h3 class="card-title">STD9_QP_Hindi</h3>
                     <p class="card-thread">Class 9 Hindi Xmas Exam Previous Year Question Papers with answers</p>
-                    <a href="https://drive.google.com/file/d/1tMglPWRJA0NN18VBT8NsbKw6YetUqXvK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
-                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        <a href="https://drive.google.com/file/d/1tMglPWRJA0NN18VBT8NsbKw6YetUqXvK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp"><i class="fa-solid fa-file-pdf"></i> Question Paper</a><a href="https://drive.google.com/file/d/1USUaoUgBzumV9g6lgs9bJDvM1x7L_eRI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="Kerala Class 9 Second Term Christmas Exam Answer Key Hindi"><i class="fa-solid fa-key"></i> Answer Key</a>
+                    </div>
                 </div>
             </div>
         </section>
@@ -968,14 +670,14 @@
             const filterBtns = document.querySelectorAll('.filter-btn');
             const cards = document.querySelectorAll('.paper-card');
             const sections = document.querySelectorAll('.exam-section');
-            let activeType = 'all';
+            let activeKind = 'all';
 
             function applyFilters() {
                 const q = searchInput.value.trim().toLowerCase();
                 cards.forEach(card => {
-                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesKind = activeKind === 'all' || card.dataset.kind === activeKind;
                     const matchesText = !q || card.dataset.search.includes(q);
-                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                    card.style.display = (matchesKind && matchesText) ? '' : 'none';
                 });
                 sections.forEach(sec => {
                     const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
@@ -988,7 +690,7 @@
                 btn.addEventListener('click', () => {
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    activeType = btn.dataset.filter;
+                    activeKind = btn.dataset.filter;
                     applyFilters();
                 });
             });

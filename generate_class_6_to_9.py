@@ -10,19 +10,19 @@ MANIFEST_PATH = OCRIA_DIR / "downloads_class_6_to_9_manifest.json"
 GDRIVE_MAP_PATH = STUDY_DIR / "gdrive_class6_to_9_files_map.json"
 
 SUBJECT_META = {
-    "Mathematics": {"slug": "maths", "icon": "fa-calculator", "css_cls": "maths", "color": "#0284c7"},
-    "Basic Science / Science": {"slug": "basic-science", "icon": "fa-flask-vial", "css_cls": "science", "color": "#16a34a"},
-    "Physics": {"slug": "physics", "icon": "fa-magnet", "css_cls": "science", "color": "#2563eb"},
-    "Chemistry": {"slug": "chemistry", "icon": "fa-flask", "css_cls": "science", "color": "#7c3aed"},
-    "Biology": {"slug": "biology", "icon": "fa-dna", "css_cls": "science", "color": "#059669"},
-    "Social Science": {"slug": "social", "icon": "fa-globe-asia", "css_cls": "social", "color": "#d97706"},
-    "English": {"slug": "english", "icon": "fa-book-open", "css_cls": "english", "color": "#dc2626"},
-    "Malayalam": {"slug": "malayalam", "icon": "fa-feather-pointed", "css_cls": "malayalam1", "color": "#9333ea"},
-    "Hindi": {"slug": "hindi", "icon": "fa-language", "css_cls": "hindi", "color": "#ea580c"},
-    "Arabic": {"slug": "arabic", "icon": "fa-moon", "css_cls": "arabic", "color": "#0d9488"},
-    "Sanskrit": {"slug": "sanskrit", "icon": "fa-om", "css_cls": "sanskrit", "color": "#b45309"},
-    "Urdu": {"slug": "urdu", "icon": "fa-star-and-crescent", "css_cls": "urdu", "color": "#0f766e"},
-    "General / All Subjects": {"slug": "general", "icon": "fa-folder-open", "css_cls": "art-health-we", "color": "#475569"},
+    "Mathematics": {"slug": "maths", "icon": "fa-calculator", "css_cls": "maths"},
+    "Basic Science / Science": {"slug": "basic-science", "icon": "fa-flask-vial", "css_cls": "science"},
+    "Physics": {"slug": "physics", "icon": "fa-magnet", "css_cls": "science"},
+    "Chemistry": {"slug": "chemistry", "icon": "fa-flask", "css_cls": "science"},
+    "Biology": {"slug": "biology", "icon": "fa-dna", "css_cls": "science"},
+    "Social Science": {"slug": "social", "icon": "fa-globe-asia", "css_cls": "social"},
+    "English": {"slug": "english", "icon": "fa-book-open", "css_cls": "english"},
+    "Malayalam": {"slug": "malayalam", "icon": "fa-feather-pointed", "css_cls": "malayalam1"},
+    "Hindi": {"slug": "hindi", "icon": "fa-language", "css_cls": "hindi"},
+    "Arabic": {"slug": "arabic", "icon": "fa-moon", "css_cls": "arabic"},
+    "Sanskrit": {"slug": "sanskrit", "icon": "fa-om", "css_cls": "sanskrit"},
+    "Urdu": {"slug": "urdu", "icon": "fa-star-and-crescent", "css_cls": "urdu"},
+    "General / All Subjects": {"slug": "general", "icon": "fa-folder-open", "css_cls": "art-health-we"},
 }
 
 TERM_ORDER = [
@@ -31,6 +31,14 @@ TERM_ORDER = [
     ("annual", "Annual / Final Exam", "fa-graduation-cap"),
     ("other", "Model & Other Papers", "fa-file-lines"),
 ]
+
+STOPWORDS = {
+    "kerala", "std", "class", "standard", "exam", "examination", "question", "questions",
+    "paper", "papers", "qp", "answer", "answers", "key", "keys", "pdf", "model",
+    "first", "second", "third", "term", "onam", "christmas", "annual", "final",
+    "march", "december", "august", "medium", "english", "malayalam", "em", "mm",
+    "6", "7", "8", "9", "6th", "7th", "8th", "9th", "vi", "vii", "viii", "ix",
+}
 
 
 def detect_term(text: str) -> str:
@@ -51,29 +59,138 @@ def detect_year(text: str) -> int:
 
 def detect_medium(text: str) -> str:
     low = text.lower()
-    if "english medium" in low or re.search(r"\bem\b", low):
+    if "english medium" in low or re.search(r"\b(?:em|eng\s*med)\b", low):
         return "English Medium"
-    if "malayalam medium" in low or re.search(r"\bmm\b", low):
+    if "malayalam medium" in low or re.search(r"\b(?:mm|mal\s*med)\b", low):
         return "Malayalam Medium"
     return ""
 
 
-def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[dict]) -> str:
-    slug = meta["slug"]
-    icon = meta["icon"]
-    qp_count = sum(1 for x in items if x["type"] == "question_paper")
-    ak_count = sum(1 for x in items if x["type"] == "answer_key")
+def detect_paper_part(text: str) -> str:
+    low = text.lower()
+    if "kerala padavali" in low or re.search(r"\b(?:paper\s*1|paper\s*i|malayalam\s*1|malayalam\s*i)\b", low):
+        return "1"
+    if "adisthana padavali" in low or re.search(r"\b(?:paper\s*2|paper\s*ii|malayalam\s*2|malayalam\s*ii)\b", low):
+        return "2"
+    return ""
 
-    grouped = {k: [] for k, _, _ in TERM_ORDER}
+
+def detect_set_id(text: str) -> str:
+    m = re.search(r"\bset\s*[-:]?\s*([a-d1-4])\b", text, re.I)
+    return m.group(1).lower() if m else ""
+
+
+def title_tokens(text: str) -> set[str]:
+    words = re.findall(r"[a-z0-9]+", text.lower())
+    return {w for w in words if w not in STOPWORDS and len(w) > 1}
+
+
+def pair_items(items: list[dict]) -> list[dict]:
+    """Pair Question Papers with their matching Answer Key(s) into combined entries."""
+    enriched = []
     for it in items:
         combined = f"{it['title']} {it['thread_title']}"
-        term = detect_term(combined)
-        year = detect_year(combined)
-        medium = detect_medium(it["title"])
-        grouped[term].append({**it, "year": year, "medium": medium})
+        enriched.append({
+            **it,
+            "term": detect_term(combined),
+            "year": detect_year(combined),
+            "medium": detect_medium(it["title"]),
+            "part": detect_paper_part(it["title"]),
+            "set_id": detect_set_id(it["title"]),
+            "tokens": title_tokens(it["title"]),
+        })
+
+    qps = [x for x in enriched if x["type"] == "question_paper"]
+    aks = [x for x in enriched if x["type"] == "answer_key"]
+
+    qp_entries = [{
+        "title": re.sub(r"\.pdf$", "", qp["title"], flags=re.I),
+        "thread_title": qp["thread_title"],
+        "thread_url": qp["thread_url"],
+        "term": qp["term"],
+        "year": qp["year"],
+        "medium": qp["medium"],
+        "part": qp["part"],
+        "set_id": qp["set_id"],
+        "tokens": qp["tokens"],
+        "qp_url": qp["drive_url"],
+        "keys": [],
+    } for qp in qps]
+
+    standalone_aks = []
+
+    for ak in aks:
+        # Prefer same thread_url; fallback to same (term, year) if no QP in same thread
+        candidates = [q for q in qp_entries if q["thread_url"] == ak["thread_url"]]
+        same_thread = True
+        if not candidates and ak["year"]:
+            candidates = [q for q in qp_entries if q["term"] == ak["term"] and q["year"] == ak["year"]]
+            same_thread = False
+
+        scored = []
+        for q in candidates:
+            if ak["part"] and q["part"] and ak["part"] != q["part"]:
+                continue
+            if ak["set_id"] and q["set_id"] and ak["set_id"] != q["set_id"]:
+                continue
+            if ak["medium"] and q["medium"] and ak["medium"] != q["medium"]:
+                continue
+
+            score = 10 if same_thread else 2
+            if ak["medium"] and q["medium"] and ak["medium"] == q["medium"]:
+                score += 10
+            elif not ak["medium"] and q["medium"]:
+                score += 4
+            if ak["part"] and q["part"] and ak["part"] == q["part"]:
+                score += 6
+            if ak["set_id"] and q["set_id"] and ak["set_id"] == q["set_id"]:
+                score += 6
+            score += len(ak["tokens"] & q["tokens"])
+            scored.append((score, q))
+
+        if not scored:
+            standalone_aks.append({
+                "title": re.sub(r"\.pdf$", "", ak["title"], flags=re.I),
+                "thread_title": ak["thread_title"],
+                "thread_url": ak["thread_url"],
+                "term": ak["term"],
+                "year": ak["year"],
+                "medium": ak["medium"],
+                "qp_url": None,
+                "keys": [{"title": re.sub(r"\.pdf$", "", ak["title"], flags=re.I), "url": ak["drive_url"]}],
+            })
+            continue
+
+        scored.sort(key=lambda x: -x[0])
+        best_score = scored[0][0]
+        # If AK has no medium specified and is in the same thread, attach to all QPs tied at best_score
+        # (so a single combined Answer Key attaches to both EM and MM QPs in that thread).
+        if same_thread and not ak["medium"]:
+            for sc, q in scored:
+                if sc == best_score:
+                    q["keys"].append({"title": re.sub(r"\.pdf$", "", ak["title"], flags=re.I), "url": ak["drive_url"]})
+        else:
+            scored[0][1]["keys"].append({"title": re.sub(r"\.pdf$", "", ak["title"], flags=re.I), "url": ak["drive_url"]})
+
+    return qp_entries + standalone_aks
+
+
+def render_subject_page(cls_num: int, subj_name: str, meta: dict, raw_items: list[dict]) -> tuple[str, int, int]:
+    icon = meta["icon"]
+    combined_entries = pair_items(raw_items)
+    paired_count = sum(1 for e in combined_entries if e["qp_url"] and e["keys"])
+    total_cards = len(combined_entries)
+
+    grouped = {k: [] for k, _, _ in TERM_ORDER}
+    for e in combined_entries:
+        grouped[e["term"]].append(e)
 
     for term_key in grouped:
-        grouped[term_key].sort(key=lambda x: (-x["year"], 0 if x["type"] == "question_paper" else 1, x["title"].lower()))
+        grouped[term_key].sort(key=lambda x: (
+            -x["year"],
+            0 if (x["qp_url"] and x["keys"]) else (1 if x["qp_url"] else 2),
+            x["title"].lower(),
+        ))
 
     nav_pills_html = []
     sections_html = []
@@ -88,27 +205,53 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
         )
         cards = []
         for it in term_items:
-            is_key = it["type"] == "answer_key"
-            badge_cls = "badge-key" if is_key else "badge-qp"
-            badge_txt = "Answer Key" if is_key else "Question Paper"
-            btn_cls = "btn-key" if is_key else "btn-qp"
-            btn_icon = "fa-key" if is_key else "fa-file-pdf"
+            has_qp = bool(it["qp_url"])
+            has_keys = bool(it["keys"])
+            if has_qp and has_keys:
+                card_kind = "paired"
+                status_badge = '<span class="meta-pill badge-paired"><i class="fa-solid fa-check-double"></i> QP + Answer Key</span>'
+            elif has_qp:
+                card_kind = "qp_only"
+                status_badge = '<span class="meta-pill badge-qp">Question Paper</span>'
+            else:
+                card_kind = "key_only"
+                status_badge = '<span class="meta-pill badge-key">Answer Key</span>'
+
             year_badge = f'<span class="meta-pill year-pill">{it["year"]}</span>' if it["year"] else ""
             med_badge = f'<span class="meta-pill med-pill">{html.escape(it["medium"])}</span>' if it["medium"] else ""
-            clean_title = re.sub(r"\.pdf$", "", it["title"], flags=re.I)
-            search_blob = html.escape(f"{clean_title} {it['thread_title']} {it['year']} {badge_txt} {it['medium']}".lower())
+
+            btns = []
+            if has_qp:
+                btns.append(
+                    f'<a href="{html.escape(it["qp_url"])}" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">'
+                    f'<i class="fa-solid fa-file-pdf"></i> Question Paper</a>'
+                )
+            if len(it["keys"]) == 1:
+                btns.append(
+                    f'<a href="{html.escape(it["keys"][0]["url"])}" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="{html.escape(it["keys"][0]["title"])}">'
+                    f'<i class="fa-solid fa-key"></i> Answer Key</a>'
+                )
+            elif len(it["keys"]) > 1:
+                for idx, k in enumerate(it["keys"], 1):
+                    btns.append(
+                        f'<a href="{html.escape(k["url"])}" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key" title="{html.escape(k["title"])}">'
+                        f'<i class="fa-solid fa-key"></i> Key {idx}</a>'
+                    )
+
+            keys_text = " ".join(k["title"] for k in it["keys"])
+            search_blob = html.escape(f"{it['title']} {it['thread_title']} {keys_text} {it['year']} {it['medium']}".lower())
             cards.append(f"""
-                <div class="paper-card" data-type="{it['type']}" data-search="{search_blob}">
+                <div class="paper-card" data-kind="{card_kind}" data-search="{search_blob}">
                     <div class="card-badges">
-                        <span class="meta-pill {badge_cls}">{badge_txt}</span>
+                        {status_badge}
                         {year_badge}
                         {med_badge}
                     </div>
-                    <h3 class="card-title">{html.escape(clean_title)}</h3>
+                    <h3 class="card-title">{html.escape(it['title'])}</h3>
                     <p class="card-thread">{html.escape(it['thread_title'])}</p>
-                    <a href="{html.escape(it['drive_url'])}" target="_blank" rel="noopener noreferrer" class="drive-btn {btn_cls}">
-                        <i class="fa-solid {btn_icon}"></i> View / Download PDF
-                    </a>
+                    <div class="card-actions">
+                        {''.join(btns)}
+                    </div>
                 </div>""")
 
         sections_html.append(f"""
@@ -118,20 +261,21 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
                     <i class="fa-solid {term_icon}" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
                     <h2>{html.escape(term_label)}</h2>
                 </div>
-                <span class="badge-count">{len(term_items)} files</span>
+                <span class="badge-count">{len(term_items)} items</span>
             </div>
             <div class="cards-grid">
                 {''.join(cards)}
             </div>
         </section>""")
 
-    return f"""<!DOCTYPE html>
+    qp_only_count = sum(1 for e in combined_entries if e["qp_url"] and not e["keys"])
+    page_html = f"""<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{html.escape(subj_name)} - Class {cls_num} Question Papers &amp; Keys | EduHome</title>
-    <meta name="description" content="Download Kerala State Board Class {cls_num} {html.escape(subj_name)} Previous Year Question Papers and Answer Keys on Google Drive.">
+    <meta name="description" content="Download Kerala State Board Class {cls_num} {html.escape(subj_name)} Previous Year Question Papers with paired Answer Keys on Google Drive.">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../styles.css">
     <style>
@@ -173,18 +317,20 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
         .section-title-bar .title-group {{ display: flex; align-items: center; gap: 10px; }}
         .section-title-bar h2 {{ font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }}
         .badge-count {{ background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }}
-        .cards-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }}
+        .cards-grid {{ display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 18px; }}
         .paper-card {{ background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }}
         .paper-card:hover {{ transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }}
         .card-badges {{ display: flex; flex-wrap: wrap; gap: 6px; }}
-        .meta-pill {{ font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }}
+        .meta-pill {{ font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; display: inline-flex; align-items: center; gap: 4px; }}
+        .badge-paired {{ background: #ede9fe; color: #6d28d9; }}
         .badge-qp {{ background: #e0f2fe; color: #0369a1; }}
         .badge-key {{ background: #dcfce7; color: #15803d; }}
         .year-pill {{ background: #f1f5f9; color: #334155; }}
         .med-pill {{ background: #fef3c7; color: #92400e; }}
         .card-title {{ margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }}
         .card-thread {{ margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }}
-        .drive-btn {{ display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }}
+        .card-actions {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }}
+        .drive-btn {{ flex: 1 1 auto; display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 9px 12px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.88rem; transition: background 0.15s ease; white-space: nowrap; }}
         .btn-qp {{ background: var(--btn-qp); }}
         .btn-qp:hover {{ background: var(--btn-qp-hover); }}
         .btn-key {{ background: var(--btn-key); }}
@@ -196,7 +342,7 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
     <header class="subject-header">
         <i class="fa-solid {icon} fa-2x"></i>
         <h1>Class {cls_num} - {html.escape(subj_name)}</h1>
-        <p>Kerala State Board &bull; {qp_count} Question Papers &bull; {ak_count} Answer Keys</p>
+        <p>Kerala State Board &bull; {total_cards} Papers ({paired_count} with Answer Keys)</p>
     </header>
     <div class="container">
         <nav class="breadcrumbs">
@@ -208,9 +354,9 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
         <div class="back-btn-box">
             <a href="kerala-state-class{cls_num}.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class {cls_num} Subjects</a>
             <div class="filter-pills">
-                <button class="filter-btn active" data-filter="all">All ({len(items)})</button>
-                <button class="filter-btn" data-filter="question_paper">Question Papers ({qp_count})</button>
-                <button class="filter-btn" data-filter="answer_key">Answer Keys ({ak_count})</button>
+                <button class="filter-btn active" data-filter="all">All ({total_cards})</button>
+                <button class="filter-btn" data-filter="paired">With Answer Key ({paired_count})</button>
+                <button class="filter-btn" data-filter="qp_only">Question Paper Only ({qp_only_count})</button>
             </div>
         </div>
         <div class="section-nav-pills">
@@ -231,14 +377,14 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
             const filterBtns = document.querySelectorAll('.filter-btn');
             const cards = document.querySelectorAll('.paper-card');
             const sections = document.querySelectorAll('.exam-section');
-            let activeType = 'all';
+            let activeKind = 'all';
 
             function applyFilters() {{
                 const q = searchInput.value.trim().toLowerCase();
                 cards.forEach(card => {{
-                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesKind = activeKind === 'all' || card.dataset.kind === activeKind;
                     const matchesText = !q || card.dataset.search.includes(q);
-                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                    card.style.display = (matchesKind && matchesText) ? '' : 'none';
                 }});
                 sections.forEach(sec => {{
                     const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
@@ -251,7 +397,7 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
                 btn.addEventListener('click', () => {{
                     filterBtns.forEach(b => b.classList.remove('active'));
                     btn.classList.add('active');
-                    activeType = btn.dataset.filter;
+                    activeKind = btn.dataset.filter;
                     applyFilters();
                 }});
             }});
@@ -259,6 +405,7 @@ def render_subject_page(cls_num: int, subj_name: str, meta: dict, items: list[di
     </script>
 </body>
 </html>"""
+    return page_html, total_cards, paired_count
 
 
 def render_class_index(cls_num: int, subject_cards: list[dict]) -> str:
@@ -268,7 +415,7 @@ def render_class_index(cls_num: int, subject_cards: list[dict]) -> str:
                 <a href="kerala-state-class{cls_num}-{sc['slug']}.html" class="subject-card {sc['css_cls']}">
                     <i class="fa-solid {sc['icon']} fa-3x"></i>
                     <span class="subject-name">{html.escape(sc['name'])}</span>
-                    <span class="subject-detail">{sc['count']} Papers &amp; Keys</span>
+                    <span class="subject-detail">{sc['count']} Papers ({sc['paired']} w/ Keys)</span>
                 </a>""")
 
     return f"""<!DOCTYPE html>
@@ -319,69 +466,44 @@ def render_class_index(cls_num: int, subject_cards: list[dict]) -> str:
 </html>"""
 
 
-def update_kerala_state_html():
-    ks_path = STUDY_DIR / "kerala-state.html"
-    content = ks_path.read_text(encoding="utf-8")
-    if "cs6/kerala-state-class6.html" in content:
-        return
-    old_up_block = """                <a href="#" class="class-card disabled"> <!-- Link to UP page when ready -->
-                    <span class="class-name">Upper Primary (UP)</span>
-                    <span class="class-status">(Coming Soon)</span>
-                </a>"""
-    new_up_block = """                <a href="cs6/kerala-state-class6.html" class="class-card">
-                    <span class="class-name">Class 6</span>
-                </a>
-                <a href="cs7/kerala-state-class7.html" class="class-card">
-                    <span class="class-name">Class 7</span>
-                </a>"""
-    if old_up_block in content:
-        content = content.replace(old_up_block, new_up_block, 1)
-        ks_path.write_text(content, encoding="utf-8")
-        print("Updated kerala-state.html with Class 6 and Class 7 links.")
-
-
 def main():
     manifest = json.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
     gdrive_map = json.loads(GDRIVE_MAP_PATH.read_text(encoding="utf-8"))
 
-    # Group mapped items by class -> subject
     by_class: dict[int, dict[str, list[dict]]] = {6: {}, 7: {}, 8: {}, 9: {}}
-    missing = 0
     for item in manifest:
-        rel_path = item["rel_path"]
-        drive_url = gdrive_map.get(rel_path)
-        if not drive_url:
-            missing += 1
-            continue
-        by_class[item["class"]].setdefault(item["subject"], []).append({
-            **item,
-            "drive_url": drive_url,
-        })
-
-    print(f"Mapped items loaded. Missing Drive links: {missing}")
+        drive_url = gdrive_map.get(item["rel_path"])
+        if drive_url:
+            by_class[item["class"]].setdefault(item["subject"], []).append({
+                **item,
+                "drive_url": drive_url,
+            })
 
     for cls_num in (6, 7, 8, 9):
         cls_dir = STUDY_DIR / f"cs{cls_num}"
         cls_dir.mkdir(parents=True, exist_ok=True)
         subject_cards = []
+        total_c = 0
+        total_p = 0
         for subj_name, items in sorted(by_class[cls_num].items(), key=lambda x: -len(x[1])):
             meta = SUBJECT_META.get(subj_name, SUBJECT_META["General / All Subjects"])
-            subj_html = render_subject_page(cls_num, subj_name, meta, items)
+            subj_html, card_cnt, paired_cnt = render_subject_page(cls_num, subj_name, meta, items)
             out_file = cls_dir / f"kerala-state-class{cls_num}-{meta['slug']}.html"
             out_file.write_text(subj_html, encoding="utf-8")
+            total_c += card_cnt
+            total_p += paired_cnt
             subject_cards.append({
                 "name": subj_name,
                 "slug": meta["slug"],
                 "icon": meta["icon"],
                 "css_cls": meta["css_cls"],
-                "count": len(items),
+                "count": card_cnt,
+                "paired": paired_cnt,
             })
 
         idx_html = render_class_index(cls_num, subject_cards)
         (cls_dir / f"kerala-state-class{cls_num}.html").write_text(idx_html, encoding="utf-8")
-        print(f"Generated Class {cls_num}: {len(subject_cards)} subject pages in {cls_dir}")
-
-    update_kerala_state_html()
+        print(f"Class {cls_num}: {len(subject_cards)} subjects, {total_c} cards ({total_p} paired QP+Key)")
 
 
 if __name__ == "__main__":
