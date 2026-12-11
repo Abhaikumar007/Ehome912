@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>General / All Subjects - Class 7 Question Papers &amp; Keys | EduHome</title>
+    <meta name="description" content="Download Kerala State Board Class 7 General / All Subjects Previous Year Question Papers and Answer Keys on Google Drive.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        :root {
+            --primary-blue: #005a87;
+            --secondary-blue: #0077cc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --btn-qp: #0284c7;
+            --btn-qp-hover: #0369a1;
+            --btn-key: #16a34a;
+            --btn-key-hover: #15803d;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: var(--text-dark); margin: 0; padding-bottom: 50px; line-height: 1.5; }
+        .subject-header { background: linear-gradient(135deg, #005a87 0%, #003b59 100%); color: #fff; padding: 2.2rem 1rem 1.8rem; text-align: center; margin-bottom: 20px; }
+        .subject-header h1 { margin: 8px 0 6px; font-size: 2.1rem; font-weight: 700; }
+        .subject-header p { margin: 0; font-size: 1rem; opacity: 0.92; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        .breadcrumbs { margin: -5px auto 15px; font-size: 0.9rem; color: var(--text-muted); }
+        .breadcrumbs a { color: var(--primary-blue); text-decoration: none; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+        .back-btn-box { margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #e2e8f0; color: #1e293b; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .back-btn:hover { background: #cbd5e1; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border-color); background: #fff; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .section-nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .section-nav-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-nav-pill:hover { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .search-box-wrapper { position: relative; margin-bottom: 28px; }
+        .search-input { width: 100%; padding: 13px 18px 13px 44px; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; }
+        .search-input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.15); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .exam-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+        .section-title-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #cbd5e1; margin-bottom: 18px; }
+        .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
+        .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
+        .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+        .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .badge-qp { background: #e0f2fe; color: #0369a1; }
+        .badge-key { background: #dcfce7; color: #15803d; }
+        .year-pill { background: #f1f5f9; color: #334155; }
+        .med-pill { background: #fef3c7; color: #92400e; }
+        .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
+        .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
+        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .btn-qp { background: var(--btn-qp); }
+        .btn-qp:hover { background: var(--btn-qp-hover); }
+        .btn-key { background: var(--btn-key); }
+        .btn-key:hover { background: var(--btn-key-hover); }
+        footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="subject-header">
+        <i class="fa-solid fa-folder-open fa-2x"></i>
+        <h1>Class 7 - General / All Subjects</h1>
+        <p>Kerala State Board &bull; 45 Question Papers &bull; 14 Answer Keys</p>
+    </header>
+    <div class="container">
+        <nav class="breadcrumbs">
+            <a href="../index.html">Home</a> &gt;
+            <a href="../kerala-state.html">Kerala State Board</a> &gt;
+            <a href="kerala-state-class7.html">Class 7</a> &gt;
+            General / All Subjects
+        </nav>
+        <div class="back-btn-box">
+            <a href="kerala-state-class7.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 7 Subjects</a>
+            <div class="filter-pills">
+                <button class="filter-btn active" data-filter="all">All (59)</button>
+                <button class="filter-btn" data-filter="question_paper">Question Papers (45)</button>
+                <button class="filter-btn" data-filter="answer_key">Answer Keys (14)</button>
+            </div>
+        </div>
+        <div class="section-nav-pills">
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (25)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (28)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (6)</a>
+        </div>
+        <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="paperSearch" class="search-input" placeholder="Search Class 7 General / All Subjects papers by year, exam, or medium...">
+        </div>
+        
+        <section id="sec-first_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>First Term (Onam Exam)</h2>
+                </div>
+                <span class="badge-count">25 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term onam exam 2026 adisthana padavali question paper std 7 first term onam exam 2026- question papers and answer keys 2026 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam 2026 Adisthana Padavali Question Paper</h3>
+                    <p class="card-thread">STD 7 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1BHk4Yl2kVVOmsSjVBJTkK-KRxwAb--3A/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term onam exam 2026 kerala padavali question paper std 7 first term onam exam 2026- question papers and answer keys 2026 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam 2026 Kerala Padavali Question Paper</h3>
+                    <p class="card-thread">STD 7 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1NxWJnkDSMzAh4phXjlFGff0uPOw_Ma1b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 7th std first term onam exam 2026 adisthana padavali answer key std 7 first term onam exam 2026- question papers and answer keys 2026 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam 2026 Adisthana Padavali Answer Key</h3>
+                    <p class="card-thread">STD 7 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/102harOtCvOuiWk9dIEwFK3J-FNR4sNHs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term onam exam question paper 2025- adisthanapadavali kerala 7th std first term onam exam 2025 question papers with answer keys 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam Question paper 2025- Adisthanapadavali</h3>
+                    <p class="card-thread">Kerala 7th Std First Term Onam Exam 2025 Question Papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1Nk4ba7TzsBw654RYQzXGFNhgFZXGD73z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term onam exam question paper 2025- keralapadavali kerala 7th std first term onam exam 2025 question papers with answer keys 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam Question paper 2025- Keralapadavali</h3>
+                    <p class="card-thread">Kerala 7th Std First Term Onam Exam 2025 Question Papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1QpVeKSi9qhb3S2LtwzNsc32YpYKf9SIQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term onam exam question paper 2025-art,we,pe (mm) kerala 7th std first term onam exam 2025 question papers with answer keys 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam Question Paper 2025-ART,WE,PE (MM)</h3>
+                    <p class="card-thread">Kerala 7th Std First Term Onam Exam 2025 Question Papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1JC78pL-gufnOApERjIJrk12yMT5EkQH1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 7th std first term onam exam 2025-art,we,pe (mm) answer key kerala 7th std first term onam exam 2025 question papers with answer keys 2025 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Onam Exam 2025-ART,WE,PE (MM) Answer key</h3>
+                    <p class="card-thread">Kerala 7th Std First Term Onam Exam 2025 Question Papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1RqRrHuDElqr4uS1Di0bH4zrA_EtUxWUQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 first term onam exam 2024 art, we, pet question paper em kerala 7th std first term onam exam 2024 question papers 2024 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 7 First Term Onam Exam 2024 Art, WE, PET Question paper EM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Onam Exam 2024 Question Papers</p>
+                    <a href="https://drive.google.com/file/d/1Jhr6AfpYj2ZS8hOrHv_hy1KfQwMM_NEj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 first term onam exam 2024 art, we, pet question paper em kerala 7th std first term previous year question papers with keys- art, we, pt 2024 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 7 First Term Onam Exam 2024 Art, WE, PET Question paper EM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/1LQbPRcWAUugmEjHNopUpB-dvas5ELOhV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 first term onam exam 2024 art, we, pet question paper mm kerala 7th std first term onam exam 2024 question papers 2024 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 7 First Term Onam Exam 2024 Art, WE, PET Question paper MM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Onam Exam 2024 Question Papers</p>
+                    <a href="https://drive.google.com/file/d/1wOnAgvRK5mSIlsKfRhv59vXNEQ_BcGcr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 first term onam exam 2024 art, we, pet question paper mm kerala 7th std first term previous year question papers with keys- art, we, pt 2024 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 7 First Term Onam Exam 2024 Art, WE, PET Question paper MM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/1heujNkDZFJO5uzMWbjbiURpNoVMSsXof/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam 2023 adisthana padavali question paper kerala 7th std onam exam 2023 question papers with answer keys 2023 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam 2023 Adisthana Padavali Question Paper</h3>
+                    <p class="card-thread">Kerala 7th std Onam Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1G2z9WHFjNXegTW0DwLi15jQgb6Afff-x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam 2023 kerala padavali question paper kerala 7th std onam exam 2023 question papers with answer keys 2023 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam 2023 Kerala Padavali Question Paper</h3>
+                    <p class="card-thread">Kerala 7th std Onam Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1ehbBbqcjPXieo9SG2tdHJsj7ry75G7Fv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 7 first term onam exam 2023 adisthana padavali answer key kerala 7th std onam exam 2023 question papers with answer keys 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam 2023 Adisthana Padavali Answer Key</h3>
+                    <p class="card-thread">Kerala 7th std Onam Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1hXWb52PdZSN8YeEY-XzvuwaBE_rY2tk1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 7 first term onam exam 2023 kerala padavali answer key kerala 7th std onam exam 2023 question papers with answer keys 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam 2023 Kerala Padavali Answer Key</h3>
+                    <p class="card-thread">Kerala 7th std Onam Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1rMnnekJ4AK6y7dBSYgAznOVmDdQhWOca/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std vii kerala first term onam exam 2022 question paper- art, we, pet em kerala 7th std first term previous year question papers with keys- art, we, pt 2022 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD VII Kerala First Term Onam Exam 2022 Question Paper- ART, WE, PET EM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/10ZxFjImbmAwMsW6KKkbt-dWxjSqQ0OTc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam question paper 2019- adisthana padavali kerala class 7 first term onam exam question papers and keys 2019 2019 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam Question Paper 2019- Adisthana Padavali</h3>
+                    <p class="card-thread">Kerala Class 7 First Term Onam Exam Question Papers and Keys 2019</p>
+                    <a href="https://drive.google.com/file/d/1Il_FCdtJdlV55I3JQJxsgAGkRth5GqYb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam question paper 2019- kerala padavali kerala class 7 first term onam exam question papers and keys 2019 2019 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam Question Paper 2019- Kerala Padavali</h3>
+                    <p class="card-thread">Kerala Class 7 First Term Onam Exam Question Papers and Keys 2019</p>
+                    <a href="https://drive.google.com/file/d/1FdNTIXuTFJPImRuYXrQ-iMdW53Rh4HRL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam question paper 2019- pt, art, we (mm) kerala 7th std first term previous year question papers with keys- art, we, pt 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam Question Paper 2019- PT, ART, WE (MM)</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/18S-qlWlqDwaEMNu6LHWffGTgydYVONAd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 first term onam exam question paper 2019- pt, art, we (mm) kerala class 7 first term onam exam question papers and keys 2019 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 First Term Onam Exam Question Paper 2019- PT, ART, WE (MM)</h3>
+                    <p class="card-thread">Kerala Class 7 First Term Onam Exam Question Papers and Keys 2019</p>
+                    <a href="https://drive.google.com/file/d/1PBpS0zVmI6knp5PDJbyCGu5Pst7GjG1v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art education question paper std 7 onam exam 2018 mm kerala 7th std first term previous year question papers with keys- art, we, pt 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART Education Question Paper STD 7 Onam Exam 2018 MM</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/145SNjMPxHhjkRIWErRvE6H3y9FMVC9Zl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art education question paper std 7 onam exam 2018 mm std vii first term exam question papers 2018 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART Education Question Paper STD 7 Onam Exam 2018 MM</h3>
+                    <p class="card-thread">STD VII First Term Exam question papers 2018</p>
+                    <a href="https://drive.google.com/file/d/1frl40SiS7kwtBuaQUJamnLvxsfdOAxSL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term official model question paper physical art work education kerala 7th std first term official model question papers 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Official Model Question Paper Physical Art Work Education</h3>
+                    <p class="card-thread">Kerala 7th std First Term Official Model Question Papers</p>
+                    <a href="https://drive.google.com/file/d/1RsrzYcDDLotEunv-KwGizKFpQz5rObKX/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std first term official model question paper physical art work education kerala 7th std first term previous year question papers with keys- art, we, pt 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std First Term Official Model Question Paper Physical Art Work Education</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/1SgYukkBH6Da_zTDRMZPpnuyYKep3P_sf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala first term exam std 7 answer key art education kerala 7th std first term previous year question papers with keys- art, we, pt 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Kerala First Term Exam Std 7 Answer Key Art Education</h3>
+                    <p class="card-thread">Kerala 7th std First Term Previous Year Question Papers with Keys- ART, WE, PT</p>
+                    <a href="https://drive.google.com/file/d/1dKvm0boLhJMP7xRUbiHnM07WqXx_81wm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-second_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Second Term (Christmas Exam)</h2>
+                </div>
+                <span class="badge-count">28 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="std 7 second term exam 2025 question paper- art, we, pet-em std 7 second term exam 2025 question papers and answer keys 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 7 Second Term Exam 2025 Question paper- Art, WE, PET-EM</h3>
+                    <p class="card-thread">Std 7 Second term exam 2025 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ceLQRgX4_5wC1NWnjY9ZJh8F4CKr0wnl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 7 second term exam 2025 question paper- art, we, pet-em class 7 art education half yearly previous year exam question papers with answers 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 7 Second Term Exam 2025 Question paper- Art, WE, PET-EM</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1Y-5Ud_PJ6DcIf7Dtgqty-fHegQ0EUvME/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 7 second term exam 2025 question paper- art, we, pet-mm std 7 second term exam 2025 question papers and answer keys 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 7 Second Term Exam 2025 Question paper- Art, WE, PET-MM</h3>
+                    <p class="card-thread">Std 7 Second term exam 2025 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/126oGF-G1pfvfJYMEbs7FPkFVtBKr5UUi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 7 second term exam 2025 question paper- art, we, pet-mm class 7 art education half yearly previous year exam question papers with answers 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 7 Second Term Exam 2025 Question paper- Art, WE, PET-MM</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/10uXd9JQL8p3hzyIqKvXV82G5rLM9duSF/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 7 second term exam 2025 answer key-art, we, pet std 7 second term exam 2025 question papers and answer keys 2025 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 7 Second Term Exam 2025 Answer key-Art, WE, PET</h3>
+                    <p class="card-thread">Std 7 Second term exam 2025 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1LUV6W_CZg1mMfNRU1E2W6DVOj9fGWYTY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 7th std second term christmas exam question paper 2024 - adisthana padavali kerala 7th std second term christmas exam 2024 question papers (mm &amp; em) 2024 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 7th std Second Term Christmas Exam Question paper 2024 - Adisthana Padavali</h3>
+                    <p class="card-thread">Kerala 7th std Second term Christmas exam 2024 question papers (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1q3BjVd6UUOQrgJUXkWc2RR0PC6ysTPZ1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 mid term exam pe, art, we question paper 2023 (em) kerala class 7 second term christmas exam 2023 question papers with answer keys 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Question Paper 2023 (EM)</h3>
+                    <p class="card-thread">Kerala Class 7 Second Term Christmas Exam 2023 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1gFBbinh2rfGXScDKU4LowbutKWMpvJqK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 mid term exam pe, art, we question paper 2023 (em) class 7 art education half yearly previous year exam question papers with answers 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Question Paper 2023 (EM)</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/12_Tie_OkJVEoNWSF1jngiyZnUCfvrC9l/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 mid term exam pe, art, we question paper 2023 (mm) kerala class 7 second term christmas exam 2023 question papers with answer keys 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Question Paper 2023 (MM)</h3>
+                    <p class="card-thread">Kerala Class 7 Second Term Christmas Exam 2023 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1Xh6_rEqvYMaixuxbb5O-cyiSPEvl4iKT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 7 mid term exam pe, art, we question paper 2023 (mm) class 7 art education half yearly previous year exam question papers with answers 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Question Paper 2023 (MM)</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/145TrWICTZ_3U2d4RR93j6GL6TMrFs3gs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 7 mid term exam pe, art, we answer key 2023 (mm) kerala class 7 second term christmas exam 2023 question papers with answer keys 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Answer Key 2023 (MM)</h3>
+                    <p class="card-thread">Kerala Class 7 Second Term Christmas Exam 2023 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1zICHHt2oSgzdY36L16ncENndMtBzCXWf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 7 mid term exam pe, art, we answer key 2023 (mm) class 7 art education half yearly previous year exam question papers with answers 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 7 Mid term Exam PE, ART, WE Answer Key 2023 (MM)</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1pNKoSXAChn7pZrKJnUwdfwy1wJKbSr44/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art, physical &amp; health education question paper (em) kerala class vii second term christmas exam 2019 class 7 art education half yearly previous year exam question papers with answers 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION Question Paper (EM) Kerala Class VII Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1mdM8EJD2I14K-nk_rdF8Mv43RkCBvOUl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art, physical &amp; health education question paper (em) kerala class vii second term christmas exam 2019 kerala vii std second term christmas exam dec 2019 question papers with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION Question Paper (EM) Kerala Class VII Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Kerala VII std Second Term Christmas Exam Dec 2019 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1OCkmOq0mChlFsv-XDqFVhZr01UIHtBEv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art, physical &amp; health education question paper (mm) kerala class vii second term christmas exam 2019 class 7 art education half yearly previous year exam question papers with answers 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION Question Paper (MM) Kerala Class VII Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1i8NiIfdn8-6UQalCbdVJR_q5Vz4qn7wI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art, physical &amp; health education question paper (mm) kerala class vii second term christmas exam 2019 kerala vii std second term christmas exam dec 2019 question papers with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION Question Paper (MM) Kerala Class VII Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Kerala VII std Second Term Christmas Exam Dec 2019 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1f_qBlQCTIhbiqK9ri3F5W0Vigdk3QsCA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="art, physical &amp; health education (mm) answer key kerala class 7 second term christmas exam 2019 class 7 art education half yearly previous year exam question papers with answers 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION (MM) Answer Key Kerala Class 7 Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1fUZmWgzhTlCluc7qSqpOJdO6qJbpRVz1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="art, physical &amp; health education (mm) answer key kerala class 7 second term christmas exam 2019 kerala vii std second term christmas exam dec 2019 question papers with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL &amp; HEALTH EDUCATION (MM) Answer Key Kerala Class 7 Second Term Christmas Exam 2019</h3>
+                    <p class="card-thread">Kerala VII std Second Term Christmas Exam Dec 2019 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1KdvYLGSgrSFt5CjbRdoK4qafQf1zQyg3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art,pt,we (em) question paper kerala class vii christmas exam mid term dec 2018 class 7 art education half yearly previous year exam question papers with answers 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">ART,PT,WE (EM) Question Paper Kerala Class VII Christmas Exam Mid Term Dec 2018</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1T4cshZFIvNCA9YucfskJIojaKMB-nGpC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art,pt,we (em) question paper kerala class vii christmas exam mid term dec 2018 kerala class 7 second term christmas exam question papers dec 2018 with answer keys 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">ART,PT,WE (EM) Question Paper Kerala Class VII Christmas Exam Mid Term Dec 2018</h3>
+                    <p class="card-thread">Kerala Class 7 Second Term Christmas Exam Question papers Dec 2018 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1V8N3sDGB6K9HBOI3kn1oiuisULNyKsl0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 second term exam 2017, question paper- malyalam i class 7 second term exam 2017 dec. question papers and keys 2017 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 7 Second Term Exam 2017, Question Paper- Malyalam I</h3>
+                    <p class="card-thread">Class 7 Second Term exam 2017 Dec. Question papers and keys</p>
+                    <a href="https://drive.google.com/file/d/16-xtJeS_Ksh-Cuv7E4HDRW8GZmh3EKn2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 7 second term exam 2017, question paper- malyalam ii class 7 second term exam 2017 dec. question papers and keys 2017 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 7 Second Term Exam 2017, Question Paper- Malyalam II</h3>
+                    <p class="card-thread">Class 7 Second Term exam 2017 Dec. Question papers and keys</p>
+                    <a href="https://drive.google.com/file/d/1BopZyylELFnMKexSXyUhs95mbfIFMkI1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 7 second term exam 2017, art, we, pt - answer key class 7 art education half yearly previous year exam question papers with answers 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 7 Second Term Exam 2017, Art, WE, PT - Answer key</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1wTnZjqCKghg84ldsZCZnAnRzPPhi6qJn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 7 second term exam 2017, art, we, pt - answer key class 7 second term exam 2017 dec. question papers and keys 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 7 Second Term Exam 2017, Art, WE, PT - Answer key</h3>
+                    <p class="card-thread">Class 7 Second Term exam 2017 Dec. Question papers and keys</p>
+                    <a href="https://drive.google.com/file/d/1_s5PFUfH9vOw3dFm04DHb6n94iNtXwZA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 7 christmas second term exam 2016 question paper art, we, pe class 7 art education half yearly previous year exam question papers with answers 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 7 Christmas Second Term Exam 2016 Question Paper Art, WE, PE</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1kPN4jI_qJVRM-BbW5m4BJc8ctssG_pG3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 7 christmas second term exam 2016 question paper art, we, pe second terminal exam 2016 question papers and keys for std 7 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 7 Christmas Second Term Exam 2016 Question Paper Art, WE, PE</h3>
+                    <p class="card-thread">Second Terminal Exam 2016 Question papers and keys for STD 7</p>
+                    <a href="https://drive.google.com/file/d/1PCdqtUn2scEhKYekpl_G7Yt8d7wNKYCk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 7 christmas second term exam 2016  answer key art, we, physical edn class 7 art education half yearly previous year exam question papers with answers 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 7 Christmas Second Term Exam 2016  Answer key ART, WE, Physical Edn</h3>
+                    <p class="card-thread">Class 7 ART EDUCATION Half yearly previous year exam Question Papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1lLNRs0OfDWmMffr42e1nB0vNbNQvMudc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 7 christmas second term exam 2016  answer key art, we, physical edn second terminal exam 2016 question papers and keys for std 7 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 7 Christmas Second Term Exam 2016  Answer key ART, WE, Physical Edn</h3>
+                    <p class="card-thread">Second Terminal Exam 2016 Question papers and keys for STD 7</p>
+                    <a href="https://drive.google.com/file/d/14tP4K932v03sGmOz9QRwVnA0dT3xOrD-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-annual" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Annual / Final Exam</h2>
+                </div>
+                <span class="badge-count">6 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="kerala annual exam 2025 question paper std 7 arabc annual exam 2025 question papers of highschool attached up class 7 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Annual exam 2025 Question paper STD 7 Arabc</h3>
+                    <p class="card-thread">Annual Exam 2025 Question papers of HighSchool Attached UP Class 7</p>
+                    <a href="https://drive.google.com/file/d/110LicZNO2O752fmaDdo9HxH5KXjaECtR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala annual exam 2025 question paper std 7 art, we, pet mm annual exam 2025 question papers of highschool attached up class 7 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Annual exam 2025 Question paper STD 7 Art, WE, PET MM</h3>
+                    <p class="card-thread">Annual Exam 2025 Question papers of HighSchool Attached UP Class 7</p>
+                    <a href="https://drive.google.com/file/d/16GEnMXhgziybpk9UnVpnuVpm-uS20WMK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala annual exam 2025 question paper std 7 art, we, pet. em annual exam 2025 question papers of highschool attached up class 7 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Annual exam 2025 Question paper STD 7 Art, WE, PET. EM</h3>
+                    <p class="card-thread">Annual Exam 2025 Question papers of HighSchool Attached UP Class 7</p>
+                    <a href="https://drive.google.com/file/d/1TGVCCh01AvTtNauD7VGrvno6kLJvQnjK/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 7 annual exam 2023 health, art, we question paper kerala class 7 annual exam question papers 2023 2023 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Std 7 Annual exam 2023 Health, Art, WE question paper</h3>
+                    <p class="card-thread">Kerala class 7 Annual Exam Question papers 2023</p>
+                    <a href="https://drive.google.com/file/d/1HemrpponPBwk20VvZVLHsiRtKAoQFNuW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 7 annual exam 2023 health, art, we question paper kerala class 7 annual exam 2023 question papers 2023 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Std 7 Annual exam 2023 Health, Art, WE question paper</h3>
+                    <p class="card-thread">Kerala class 7 Annual Exam 2023 Question papers</p>
+                    <a href="https://drive.google.com/file/d/146ZyYGvOPGvJLm1eAA91gd6kPT7hY5fQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="art, physical,work education (mm) question paper kerala 7th std annual exam march 2019 std vii annual exam question papers march 2019 with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">ART, PHYSICAL,WORK EDUCATION (MM) Question Paper Kerala 7th std Annual Exam March 2019</h3>
+                    <p class="card-thread">STD VII Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1xxFwjBt0lN0oGx32DX9e75WSrZMWpNM-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2026 EduHome | Kerala State Board Class 7 PYQs &amp; Answer Keys</p>
+    </footer>
+    <script>
+        (function() {
+            const searchInput = document.getElementById('paperSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.paper-card');
+            const sections = document.querySelectorAll('.exam-section');
+            let activeType = 'all';
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
+                cards.forEach(card => {
+                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesText = !q || card.dataset.search.includes(q);
+                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                });
+                sections.forEach(sec => {
+                    const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
+                    sec.style.display = visible > 0 ? '' : 'none';
+                });
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeType = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

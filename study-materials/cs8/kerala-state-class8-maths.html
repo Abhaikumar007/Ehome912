@@ -3,199 +3,1860 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kerala State Board - Class 8 - Mathematics Papers</title>
-    <meta name="description" content="Download Kerala State Board Class 8 Mathematics Annual Exam Question Papers and Answer Keys (2016-2024).">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet" href="styles.css"> <!-- Same CSS file -->
+    <title>Mathematics - Class 8 Question Papers &amp; Keys | EduHome</title>
+    <meta name="description" content="Download Kerala State Board Class 8 Mathematics Previous Year Question Papers and Answer Keys on Google Drive.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        :root {
+            --primary-blue: #005a87;
+            --secondary-blue: #0077cc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --btn-qp: #0284c7;
+            --btn-qp-hover: #0369a1;
+            --btn-key: #16a34a;
+            --btn-key-hover: #15803d;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: var(--text-dark); margin: 0; padding-bottom: 50px; line-height: 1.5; }
+        .subject-header { background: linear-gradient(135deg, #005a87 0%, #003b59 100%); color: #fff; padding: 2.2rem 1rem 1.8rem; text-align: center; margin-bottom: 20px; }
+        .subject-header h1 { margin: 8px 0 6px; font-size: 2.1rem; font-weight: 700; }
+        .subject-header p { margin: 0; font-size: 1rem; opacity: 0.92; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        .breadcrumbs { margin: -5px auto 15px; font-size: 0.9rem; color: var(--text-muted); }
+        .breadcrumbs a { color: var(--primary-blue); text-decoration: none; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+        .back-btn-box { margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #e2e8f0; color: #1e293b; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .back-btn:hover { background: #cbd5e1; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border-color); background: #fff; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .section-nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .section-nav-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-nav-pill:hover { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .search-box-wrapper { position: relative; margin-bottom: 28px; }
+        .search-input { width: 100%; padding: 13px 18px 13px 44px; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; }
+        .search-input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.15); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .exam-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+        .section-title-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #cbd5e1; margin-bottom: 18px; }
+        .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
+        .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
+        .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+        .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .badge-qp { background: #e0f2fe; color: #0369a1; }
+        .badge-key { background: #dcfce7; color: #15803d; }
+        .year-pill { background: #f1f5f9; color: #334155; }
+        .med-pill { background: #fef3c7; color: #92400e; }
+        .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
+        .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
+        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .btn-qp { background: var(--btn-qp); }
+        .btn-qp:hover { background: var(--btn-qp-hover); }
+        .btn-key { background: var(--btn-key); }
+        .btn-key:hover { background: var(--btn-key-hover); }
+        footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
 </head>
 <body>
-
-    <header class="subject-header maths-header"> <!-- Add subject-specific class for potential styling -->
-         <i class="fa-solid fa-calculator fa-2x"></i> <!-- Subject Icon -->
+    <header class="subject-header">
+        <i class="fa-solid fa-calculator fa-2x"></i>
         <h1>Class 8 - Mathematics</h1>
-        <p>Kerala State Board - Annual Exam Papers</p>
+        <p>Kerala State Board &bull; 83 Question Papers &bull; 58 Answer Keys</p>
     </header>
-
-     <nav class="breadcrumbs">
-         <a href="index.html">Home</a> >
-         <a href="kerala-state.html">Kerala State Board</a> >
-         <a href="kerala-state-class8.html">Class 8</a> >
-         Mathematics
-     </nav>
-     <div class="back-link-container">
-         <a href="kerala-state-class8.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Class 8 Subjects</a>
-     </div>
-    <main>
-        <section class="papers-container">
-            <h2>Download Papers & Keys by Year:</h2>
-
-            <!-- Year 2024 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2024</h3></summary>
-                <ul class="paper-list">
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=68356" target="_blank" rel="noopener noreferrer">Maths Question Paper (English Medium) - 2024</a>
-                        <span class="file-info">(607.63 KB)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=68354" target="_blank" rel="noopener noreferrer">Maths Answer Key (English Medium) - 2024</a>
-                         <span class="file-info">(461.81 KB)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=68357" target="_blank" rel="noopener noreferrer">Maths Question Paper (Malayalam Medium) - 2024</a>
-                         <span class="file-info">(598.75 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=68355" target="_blank" rel="noopener noreferrer">Maths Answer Key (Malayalam Medium) - 2024</a>
-                         <span class="file-info">(762.9 KB)</span>
-                    </li>
-                </ul>
-            </details>
-
-             <!-- Year 2023 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2023</h3></summary>
-                 <ul class="paper-list">
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63616" target="_blank" rel="noopener noreferrer">Maths Question Paper (English Medium) - 2023</a>
-                         <span class="file-info">(514.46 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63618" target="_blank" rel="noopener noreferrer">Maths Answer Key (English Medium) - 2023</a>
-                         <span class="file-info">(796.17 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63619" target="_blank" rel="noopener noreferrer">Maths Answer Key (EM - Sarath Sir) - 2023</a>
-                         <span class="file-info">(537.96 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63620" target="_blank" rel="noopener noreferrer">Maths Answer Key (EM - Binoyi Sir) - 2023</a>
-                         <span class="file-info">(79.38 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63621" target="_blank" rel="noopener noreferrer">Maths Question Paper (Malayalam Medium) - 2023</a>
-                         <span class="file-info">(655.93 KB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=63622" target="_blank" rel="noopener noreferrer">Maths Answer Key (Malayalam Medium) - 2023</a>
-                         <span class="file-info">(561.39 KB)</span>
-                    </li>
-                </ul>
-            </details>
-
-            <!-- Year 2019 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2019</h3></summary>
-                <ul class="paper-list">
-                     <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=37568" target="_blank" rel="noopener noreferrer">Maths Question Paper (English Medium) - 2019</a>
-                         <span class="file-info">(1.57 MB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-exclamation-triangle error-icon"></i> <!-- Indicate missing file -->
-                        <span>Maths Answer Key (English Medium) - 2019 (Not Available)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=37566" target="_blank" rel="noopener noreferrer">Maths Question Paper (Malayalam Medium) - 2019</a>
-                         <span class="file-info">(1.98 MB)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=37567" target="_blank" rel="noopener noreferrer">Maths Answer Key (Malayalam Medium) - 2019</a>
-                         <span class="file-info">(70.78 KB)</span>
-                    </li>
-                </ul>
-            </details>
-
-             <!-- Year 2018 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2018</h3></summary>
-                 <ul class="paper-list">
-                     <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=30169" target="_blank" rel="noopener noreferrer">Maths Question Paper (English Medium) - 2018</a>
-                         <span class="file-info">(1.2 MB)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=30184" target="_blank" rel="noopener noreferrer">Maths Answer Key (English Medium) - 2018</a>
-                         <span class="file-info">(1.19 MB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=30170" target="_blank" rel="noopener noreferrer">Maths Question Paper (Malayalam Medium) - 2018</a>
-                         <span class="file-info">(1.12 MB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=30185" target="_blank" rel="noopener noreferrer">Maths Answer Key (Malayalam Medium) - 2018</a>
-                         <span class="file-info">(65.97 KB)</span>
-                    </li>
-                </ul>
-            </details>
-
-            <!-- Year 2017 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2017</h3></summary>
-                 <ul class="paper-list">
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=22829" target="_blank" rel="noopener noreferrer">Maths Question Paper (English Medium) - 2017</a>
-                         <span class="file-info">(1.2 MB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-exclamation-triangle error-icon"></i>
-                        <span>Maths Answer Key (English Medium) - 2017 (Not Available)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=22828" target="_blank" rel="noopener noreferrer">Maths Question Paper (Malayalam Medium) - 2017</a>
-                         <span class="file-info">(1.23 MB)</span>
-                    </li>
-                     <li>
-                        <i class="fa-solid fa-exclamation-triangle error-icon"></i>
-                        <span>Maths Answer Key (Malayalam Medium) - 2017 (Not Available)</span>
-                    </li>
-                </ul>
-            </details>
-
-             <!-- Year 2016 -->
-            <details class="year-section">
-                <summary><h3><i class="fa-regular fa-calendar-days"></i> 2016</h3></summary>
-                <ul class="paper-list">
-                    <li>
-                        <i class="fa-solid fa-file-pdf pdf-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=22918" target="_blank" rel="noopener noreferrer">Maths Question Paper - 2016</a> <!-- Medium not specified in original link -->
-                         <span class="file-info">(444.34 KB)</span>
-                    </li>
-                    <li>
-                        <i class="fa-solid fa-key key-icon"></i>
-                        <a href="https://www.educationobserver.com/forum/attachment.php?aid=22919" target="_blank" rel="noopener noreferrer">Maths Answer Key - 2016</a> <!-- Medium not specified in original link -->
-                         <span class="file-info">(74.86 KB)</span>
-                    </li>
-                </ul>
-            </details>
-
+    <div class="container">
+        <nav class="breadcrumbs">
+            <a href="../index.html">Home</a> &gt;
+            <a href="../kerala-state.html">Kerala State Board</a> &gt;
+            <a href="kerala-state-class8.html">Class 8</a> &gt;
+            Mathematics
+        </nav>
+        <div class="back-btn-box">
+            <a href="kerala-state-class8.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 8 Subjects</a>
+            <div class="filter-pills">
+                <button class="filter-btn active" data-filter="all">All (141)</button>
+                <button class="filter-btn" data-filter="question_paper">Question Papers (83)</button>
+                <button class="filter-btn" data-filter="answer_key">Answer Keys (58)</button>
+            </div>
+        </div>
+        <div class="section-nav-pills">
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (52)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (49)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (40)</a>
+        </div>
+        <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="paperSearch" class="search-input" placeholder="Search Class 8 Mathematics papers by year, exam, or medium...">
+        </div>
+        
+        <section id="sec-first_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>First Term (Onam Exam)</h2>
+                </div>
+                <span class="badge-count">52 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="maths em question paper std 8 em- first term exam 2026 std 8 first term onam exam 2026- question papers and answer keys 2026 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS EM Question paper STD 8 EM- First term exam 2026</h3>
+                    <p class="card-thread">STD 8 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/11m_TuTTAlmrqcK-NFmK8DwW6iCWtAEfX/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths mm question paper std 8 em- first term exam 2026 std 8 first term onam exam 2026- question papers and answer keys 2026 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS MM Question paper STD 8 EM- First term exam 2026</h3>
+                    <p class="card-thread">STD 8 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/12wxkS0yjdBJgDuSv1xGL6tSFpbi6UZ-1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths answer key std 8 first term exam 2026 em by sarath sir std 8 first term onam exam 2026- question papers and answer keys 2026 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Maths Answer key STD 8 First Term exam 2026 EM by Sarath SIr</h3>
+                    <p class="card-thread">STD 8 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1JAwHhgp7qDuXUI5thar1iPq7Z-53njIv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths answer key std 8 first term exam 2026 mm by sarath sir std 8 first term onam exam 2026- question papers and answer keys 2026 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Maths Answer key STD 8 First Term exam 2026 MM by Sarath SIr</h3>
+                    <p class="card-thread">STD 8 First Term Onam exam 2026- Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1HhWVjKJOBY4mF0Yxpw6U0r0gx47A-LDA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th first term onam exam 2025 maths question paper em (1) kerala 8th std first term previous year question papers with answer keys- maths 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Question Paper EM (1)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/17MmxpqZo1j-Iva9pcX8WfObTQVOsJI3G/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th first term onam exam 2025 maths question paper em kerala class 8 first term onam exam 2025 question papers with answer keys 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Question Paper EM</h3>
+                    <p class="card-thread">Kerala Class 8 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1DNa-LcjDWqzPP-H4rOBCL3FMkV-H_rRD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std_viii_mathematics_em_latest_first_term_model_question_paper new model question papers by scert for std 8 first term exam 2025 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std_VIII_Mathematics_EM_Latest_First_Term_Model_question_paper</h3>
+                    <p class="card-thread">New Model question papers by SCERT for STD 8 First term exam 2025</p>
+                    <a href="https://drive.google.com/file/d/1-s-Eiy5V0Td5aHXc1OX106POKAp3DD-u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std_viii_maths_mm_latest_first_term_model_question_paper new model question papers by scert for std 8 first term exam 2025 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std_VIII_Maths_MM_Latest_First_Term_Model_question_paper</h3>
+                    <p class="card-thread">New Model question papers by SCERT for STD 8 First term exam 2025</p>
+                    <a href="https://drive.google.com/file/d/14juxjr0-kakVkXdMSI14kqDwQEI1tyqY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 maths answer key em kerala class 8 first term onam exam 2025 question papers with answer keys 2025 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Answer Key EM</h3>
+                    <p class="card-thread">Kerala Class 8 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1_EovJ8JyPuZZ2OuIwHR8R8yCRw7IsIa8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 maths answer key em kerala 8th std first term previous year question papers with answer keys- maths 2025 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Answer Key EM</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1rNeK7RUJRpsSdRmZFrBOOTglVw03DoY3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 maths answer key mm kerala class 8 first term onam exam 2025 question papers with answer keys 2025 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Answer Key MM</h3>
+                    <p class="card-thread">Kerala Class 8 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1Ljy1PxIa3e0TyhDu2oZpZwV98ojVA_Pg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 maths answer key mm kerala 8th std first term previous year question papers with answer keys- maths 2025 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Maths Answer Key MM</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1cLGt1MtAkfIUDLy0tZ9RTdWC_YS2CAyU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 first term exam 2023 maths question paper em kerala class 8 first term exam 2023-question papers and answer keys 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Maths question paper EM</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/13Loudsfmre1AKLXQe0_Lgns-kLd0JWN5/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 first term exam 2023 maths question paper em kerala 8th std first term previous year question papers with answer keys- maths 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Maths question paper EM</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1wVPBMjRqVsYOjRkpesXcAvOuYdgIHjKk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 first term exam 2023 maths question paper mm kerala class 8 first term exam 2023-question papers and answer keys 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Maths question paper MM</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ABj71FZm7hm2xqNkmNkzsPdsj_SHMHPq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 first term exam 2023 maths question paper mm kerala 8th std first term previous year question papers with answer keys- maths 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Maths question paper MM</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/18tRhg95lHUG1t2rqd_dTFftL6lDQvQ1d/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam maths answer key em by sarath sir kerala class 8 first term exam 2023-question papers and answer keys 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam Maths Answer key EM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1m9woQC_tlmZtEZkL1dfSMklxplNGsIhz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam maths answer key mm by sarath sir kerala class 8 first term exam 2023-question papers and answer keys 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam Maths Answer key MM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1q-rJwIhNQviYtUrvQHiDdymB9bqJi80j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam maths question paper 2022 (eng med) kerala 8th onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths Question Paper 2022 (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/1HI8aKp0CMFtgHsCyN7TpS4p4VKGHn1Ci/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam maths question paper 2022 (eng med) kerala 8th std first term previous year question papers with answer keys- maths 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths Question Paper 2022 (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/16CrR4Q4XIQfzI8HzPFGsrhfRq-xi8Kmg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam maths question paper 2022 (mal med) kerala 8th onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths Question Paper 2022 (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/1uA3WyG7BJCGsqhlzcA3i-qg0FOnjZG2P/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam maths question paper 2022 (mal med) kerala 8th std first term previous year question papers with answer keys- maths 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths Question Paper 2022 (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1GSm0o9CJWb2h8RAHpt9AkjK8YS2j1Crq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- maths (em) kerala 8th std first term previous year question papers with answer keys- maths 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- Maths (EM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/10Wnjz859H9cSdDmJbLCmTRMlhFx0QZSL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- maths (em) kerala onam first term exam 2019 solved question papers std 8 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- Maths (EM)</h3>
+                    <p class="card-thread">Kerala Onam First Term Exam 2019 Solved Question papers Std 8</p>
+                    <a href="https://drive.google.com/file/d/16ryjEwbdThNGCRETv-yRkqP0xOufsTxW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- maths (mm) kerala 8th std first term previous year question papers with answer keys- maths 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- Maths (MM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1zJhtPSE0KuLapLzfYqi90580a6dFqZxc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- maths (mm) kerala onam first term exam 2019 solved question papers std 8 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- Maths (MM)</h3>
+                    <p class="card-thread">Kerala Onam First Term Exam 2019 Solved Question papers Std 8</p>
+                    <a href="https://drive.google.com/file/d/1adgi9BQ2OYdTanaxL1guBYOSy-ndeL0j/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam maths (mm) answer key 2019 kerala 8th std first term previous year question papers with answer keys- maths 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths (MM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1nMaKlSE1XakWZ8flW4s8JLVzogQLUenB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam maths (mm) answer key 2019 kerala onam first term exam 2019 solved question papers std 8 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Maths (MM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala Onam First Term Exam 2019 Solved Question papers Std 8</p>
+                    <a href="https://drive.google.com/file/d/1IOoF-mhsovZ7brYOBp0Lfyb6UiO_1R-2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="onam exam 2018 std 8 question paper- maths- english medium std 8 onam exam question papers 2018 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Onam Exam 2018 STD 8 Question paper- Maths- English Medium</h3>
+                    <p class="card-thread">STD 8 Onam Exam Question papers 2018</p>
+                    <a href="https://drive.google.com/file/d/1saUCnOjJ0o3A8BMJcp7Fzbtk7xwuDZr8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="onam exam 2018 std 8 question paper- maths- malayalam medium std 8 onam exam question papers 2018 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Onam Exam 2018 STD 8 Question paper- Maths- Malayalam Medium</h3>
+                    <p class="card-thread">STD 8 Onam Exam Question papers 2018</p>
+                    <a href="https://drive.google.com/file/d/1-G1OYKVVcjhX5K3AtOL4hQwsLra7EVE2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term exam question paper 2017 maths english medium kerala 8th std first term previous year question papers with answer keys- maths 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Exam Question paper 2017 Maths English Medium</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1ko_sNFYWXG-RUsIMCVmnafVYNTHBNkQ1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term exam question paper 2017 maths english medium kerala class 8 onam first term exam 2017 question papers and answers 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Exam Question paper 2017 Maths English Medium</h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam 2017 Question papers and Answers</p>
+                    <a href="https://drive.google.com/file/d/1gbMdwc9gEyurxnc2kaon7uQzSkAT3xkx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term exam question paper 2017 maths malayalam medium kerala 8th std first term previous year question papers with answer keys- maths 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Exam Question paper 2017 Maths Malayalam Medium</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/12UlHPnGt0J4ZiMaLC6GuQkSo4p3nOf-k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term exam question paper 2017 maths malayalam medium kerala class 8 onam first term exam 2017 question papers and answers 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Exam Question paper 2017 Maths Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam 2017 Question papers and Answers</p>
+                    <a href="https://drive.google.com/file/d/1k4Vu2ihJatbeW7Qnsnk0ayOO-n8R05_b/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std viii onam exam 2017 answer key maths kerala 8th std first term previous year question papers with answer keys- maths 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD VIII Onam exam 2017 Answer key Maths</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/16p7OuGMX6CU3lsJUF7UXv_-Coxbnn1Jv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std viii onam exam 2017 answer key maths kerala class 8 onam first term exam 2017 question papers and answers 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD VIII Onam exam 2017 Answer key Maths</h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam 2017 Question papers and Answers</p>
+                    <a href="https://drive.google.com/file/d/1CVJE3H0mu_9-skAmcAzzKXg0XDUAlJJB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first mid term maths question paper 2016- malayalam medium kerala std 8 first term exam question papers 2016 2016 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Mid Term Maths Question Paper 2016- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Std 8 First term Exam Question Papers 2016</p>
+                    <a href="https://drive.google.com/file/d/19YsO2p3vkbN891trcl9SQkc0MNn-eyYH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 8 first mid term maths question paper 2016- english medium kerala std 8 first term exam question papers 2016 2016 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Std 8 First Mid Term Maths Question Paper 2016- English Medium</h3>
+                    <p class="card-thread">Kerala Std 8 First term Exam Question Papers 2016</p>
+                    <a href="https://drive.google.com/file/d/1CjvLLPbL-iB4VFqUTRgXCq5v6tWnFUcR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std viii mathematics question paper for first term onam exam 2015 kerala 8th std first term previous year question papers with answer keys- maths 2015 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std VIII Mathematics Question Paper for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1HVgE2v1psKEhQglcQrcFhPG5aF1yeuSm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std viii mathematics question paper for first term onam exam 2015 kerala std 8 first term onam exam solved question papers 2015 2015 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std VIII Mathematics Question Paper for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala Std 8 First term Onam Exam Solved Question Papers 2015</p>
+                    <a href="https://drive.google.com/file/d/1eKxP9RRDs9a-JVboUAIeUwwwMbbbk102/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 8 maths answer key for first term onam exam 2015 kerala 8th std first term previous year question papers with answer keys- maths 2015 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Std 8 Maths Answer Key for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1psYK8fdjB2EBo93ruP3gwxqUKZA3h8bW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 8 maths answer key for first term onam exam 2015 kerala std 8 first term onam exam solved question papers 2015 2015 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Std 8 Maths Answer Key for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala Std 8 First term Onam Exam Solved Question Papers 2015</p>
+                    <a href="https://drive.google.com/file/d/129EDlW1bHgFNwsWJI4Mht7-NToNaT8aV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first mid term maths model question paper- malayalam medium kerala std 8 first term exam model question papers 0 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Mid Term Maths Model Question Paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Std 8 First term Exam Model Question Papers</p>
+                    <a href="https://drive.google.com/file/d/1hTlT4u96CWDDjuubJZGFHNPrETf7zf2J/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 8 first mid term maths model question paper- english medium kerala std 8 first term exam model question papers 0 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Std 8 First Mid Term Maths Model Question Paper- English Medium</h3>
+                    <p class="card-thread">Kerala Std 8 First term Exam Model Question Papers</p>
+                    <a href="https://drive.google.com/file/d/1N2Fj9ielPUDNT-UyV_oGkRCGZGx5CCYH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="standard 8 first term onam exam model question paper- mathematics  kerala 8th std first term previous year question papers with answer keys- maths 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Model Question paper- Mathematics </h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1iqvsGHSPBdeZy_M6nXEznPmyP85taO7l/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="standard 8 first term onam exam model question paper- mathematics  kerala class 8 onam first term exam model question papers 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Model Question paper- Mathematics </h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam Model question papers</p>
+                    <a href="https://drive.google.com/file/d/1jIVmi_uW7He2Ze1IA6QYZV5ZYzP1C1VH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std_viii_mathematics_em_latest_first_term_model_question_paper kerala 8th std first term previous year question papers with answer keys- maths 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Std_VIII_Mathematics_EM_Latest_First_Term_Model_question_paper</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1hBsXwQtAsPn0sSoNM3VJ6UepUGI3bFBo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std_viii_maths_mm_latest_first_term_model_question_paper kerala 8th std first term previous year question papers with answer keys- maths 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Std_VIII_Maths_MM_Latest_First_Term_Model_question_paper</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1Ly42h5A9g9wU4RodPRoR6BV7qorBvlSq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam maths answer key em by sarath sir kerala 8th std first term previous year question papers with answer keys- maths 0 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam Maths Answer key EM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1_pUo44ul9cuFbCIVXwTdJiczbmBgDWD_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam maths answer key mm by sarath sir kerala 8th std first term previous year question papers with answer keys- maths 0 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam Maths Answer key MM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/1BVj45EmWyd0BfX11tHqstmKrqsTiACsJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="standard 8 first term onam exam answer key- maths 1 kerala class 8 onam first term exam model question papers 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Answer Key- Maths 1</h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam Model question papers</p>
+                    <a href="https://drive.google.com/file/d/1CRpy_8FTSQJJsmFp6dwAGq_2zAiw0XkH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="standard 8 first term onam exam answer key- maths kerala 8th std first term previous year question papers with answer keys- maths 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Answer Key- Maths</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- MATHS</p>
+                    <a href="https://drive.google.com/file/d/11xnFqiVRpSxAlRtggIKdGGM2ahFQlKmr/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
         </section>
-    </main>
-
+        <section id="sec-second_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Second Term (Christmas Exam)</h2>
+                </div>
+                <span class="badge-count">49 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="class 8 second term model question paper 1 -maths std 8 second term christmas exam 2025-model question papers for all subjects 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">class 8 second term model question paper 1 -MATHS</h3>
+                    <p class="card-thread">STD 8 Second Term Christmas exam 2025-Model question papers for all subjects</p>
+                    <a href="https://drive.google.com/file/d/1VMDQMkR-w4lWBz2TiOHJccevSBYUCqTf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 8 second term exam 2025 question paper- maths em std 8 second term christmas exam 2025 question papers (mm/em) 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2025 Question paper- Maths EM</h3>
+                    <p class="card-thread">STD 8 Second Term Christmas exam 2025 question papers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1-cFkP8aKtC3nXbC0Qp5G_SZNsGnwsMi6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 8 second term exam 2025 question paper- maths em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2025 Question paper- Maths EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1vfUek7V8t8eGwcpoaO0Q4zK0vo9iOnh8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 8 second term exam 2025 question paper- maths mm std 8 second term christmas exam 2025 question papers (mm/em) 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2025 Question paper- Maths MM</h3>
+                    <p class="card-thread">STD 8 Second Term Christmas exam 2025 question papers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1QWqo4aqCrCy_CgntQpUh5N1fAflGcIQD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 8 second term exam 2025 question paper- maths mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2025 Question paper- Maths MM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/11MZ4YMW7YmDfHGlwfCcHh0mmLkxffCgI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term model question paper 1 -maths- answer key std 8 second term christmas exam 2025-model question papers for all subjects 2025 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">class 8 second term model question paper 1 -MATHS- ANSWER KEY</h3>
+                    <p class="card-thread">STD 8 Second Term Christmas exam 2025-Model question papers for all subjects</p>
+                    <a href="https://drive.google.com/file/d/1ybtUuMnp1QRxNJyfosWA2T7aZJs8qJxa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term model question paper 2 -maths with answer key std 8 second term christmas exam 2025-model question papers for all subjects 2025 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">class 8 second term model question paper 2 -MATHS with answer key</h3>
+                    <p class="card-thread">STD 8 Second Term Christmas exam 2025-Model question papers for all subjects</p>
+                    <a href="https://drive.google.com/file/d/1htXG8HOi4L-8Rilvojg-zNkYPmaJlpat/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term exam 2023 maths em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023 MATHS EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1-_iwFsXkpVRL9OQY1LfeJNXoJAg335nX/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term exam 2023- maths em kerala class 8 second term exam 2023 question papers with answer keys 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023- MATHS Em</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/17wWKte-c1hsLdyMsrrUkngttbcgSs6y2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term exam 2023- maths mm kerala class 8 second term exam 2023 question papers with answer keys 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023- MATHS MM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1-AxmgLjIbWxRZQJE7a_1UuVIeXiFhdfm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 second term exam 2023 maths answer key class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023 MATHS Answer Key</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1nQiokhld5RgpTSoR4VxBz_iNQ392gePW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 second term exam 2023- maths answer key by sarath sir em kerala class 8 second term exam 2023 question papers with answer keys 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023- MATHS Answer Key by Sarath Sir EM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1ib0q36Iq_HoLzw9Z5yfl_Tlp2-BbKD2D/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 second term exam 2023- maths answer key by sarath sir mm kerala class 8 second term exam 2023 question papers with answer keys 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023- MATHS Answer Key by Sarath Sir MM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1-2w43yjyxwLyFhWHYOPM6nWPK7HhrBV9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std second term exam 2022 maths question paper em kerala class 8 second term exam 2022 question papers with answer keys 2022 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Second Term Exam 2022 Maths Question Paper EM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1DbSHedvurGaa1Iap5-PLi91rrETOPjxe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std second term exam 2022 maths question paper em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2022 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Second Term Exam 2022 Maths Question Paper EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1-OH9ITUJqyAiNaA7DmHbtgzezlSAdcY3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std second term exam 2022 maths question paper mm kerala class 8 second term exam 2022 question papers with answer keys 2022 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Second Term Exam 2022 Maths Question Paper MM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1SamiK2r1BLTyWa7bltBTUv1LHjPa4kaT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std second term exam 2022 maths question paper mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2022 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Second Term Exam 2022 Maths Question Paper MM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1xethHL8j0M8G1kHXpLCRAPdob25RuR-k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std second term exam 2022 maths answer key em kerala class 8 second term exam 2022 question papers with answer keys 2022 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th Std Second Term Exam 2022 Maths Answer key EM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/19Vq-xxwpQhWu4Sqef7BefrUMTIsct32R/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std second term exam 2022 maths answer key em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2022 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th Std Second Term Exam 2022 Maths Answer key EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1qUwgEBhsj_hp5tbhIEeBLHxWfcwHd07X/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std second term exam 2022 maths answer key mm kerala class 8 second term exam 2022 question papers with answer keys 2022 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th Std Second Term Exam 2022 Maths Answer key MM</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/12zTqJhIvZe4zXnAQiPVgSO5J7aBTy8XI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std second term exam 2022 maths answer key mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2022 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 8th Std Second Term Exam 2022 Maths Answer key MM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1BR6YNyTNVSaS56fruCGd6fEZio5WDcjM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 second term exam dec 2019 class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1Hw9BTDz7UtEgujV3lhysES_rSdJV3hiU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 second term exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1n3sIFXgO4sIzfbglyDJYMCkVWLljwhHt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 second term exam dec 2019 class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1Dst4X6cW0T7VSc-iy05XZDbA-JU0wBiQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 second term exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1gAbf2liSQ13Hi3gTgAXLU0K_ucbKe26Y/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths (em) answer key kerala class 8 second term exam dec 2019 class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Answer Key Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1C5Zp4F7haGXOnZuTIsqa-dgKjBzUoWjv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths (em) answer key kerala class 8 second term exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Answer Key Kerala Class 8 Second Term Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1nMQzYlkWmzDxGfVjc8JghJxnhIw_LmFB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths answer key (mm) kerala 8th std second term christmas exam dec 2019 class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS Answer Key (MM) Kerala 8th std Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1k-Cf2bKLOC40jBHJNClQb0MMfPVPuKa4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths answer key (mm) kerala 8th std second term christmas exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS Answer Key (MM) Kerala 8th std Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1b22cT_D0vVK76mp8_hUnG9k7Wg7QLtPR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="christmas exam 2018 class viii question paper- maths-em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Question Paper- MATHS-EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1jBdviWs5rHJvDdAXobiM2_oDOcxXh02P/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="christmas exam 2018 class viii question paper- maths-em kerala class 8 second term question paper with answers december 2018- all subjects 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Question Paper- MATHS-EM</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Question Paper with answers December 2018- All Subjects</p>
+                    <a href="https://drive.google.com/file/d/15OexOriT5lbW0-aTkTR4LEg1ejHrvj7v/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="christmas exam 2018 class viii question paper- maths-mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Question Paper- MATHS-MM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1LZuYuYmk8ikWrWwxvcLGNiCjvIIbgzec/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="christmas exam 2018 class viii question paper- maths-mm kerala class 8 second term question paper with answers december 2018- all subjects 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Question Paper- MATHS-MM</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Question Paper with answers December 2018- All Subjects</p>
+                    <a href="https://drive.google.com/file/d/1XPNt4bpHMU9XkHjJ7UU5gIjnHIJ1t9x6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="christmas exam 2018 class viii answer key - maths by baburaj sir class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2018 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Answer Key - MATHS by Baburaj Sir</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/10LYJ5KcD4LuASwuKyVeB_umSWm3VX2vf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="christmas exam 2018 class viii answer key - maths by baburaj sir kerala class 8 second term question paper with answers december 2018- all subjects 2018 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Answer Key - MATHS by Baburaj Sir</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Question Paper with answers December 2018- All Subjects</p>
+                    <a href="https://drive.google.com/file/d/1IQL2Z61chTiRZF2bsoBWlqSVpaJuzyKa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="2017 december second term exam question paper class 8- maths class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2017 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">2017 December Second Term Exam Question Paper Class 8- Maths</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1flJmElg23AMgtVem34O0TWtI4q9NLO8s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="2017 december second term exam question paper class 8- maths second term exam 2017 class 8 question papers and key 2017 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">2017 December Second Term Exam Question Paper Class 8- Maths</h3>
+                    <p class="card-thread">Second Term Exam 2017 Class 8 question papers and key</p>
+                    <a href="https://drive.google.com/file/d/1Dl0pkzmr21S2kIkwEeybi-bmyOTFHRxI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term exam 2017 answer key- maths class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Exam 2017 Answer key- Maths</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1aY6E6l1neN_31QK1x9vCaTYble-SucrV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term exam 2017 answer key- maths second term exam 2017 class 8 question papers and key 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Exam 2017 Answer key- Maths</h3>
+                    <p class="card-thread">Second Term Exam 2017 Class 8 question papers and key</p>
+                    <a href="https://drive.google.com/file/d/1x3LIq25csdsVbMXJOzZfjwGcdz2e-iP7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="second term exam 2017 std 8 maths answer key (by muraleedharan sir)  class 8 maths half yearly previous year exam question papers with answers (mm/ em) 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Second Term Exam 2017 STD 8 Maths Answer Key (by Muraleedharan Sir) </h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1IBfULGTtkjDROCjNSmz1ttTdmL-2iwsY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="second term exam 2017 std 8 maths answer key (by muraleedharan sir)  second term exam 2017 class 8 question papers and key 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Second Term Exam 2017 STD 8 Maths Answer Key (by Muraleedharan Sir) </h3>
+                    <p class="card-thread">Second Term Exam 2017 Class 8 question papers and key</p>
+                    <a href="https://drive.google.com/file/d/152Ps_dpFT782xcmsjM37twARJJJpLsYw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 second term previous year paper maths class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term PRevious year paper Maths</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1aYMqyDKpj_AckQQSKCQj9ICR6s04XOMx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 second term previous year paper maths kerala class 8 christmas exam previous year question papers and answers 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term PRevious year paper Maths</h3>
+                    <p class="card-thread">Kerala Class 8 Christmas Exam previous year question papers and answers</p>
+                    <a href="https://drive.google.com/file/d/1exQrTu7srSt9ffksEkxWd3trn0vu3UWR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term exam 202 maths mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 202 MATHS MM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/19r1zFtdkleD3Edoz5PjUr1OncyCSNNX-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term model question paper maths em class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Second Term Model Question paper Maths EM</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1CpfwjHCJhFC6m36jVlvmrim2LenfXmsl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 second term model question paper maths mm class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Second Term Model Question paper Maths mm</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1bzOPKD_Cr-VxLCpLltonEpcex0zbjdPG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term answer key maths class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Answer Key Maths</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1pRQOzVMg-Vq_xXd94bnTTz7EA7kqyFTj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term answer key maths kerala class 8 christmas exam previous year question papers and answers 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Answer Key Maths</h3>
+                    <p class="card-thread">Kerala Class 8 Christmas Exam previous year question papers and answers</p>
+                    <a href="https://drive.google.com/file/d/13C3OF2E9PRSKTNYapfZ_5ZguIGHfXEOe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 christmas exam model paper answer key maths class 8 maths half yearly previous year exam question papers with answers (mm/ em) 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Christmas Exam Model paper Answer key Maths</h3>
+                    <p class="card-thread">Class 8 Maths Half yearly previous year exam Question Papers with answers (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1XWLM58tgJp7xBvD3yR92Whslhcbmjfsn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-annual" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Annual / Final Exam</h2>
+                </div>
+                <span class="badge-count">40 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std annual exam 2024 maths question paper (eng med) kerala 8th std annual exam 2024 question papers with answer keys 2024 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Maths Question Paper (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1L-mx5WI-W3MSdYxv0kJPAW3L7aH0_W4W/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 8th std annual exam 2024 maths question paper (mal med) kerala 8th std annual exam 2024 question papers with answer keys 2024 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Maths Question Paper (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ilQ-GFMkCptMtZWXyzG_3p1hN3HKv8hD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std annual exam 2024 maths answer key (eng med) kerala 8th std annual exam 2024 question papers with answer keys 2024 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Maths Answer Key (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1V8GhBpTujGINGE7V0MPurFQp8FMxQzRH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std annual exam 2024 maths answer key (mal med) kerala 8th std annual exam 2024 question papers with answer keys 2024 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Maths Answer Key (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1KfR14RM6o5vqVNqE406ywxUTUKImxNQG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 annual exam march 2023 kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1_JFX68Q935ZNx6lZ8XldMygXBnlVo94i/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 annual exam march 2023 kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/10Lg_TlxqEGwY11IGgzoCbdVO0S9MXCkm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 annual exam march 2023 kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1uMZbMDx0X54w_1wAzHxFr28cXrtCGe4N/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 annual exam march 2023 kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/10sKB88xLcq-dD7n56b-hznq1XEAlchgc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key (mm) by sarath sir kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key (MM) by Sarath Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1bSG25MivzdwlU_0yAIwb_vHT3v8xYm1u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key (mm) by sarath sir kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key (MM) by Sarath Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1grg6LWbwRec0K-mgWuqebRVtVnT8ysVh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em by binoyi sir kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM by Binoyi Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1iEa83A-ZMc-P_b4-tw-YjiZF9fOEN50q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em by binoyi sir kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM by Binoyi Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1EufsA3QepzOjJTbxMw26WlozDvCDzjiM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em by sarath sir kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1Rw3KMAeN2k8cBTOvt2WyWhW1CFUi5yYz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em by sarath sir kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM by Sarath Sir</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1Br3UUU8D5KVlfg2Ajf1ENEzMsbndR8No/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1ukdNoAQTbwhk8LvUuLN0_u6jS7oaCvIN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2023 maths answer key em kerala class 8 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2023 MATHS Answer key EM</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1ddtlSjdiRMjBhVerutRkDg-9HKQGGdUj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 annual exam march 2019 kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1B-cdnt_rknCq3C5onYI5drWo-Hx9KDnS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (em) question paper kerala class 8 annual exam march 2019 kerala 8th std annual exam question papers march 2019 with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (EM) Question Paper Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 8th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/187vK5WbDNaO3T7bW8w53oHtuAcMv4YH9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 annual exam march 2019 kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1DzvmQOnH3_OTpSg9kcyoLxEjpuTBVJ0c/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="maths (mm) question paper kerala class 8 annual exam march 2019 kerala 8th std annual exam question papers march 2019 with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Question Paper Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 8th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ma8tNtnkYpAUaphXKYj9lJR777ubjkLN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths (mm) answer key kerala class 8 annual exam march 2019 kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1qFsaq1j8cKxTYLJ_pkaIdmDXrvo6c6vX/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="maths (mm) answer key kerala class 8 annual exam march 2019 kerala 8th std annual exam question papers march 2019 with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">MATHS (MM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 8th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1I8DFcgvDDWPNZ_rLgwwcB2KV_5RcGXrb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam question paper 2018 - maths (em) kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Question Paper 2018 - MATHS (EM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1-35xdtN6KYsAJanoARlPvXhfPJYDZI9H/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam question paper 2018 - maths (em) kerala class 8 annual exam question papers with answer keys march 2018 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Question Paper 2018 - MATHS (EM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/1fY3ukRFolcSPDRqad3O5Lges8PjsiOpU/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam question paper 2018 - maths (mm) kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Question Paper 2018 - MATHS (MM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1-RtrfbmSgo8fIzC-__VhsLbwatjud4Di/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam question paper 2018 - maths (mm) kerala class 8 annual exam question papers with answer keys march 2018 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Question Paper 2018 - MATHS (MM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/15FnIfc700fOtKLfYvGvUaYxEr1U5H278/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 march 2018 maths question paper- english medium kerala class viii annual exam march 2018 question papers and answer keys 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 March 2018 Maths question paper- English Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1MY3ixyr2iSB8Yd69nhmZZ3X_8MRcxXi6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 march 2018 maths question paper- malayalam medium kerala class viii annual exam march 2018 question papers and answer keys 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 March 2018 Maths question paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1J7qIRno2m3pMXL8vivFN-R76dH8tplj-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - maths (em) kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Maths (EM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/10-mAZKEKMiw9ZSKV7erfhjrGsQNEkkKv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - maths (em) kerala class 8 annual exam question papers with answer keys march 2018 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Maths (EM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/1kYY1zxPXA6v612uJ71gS6LstCVzY70Db/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - maths (mm) kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Maths (MM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1S_HntTnpuJrC7IMtPQmRqNBd28g3AXvb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - maths (mm) kerala class 8 annual exam question papers with answer keys march 2018 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Maths (MM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/1fKa7WafEat4wdjaiIWSMl8jEK2hqkyyf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam march 2017 maths question paper- english medium kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Maths Question Paper- English Medium</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1haMYjHu0-m1uzosRuwkQgmgTm1VJ80kS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam march 2017 maths question paper- english medium kerala class viii annual exam march 2017 question papers and answer keys 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Maths Question Paper- English Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2017 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1k3C2bj4WWPe4Apou7lsMnIC9-PT_Zk6F/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam march 2017 maths question paper- malayalam medium kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Maths Question Paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1NeYwHy9pKX4cqg5Ij8cpRdeyh7iy4-Gx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 annual exam march 2017 maths question paper- malayalam medium kerala class viii annual exam march 2017 question papers and answer keys 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Maths Question Paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2017 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1HROT5GGC6HzXEr2kFEa8iNXri-JLCtXs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class viii annual exam march 2016 maths question paper kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Maths question paper</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1ZEXzJVpwLdkdPl3NlfzO4KQurM2XYVBh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class viii annual exam march 2016 maths question paper_opt kerala class viii annual exam march 2016 question papers with answers 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Maths question paper_opt</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2016 question papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1oY8XiUV4rCIVG5xyJvO3Y9iOgiWx2kp-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class viii annual exam march 2016 maths answer key kerala class 8 annual exam maths question papers with answer keys (mm &amp; em) 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Maths answer key</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam MATHS Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1e_K2CLYjcTOFdvcFKdXweGpuoV3dSjEE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class viii annual exam march 2016 maths answer key kerala class viii annual exam march 2016 question papers with answers 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Maths answer key</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2016 question papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1XNPO8XWe0wJ2OUfDgxMZHj22kedngtAs/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
     <footer>
-        <p>© 2024 EduHome | <a href="#">Disclaimer</a> | <a href="#">About</a></p>
+        <p>&copy; 2026 EduHome | Kerala State Board Class 8 PYQs &amp; Answer Keys</p>
     </footer>
+    <script>
+        (function() {
+            const searchInput = document.getElementById('paperSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.paper-card');
+            const sections = document.querySelectorAll('.exam-section');
+            let activeType = 'all';
 
-    <!-- Optional: Script for enhancing accordion behavior if needed -->
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
+                cards.forEach(card => {
+                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesText = !q || card.dataset.search.includes(q);
+                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                });
+                sections.forEach(sec => {
+                    const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
+                    sec.style.display = visible > 0 ? '' : 'none';
+                });
+            }
 
+            searchInput.addEventListener('input', applyFilters);
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeType = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

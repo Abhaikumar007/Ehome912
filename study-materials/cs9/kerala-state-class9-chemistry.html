@@ -3,100 +3,1404 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kerala State Board - Class 9 Chemistry Papers</title>
-    <meta name="description" content="Find Kerala State Board Class 9 Chemistry Annual Exam Question Papers and Answer Keys by year.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <title>Chemistry - Class 9 Question Papers &amp; Keys | EduHome</title>
+    <meta name="description" content="Download Kerala State Board Class 9 Chemistry Previous Year Question Papers and Answer Keys on Google Drive.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="../styles.css">
-     <style> /* Basic styles for paper list - Move to styles.css if preferred */
-        .papers-container { margin-top: 20px; }
-        .year-section { background-color: #f9f9f9; border: 1px solid #ddd; border-radius: 8px; padding: 15px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .year-section h3 { margin-top: 0; margin-bottom: 15px; color: #0056b3; border-bottom: 2px solid #0056b3; padding-bottom: 5px; }
-        .paper-list { list-style: none; padding: 0; }
-        .paper-list li { margin-bottom: 10px; display: flex; align-items: center; background-color: #fff; padding: 10px; border-radius: 5px; border: 1px solid #eee;}
-        .paper-list li i { margin-right: 10px; }
-        .paper-list li i.fa-file-pdf { color: #dc3545; }
-        .paper-list li i.fa-key { color: #28a745; }
-        .paper-list li i.fa-circle-exclamation { color: #6c757d; }
-        .paper-link { text-decoration: none; color: #333; font-weight: 500; transition: color 0.3s ease; }
-        .paper-link:hover { color: #0056b3; }
-        .not-found { color: #6c757d; font-style: italic; }
-        .badge { margin-left: 10px; padding: 3px 8px; border-radius: 12px; font-size: 0.8em; font-weight: bold; color: white; }
-        .qp-badge { background-color: #dc3545; } .ak-badge { background-color: #28a745; } .missing-badge { background-color: #6c757d; }
-        .medium-label { font-size: 0.85em; color: #555; margin-left: 5px; }
+    <style>
+        :root {
+            --primary-blue: #005a87;
+            --secondary-blue: #0077cc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --btn-qp: #0284c7;
+            --btn-qp-hover: #0369a1;
+            --btn-key: #16a34a;
+            --btn-key-hover: #15803d;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: var(--text-dark); margin: 0; padding-bottom: 50px; line-height: 1.5; }
+        .subject-header { background: linear-gradient(135deg, #005a87 0%, #003b59 100%); color: #fff; padding: 2.2rem 1rem 1.8rem; text-align: center; margin-bottom: 20px; }
+        .subject-header h1 { margin: 8px 0 6px; font-size: 2.1rem; font-weight: 700; }
+        .subject-header p { margin: 0; font-size: 1rem; opacity: 0.92; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        .breadcrumbs { margin: -5px auto 15px; font-size: 0.9rem; color: var(--text-muted); }
+        .breadcrumbs a { color: var(--primary-blue); text-decoration: none; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+        .back-btn-box { margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #e2e8f0; color: #1e293b; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .back-btn:hover { background: #cbd5e1; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border-color); background: #fff; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .section-nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .section-nav-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-nav-pill:hover { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .search-box-wrapper { position: relative; margin-bottom: 28px; }
+        .search-input { width: 100%; padding: 13px 18px 13px 44px; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; }
+        .search-input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.15); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .exam-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+        .section-title-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #cbd5e1; margin-bottom: 18px; }
+        .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
+        .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
+        .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+        .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .badge-qp { background: #e0f2fe; color: #0369a1; }
+        .badge-key { background: #dcfce7; color: #15803d; }
+        .year-pill { background: #f1f5f9; color: #334155; }
+        .med-pill { background: #fef3c7; color: #92400e; }
+        .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
+        .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
+        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .btn-qp { background: var(--btn-qp); }
+        .btn-qp:hover { background: var(--btn-qp-hover); }
+        .btn-key { background: var(--btn-key); }
+        .btn-key:hover { background: var(--btn-key-hover); }
+        footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem; }
     </style>
 </head>
 <body>
-    <header class="subject-header science-header">
-        <h1><i class="fa-solid fa-flask-vial"></i> Kerala State Board - Class 9 Chemistry</h1>
-        <p>Annual Exam Papers & Answer Keys</p>
+    <header class="subject-header">
+        <i class="fa-solid fa-flask fa-2x"></i>
+        <h1>Class 9 - Chemistry</h1>
+        <p>Kerala State Board &bull; 67 Question Papers &bull; 36 Answer Keys</p>
     </header>
-     <nav class="breadcrumbs">
-         <a href="../index.html">Home</a> > <a href="../kerala-state.html">Kerala State Board</a> > <a href="kerala-state-class9.html">Class 9</a> > Chemistry
-     </nav>
-     <div class="back-link-container">
-         <a href="kerala-state-class9.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Class 9 Subjects</a>
-     </div>
-    <main>
-        <h2>Chemistry - Annual Exam Papers</h2>
-        <div class="papers-container">
-
-            <!-- Year 2024 -->
-            <section class="year-section">
-                <h3>Year 2024</h3>
-                <ul class="paper-list">
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=68325" target="_blank" rel="noopener noreferrer" class="paper-link">2024 Question Paper</a><span class="medium-label">(EM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><span class="not-found">Answer Key Not Found</span><span class="medium-label">(EM)</span><span class="badge missing-badge">AK</span></li>
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=68326" target="_blank" rel="noopener noreferrer" class="paper-link">2024 Question Paper</a><span class="medium-label">(MM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=68324" target="_blank" rel="noopener noreferrer" class="paper-link">2024 Answer Key</a><span class="medium-label">(MM)</span><span class="badge ak-badge">AK</span></li>
-                </ul>
-            </section>
-
-            <!-- Year 2023 -->
-            <section class="year-section">
-                <h3>Year 2023</h3>
-                <ul class="paper-list">
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=63418" target="_blank" rel="noopener noreferrer" class="paper-link">2023 Question Paper</a><span class="medium-label">(EM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><span class="not-found">Answer Key Not Found</span><span class="medium-label">(EM)</span><span class="badge missing-badge">AK</span></li>
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=63419" target="_blank" rel="noopener noreferrer" class="paper-link">2023 Question Paper</a><span class="medium-label">(MM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><span class="not-found">Answer Key Not Found</span><span class="medium-label">(MM)</span><span class="badge missing-badge">AK</span></li>
-                </ul>
-            </section>
-
-            <!-- Year 2018 -->
-             <section class="year-section">
-                 <h3>Year 2018</h3>
-                 <ul class="paper-list">
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=25249" target="_blank" rel="noopener noreferrer" class="paper-link">2018 Question Paper</a><span class="medium-label">(EM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><span class="not-found">Answer Key Not Found</span><span class="medium-label">(EM)</span><span class="badge missing-badge">AK</span></li>
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=25250" target="_blank" rel="noopener noreferrer" class="paper-link">2018 Question Paper</a><span class="medium-label">(MM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=25264" target="_blank" rel="noopener noreferrer" class="paper-link">2018 Answer Key</a><span class="medium-label">(MM)</span><span class="badge ak-badge">AK</span></li>
-                 </ul>
-             </section>
-
-             <!-- Year 2017 -->
-             <section class="year-section">
-                 <h3>Year 2017</h3>
-                   <ul class="paper-list">
-                     <li><i class="fa-solid fa-circle-exclamation fa-lg"></i><span class="not-found">Question Paper / Answer Key Not Found in Source Data.</span></li>
-                 </ul>
-             </section>
-
-             <!-- Year 2016 -->
-             <section class="year-section">
-                 <h3>Year 2016</h3>
-                 <ul class="paper-list">
-                     <li><i class="fa-solid fa-file-pdf fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=22944" target="_blank" rel="noopener noreferrer" class="paper-link">2016 Question Paper</a><span class="medium-label">(Likely EM)</span><span class="badge qp-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><a href="https://www.educationobserver.com/forum/attachment.php?aid=22945" target="_blank" rel="noopener noreferrer" class="paper-link">2016 Answer Key</a><span class="medium-label">(Likely EM)</span><span class="badge ak-badge">AK</span></li>
-                      <li><i class="fa-solid fa-file-pdf fa-lg"></i><span class="not-found">Question Paper Not Found</span><span class="medium-label">(MM)</span><span class="badge missing-badge">QP</span></li>
-                     <li><i class="fa-solid fa-key fa-lg"></i><span class="not-found">Answer Key Not Found</span><span class="medium-label">(MM)</span><span class="badge missing-badge">AK</span></li>
-                 </ul>
-             </section>
-
+    <div class="container">
+        <nav class="breadcrumbs">
+            <a href="../index.html">Home</a> &gt;
+            <a href="../kerala-state.html">Kerala State Board</a> &gt;
+            <a href="kerala-state-class9.html">Class 9</a> &gt;
+            Chemistry
+        </nav>
+        <div class="back-btn-box">
+            <a href="kerala-state-class9.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 9 Subjects</a>
+            <div class="filter-pills">
+                <button class="filter-btn active" data-filter="all">All (103)</button>
+                <button class="filter-btn" data-filter="question_paper">Question Papers (67)</button>
+                <button class="filter-btn" data-filter="answer_key">Answer Keys (36)</button>
+            </div>
         </div>
-    </main>
+        <div class="section-nav-pills">
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (27)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (45)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (31)</a>
+        </div>
+        <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="paperSearch" class="search-input" placeholder="Search Class 9 Chemistry papers by year, exam, or medium...">
+        </div>
+        
+        <section id="sec-first_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>First Term (Onam Exam)</h2>
+                </div>
+                <span class="badge-count">27 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="chemistry em question paper-kerala std 9 first term exam 2026 kerala class 9 first term onam exam 2026 – question papers &amp; answer keys 2026 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY EM Question paper-Kerala STD 9 First term exam 2026</h3>
+                    <p class="card-thread">Kerala Class 9 First term Onam exam 2026 – Question Papers &amp; Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/19EpsyvIyWL1ungs7oet3kn4wi3oryx6k/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry mm question paper-kerala std 9 first term exam 2026 kerala class 9 first term onam exam 2026 – question papers &amp; answer keys 2026 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY MM Question paper-Kerala STD 9 First term exam 2026</h3>
+                    <p class="card-thread">Kerala Class 9 First term Onam exam 2026 – Question Papers &amp; Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1tOUDdAyZrvihJvq0h3qWDdOF9PmiCJYd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry  answer key - kerala class 9 first term examination 2026  kerala class 9 first term onam exam 2026 – question papers &amp; answer keys 2026 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2026</span>
+                        
+                    </div>
+                    <h3 class="card-title">Chemistry  Answer Key - Kerala Class 9 First Term Examination 2026 </h3>
+                    <p class="card-thread">Kerala Class 9 First term Onam exam 2026 – Question Papers &amp; Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1mCzpxX7W8cZXlRM0fwDl7mMtjYVyr-fi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th first term onam exam 2025 chemistry question paper em kerala class 9 first term onam exam 2025 question papers with answer keys 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th First Term Onam Exam 2025 Chemistry Question Paper EM</h3>
+                    <p class="card-thread">Kerala Class 9 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1z9YSvhVrKr5sy-sE8pwd6IayoQ2YZfo-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th first term onam exam 2025 chemistry question paper mm kerala class 9 first term onam exam 2025 question papers with answer keys 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th First Term Onam Exam 2025 Chemistry Question Paper MM</h3>
+                    <p class="card-thread">Kerala Class 9 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1zOiLBTHRdgn-isZGJtdQ8MRg6-c_6SxJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam latest model paper by scert- chemistry em latest scert model question papers for std 9 first term exam 2025 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First term exam latest model paper by SCERT- Chemistry EM</h3>
+                    <p class="card-thread">Latest SCERT Model question papers for STD 9 First term exam 2025</p>
+                    <a href="https://drive.google.com/file/d/1wJ7HsAEd-OI8JZVE0pJ-jymmcwrQkzV3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam latest model paper by scert- chemistry mm latest scert model question papers for std 9 first term exam 2025 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First term exam latest model paper by SCERT- Chemistry MM</h3>
+                    <p class="card-thread">Latest SCERT Model question papers for STD 9 First term exam 2025</p>
+                    <a href="https://drive.google.com/file/d/1ZpVyhtHPi3BtCDp6tSuY68J9TFOE1ujk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam 2024- chemistry question paper em kerala std 9 first term exam 2024- question papers and answer keys. 2024 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First Term exam 2024- Chemistry Question paper EM</h3>
+                    <p class="card-thread">Kerala STD 9 First term exam 2024- Question papers and answer keys.</p>
+                    <a href="https://drive.google.com/file/d/1dFIN5YX7PFNRt1_hgaP943I2LgPZb2JA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam 2024- chemistry question paper mm kerala std 9 first term exam 2024- question papers and answer keys. 2024 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First Term exam 2024- Chemistry Question paper MM</h3>
+                    <p class="card-thread">Kerala STD 9 First term exam 2024- Question papers and answer keys.</p>
+                    <a href="https://drive.google.com/file/d/1yRxEDIkKR1UAguJ3xPAfIvprtzsJ6EGn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term exam 2023 chemistry question paper em  std 9 first term exam 2023- question papers and answer keys 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala class 9 First Term exam 2023 CHEMISTRY Question paper EM </h3>
+                    <p class="card-thread">STD 9 First Term exam 2023- Question papers and Answer keys</p>
+                    <a href="https://drive.google.com/file/d/17_uV4aDr50u0mYKonkJIBqGfm8PUQfIB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam chemistry question paper mm 2023 std 9 first term exam 2023- question papers and answer keys 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Chemistry Question Paper MM 2023</h3>
+                    <p class="card-thread">STD 9 First Term exam 2023- Question papers and Answer keys</p>
+                    <a href="https://drive.google.com/file/d/1woB_nOwf1XLYcyIrfmR5ITzex81Th1pV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 first term onam exam 2023 chemistry answer key mm by ravi sir std 9 first term exam 2023- question papers and answer keys 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam 2023 Chemistry Answer Key MM by Ravi Sir</h3>
+                    <p class="card-thread">STD 9 First Term exam 2023- Question papers and Answer keys</p>
+                    <a href="https://drive.google.com/file/d/1KWcCPobHsO3s72fbUp2o3hIUpDXsH8JR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam chemistry question paper 2022 (eng med) kerala 9th std onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Chemistry Question Paper 2022 (Eng Med)</h3>
+                    <p class="card-thread">Kerala 9th std Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/1iA4J5qZP0p3b0alnsO5tNZ9Lv4pbKIiv/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam chemistry question paper 2022 (mal med) kerala 9th std onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Chemistry Question Paper 2022 (Mal Med)</h3>
+                    <p class="card-thread">Kerala 9th std Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/15HqRmQWn7RDT80J4xipPwz9s-junD2Fd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam question paper 2019- chemistry (em) kerala class 9 onam first term exam 2019 question papers with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Question Paper 2019- Chemistry (EM)</h3>
+                    <p class="card-thread">Kerala Class 9 Onam First Term Exam 2019 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1-_KWtAF05vPYGAdZlavrZpkaPi3MYqhZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 first term onam exam question paper 2019- chemistry (mm) kerala class 9 onam first term exam 2019 question papers with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Question Paper 2019- Chemistry (MM)</h3>
+                    <p class="card-thread">Kerala Class 9 Onam First Term Exam 2019 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1CJHxxmE9JzSVmKQ4NRqYfp3Fsh9d39lQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 first term onam exam chemistry (mm) answer key 2019 kerala class 9 onam first term exam 2019 question papers with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 First Term Onam Exam Chemistry (MM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala Class 9 Onam First Term Exam 2019 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1k464AUYiFMr0lMVWGApNsCilkKwMEcB1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry english medium question paper- first term exam 2018 std ix class ix first term exam question papers 2018 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY English Medium Question Paper- First Term Exam 2018 STD IX</h3>
+                    <p class="card-thread">Class IX First Term Exam Question Papers 2018</p>
+                    <a href="https://drive.google.com/file/d/1h8qVMvhK8W_1974MnhKL2u7GL8bQO6jW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry malayalam medium question paper- first term exam 2018 std ix class ix first term exam question papers 2018 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Malayalam Medium Question Paper- First Term Exam 2018 STD IX</h3>
+                    <p class="card-thread">Class IX First Term Exam Question Papers 2018</p>
+                    <a href="https://drive.google.com/file/d/1rtH5Mg6y8T_wF1b_0Nl5IN10hw5E3q6C/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam  2018 question paper chemistry- english medium std 9 first term exam 2018 question papers and keys 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First Term Exam  2018 Question Paper Chemistry- English Medium</h3>
+                    <p class="card-thread">STD 9 First Term Exam 2018 Question papers and Keys</p>
+                    <a href="https://drive.google.com/file/d/1GDHGJB9IAv5G9voRi7nMFjTfKkfyMooe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 first term exam  2018 question paper chemistry- malayalam medium std 9 first term exam 2018 question papers and keys 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 First Term Exam  2018 Question Paper Chemistry- Malayalam Medium</h3>
+                    <p class="card-thread">STD 9 First Term Exam 2018 Question papers and Keys</p>
+                    <a href="https://drive.google.com/file/d/1KP_ZJ4dszu575T_WxxKLCw1z8skkjHGC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 9 first term exam 2018 chemistry answer key std 9 first term exam 2018 question papers and keys 2018 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 9 First Term Exam 2018 CHEMISTRY Answer Key</h3>
+                    <p class="card-thread">STD 9 First Term Exam 2018 Question papers and Keys</p>
+                    <a href="https://drive.google.com/file/d/1B0COVlky0dxI0-xfkvV4CWBUW0pmeQoM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="first term exam 2017 chemistry answer key class ix first term exam kerala 2017 solved question papers std ix 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">First Term exam 2017 Chemistry Answer Key Class IX</h3>
+                    <p class="card-thread">First Term Exam Kerala 2017 Solved question papers Std IX</p>
+                    <a href="https://drive.google.com/file/d/1z37U0xz1T_50TTk_84O1APmSZvj4MCdP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 chemistry first term onam exam question paper 2015 kerala std 9 first term exam question papers 2015 with answers 2015 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Chemistry First Term Onam Exam Question Paper 2015</h3>
+                    <p class="card-thread">Kerala Std 9 First term Exam Question Papers 2015 with answers</p>
+                    <a href="https://drive.google.com/file/d/14o-9sgUHSGZtGAEmyhYZcKojOksFUC-3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 chemistry first term onam exam answer key 2015 kerala std 9 first term exam question papers 2015 with answers 2015 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Chemistry First Term Onam Exam Answer Key 2015</h3>
+                    <p class="card-thread">Kerala Std 9 First term Exam Question Papers 2015 with answers</p>
+                    <a href="https://drive.google.com/file/d/1KzEmj_CewrLKzoSfgePVhhDqJ-R-x1uw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="onam first term examination 9th std model question paper chemistry_opt kerala ix std model question papers for first term exam 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Onam First Term Examination 9th Std Model Question paper Chemistry_opt</h3>
+                    <p class="card-thread">Kerala IX Std Model Question papers for First Term Exam</p>
+                    <a href="https://drive.google.com/file/d/1Hs0GdrsltY0m823dE0GwV8nKuBJf34N4/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="onam first term examination 9th std answer key chemistry kerala ix std model question papers for first term exam 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Onam First Term Examination 9th Std Answer key Chemistry</h3>
+                    <p class="card-thread">Kerala IX Std Model Question papers for First Term Exam</p>
+                    <a href="https://drive.google.com/file/d/1nJJAewU0nkmoV1sSOOVQTF_9V2SXXmqR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-second_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Second Term (Christmas Exam)</h2>
+                </div>
+                <span class="badge-count">45 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2025 question paper-chemistry em std 9 second term exam 2025- model question papers and answer keys 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second term exam 2025 Question paper-Chemistry EM</h3>
+                    <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ypKvgO-Nf8TUGWjhWsNEpnivEK1tY801/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2025 question paper-chemistry std 9 second term exam 2025- model question papers and answer keys 2025 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 9 Second term exam 2025 Question paper-chemistry</h3>
+                    <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1RJ_rPwUooe8X2Qn8ZifvXErstc6YbA4f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 9 second term exam 2025- chemistry answer key em std 9 second term exam 2025- model question papers and answer keys 2025 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2025- Chemistry Answer key EM</h3>
+                    <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1D318xT3JvIB7N97ojQj5qkSBrK8nPRSY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 9 second term exam 2025- chemistry answer key mm by ravi sir std 9 second term exam 2025- model question papers and answer keys 2025 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2025- Chemistry Answer key MM by Ravi Sir</h3>
+                    <p class="card-thread">STD 9 Second term exam 2025- Model question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ccEgeXiLwHXS0n6OiKm1BKwSMT1QHZIa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 9 second term exam 2024 chemistry answer key mm by ravi sir std 9 second term exam 2024 question papers and answer keys 2024 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term exam 2024 Chemistry Answer key MM by Ravi sir</h3>
+                    <p class="card-thread">STD 9 Second Term exam 2024 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1jXl8TkHkW6PpGiaDmtYSlUjoRF69O_Tm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 second term exam 2023 - chemistry mm question paper kerala class 9 second term exam 2023 question papers with answer keys 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 - CHEMISTRY MM question paper</h3>
+                    <p class="card-thread">Kerala class 9 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1gYrldGYo3HFiHplFbXMcGsEU0ds0m3ou/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 second term exam 2023 chemistry mm question paper class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 CHEMISTRY MM question paper</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/160Nu_HBSxjUSO8afhlwWVcEFHNwGUNg2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 second term exam 2023 chemsitry em question paper class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 CHEMSITRY EM question paper</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1AWTw1r3Vk3bU-MtzozcuCMflCU4cb0ZG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 second term exam 2023  chemistry answer key class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023  Chemistry Answer key</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1ZYIxoUKRdgvIF4yB8QHiUoUZJaIt0ixw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 second term exam 2023 - chemistry answer key by ravi sir kerala class 9 second term exam 2023 question papers with answer keys 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Second Term Exam 2023 - Chemistry Answer key by Ravi sir</h3>
+                    <p class="card-thread">Kerala class 9 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1zuwwgvsNXw154reUzd7QYeR5u4bBjwCC/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 chemistry question paper em kerala class 9 second term exam 2022 question papers with answer keys 2022 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 CHEMISTRY Question Paper EM</h3>
+                    <p class="card-thread">Kerala class 9 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1EP-aoVMCBWjNdjkd_6DNRavdqBfQgI0z/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 chemistry question paper em class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2022 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 CHEMISTRY Question Paper EM</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1S0TCiUiE76P83kxUmu7GwBT5ZRie3hht/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 chemistry question paper mm kerala class 9 second term exam 2022 question papers with answer keys 2022 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 CHEMISTRY Question Paper MM</h3>
+                    <p class="card-thread">Kerala class 9 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1pTlfsVhX1piQzDXFcudCkFYIBA2qFcWB/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std second term exam 2022 chemistry question paper mm class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2022 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 CHEMISTRY Question Paper MM</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1P2CUq6Q2jgBqST51x7fYYvMiAwfV_hHt/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std second term exam 2022 chemistry answer key em kerala class 9 second term exam 2022 question papers with answer keys 2022 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 Chemistry Answer key EM</h3>
+                    <p class="card-thread">Kerala class 9 Second Term Exam 2022 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1OtDkcwMQOHrI4nQ9zlS3YKJso0f43BmO/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std second term exam 2022 chemistry answer key em class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2022 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th Std Second Term Exam 2022 Chemistry Answer key EM</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1B_0xhUn91OW-7Aqde9HTjbm981POIRSI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala class 9 second term christmas exam dec 2019 class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1AymBnP-P5UuH5kYmK1VbzbBkSVHjbf0T/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala class 9 second term christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/15AxX_jeD5LAkM3sZS9xZ0xqVIg7K6Rgo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala class 9 second term christmas exam dec 2019 class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1j3GzEn3anWyApdP2yC81srcoEPRnZe2S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala class 9 second term christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/17CiE5FOS9cpGldiPxTULv3ypj_wOkoJo/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (em) class 9 second term christmas exam dec 2019 class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (EM) Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1qFELjbJ_oKT1wK4e4MDvFvDg3wrmHAIi/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (em) class 9 second term christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (EM) Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1JMk2uj5hO1TNy7EGOeBYqJW4-rAkpnAc/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (mm) class 9 second term christmas exam dec 2019 class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (MM) Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1RH9CWvtB_gQrHUFw22Y_mHQL13bjOZFh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (mm) class 9 second term christmas exam dec 2019 kerala 9th std second term christmas exam question papers dec 2019 with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (MM) Class 9 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1WUnfxLwFODmSzQi6ihtjdr2_-BFOsJxH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 second term question paper december 2018 chemistry (em) kerala class 9 christmas exam question papers with answers 2018 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Second Term Question Paper December 2018 CHEMISTRY (EM)</h3>
+                    <p class="card-thread">Kerala Class 9 Christmas Exam Question papers with answers 2018</p>
+                    <a href="https://drive.google.com/file/d/1MnZENXelvC2LmBR36-mOJYtArMAvQgVR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 second term question paper december 2018 chemistry (em) class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Second Term Question Paper December 2018 CHEMISTRY (EM)</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1yeRn9LCL1DxWtRP3E76gNSv5s2ZGHyEf/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class ix christmas exam question paper december 2018 chemistry (mm) kerala class 9 christmas exam question papers with answers 2018 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class IX Christmas Exam Question Paper December 2018 CHEMISTRY (MM)</h3>
+                    <p class="card-thread">Kerala Class 9 Christmas Exam Question papers with answers 2018</p>
+                    <a href="https://drive.google.com/file/d/1k7lji4uLS_AbvIiXUon-vTLm_OVDoIoS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class ix christmas exam question paper december 2018 chemistry (mm) class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class IX Christmas Exam Question Paper December 2018 CHEMISTRY (MM)</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1DvictD3fttt_Kwfhbn7yjwgELP9eDmaR/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2018- question paper chemistry english medium class 9 christmas exam question papers and keys 2017 december 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2018- Question Paper Chemistry English Medium</h3>
+                    <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
+                    <a href="https://drive.google.com/file/d/1c6geZ3Rc3eyGGP3fpBtGgdEoA7Q14rtn/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2018- question paper chemistry malayalam medium class 9 christmas exam question papers and keys 2017 december 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2018- Question Paper Chemistry Malayalam Medium</h3>
+                    <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
+                    <a href="https://drive.google.com/file/d/1GhCuQRFzmRXNTEoSPOwU1tMnEsKxTSMT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 secdond term chemistry (em) answer key december 2018 by unmesh b, ghss, kilimanoor kerala class 9 christmas exam question papers with answers 2018 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Secdond Term Chemistry (EM) Answer Key December 2018 by Unmesh B, GHSS, Kilimanoor</h3>
+                    <p class="card-thread">Kerala Class 9 Christmas Exam Question papers with answers 2018</p>
+                    <a href="https://drive.google.com/file/d/1ENnL1VQEj6gjtPSkQIwn4i97xc6wdn0d/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 secdond term chemistry (em) answer key december 2018 by unmesh b, ghss, kilimanoor class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Secdond Term Chemistry (EM) Answer Key December 2018 by Unmesh B, GHSS, Kilimanoor</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1DdbHi9qSV0Z6RBMkIaZObic0n_muxd4Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 second term chemistry (mm) answer key december 2018 by unmesh b, ghss, kilimanoor kerala class 9 christmas exam question papers with answers 2018 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Second Term Chemistry (MM) Answer Key December 2018 by Unmesh B, GHSS, Kilimanoor</h3>
+                    <p class="card-thread">Kerala Class 9 Christmas Exam Question papers with answers 2018</p>
+                    <a href="https://drive.google.com/file/d/1eHMryYmbCphyoNgy9bjkoLt6HcLmaiuh/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 second term chemistry (mm) answer key december 2018 by unmesh b, ghss, kilimanoor class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Second Term Chemistry (MM) Answer Key December 2018 by Unmesh B, GHSS, Kilimanoor</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1fNreWqbrmjbp6GmstqGcgNNtcJJfHUQI/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2017- question paper chemistry english medium class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2017- Question Paper Chemistry English Medium</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1lTJpCNHi24s-RRUz91CExXBoFIVej9XW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std 9 second term exam 2017- question paper chemistry malayalam medium class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">STD 9 Second Term Exam 2017- Question Paper Chemistry Malayalam Medium</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1wsNBQkDqPFzJ5VMAbr3QvJgDLHLjGhEA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii chemistry answer key 2017 english medium class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2017 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 9 Term II Chemistry Answer key 2017 English Medium</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/16kUC26oX7s6Q33Tf5CG5tJmzFJ4dxdGx/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii chemistry answer key 2017 english medium class 9 christmas exam question papers and keys 2017 december 2017 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 9 Term II Chemistry Answer key 2017 English Medium</h3>
+                    <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
+                    <a href="https://drive.google.com/file/d/1KOFMgIfE_4GxLctOl7F_mvv7fthkSUzG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii chemistry answer key 2017 malayalam medium class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 2017 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 9 Term II Chemistry Answer key 2017 Malayalam Medium</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1VvMnlIE93WATIdQzR-iC4pKwu8nbcTuG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 9 term ii chemistry answer key 2017 malayalam medium class 9 christmas exam question papers and keys 2017 december 2017 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 9 Term II Chemistry Answer key 2017 Malayalam Medium</h3>
+                    <p class="card-thread">Class 9 Christmas Exam Question papers and Keys 2017 December</p>
+                    <a href="https://drive.google.com/file/d/1f8T6z2LhwfF5PApxB4PaJ78PLPVReWgw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 9 christmas exam model paper chemistry - english medium set 1 kerala std 9 christmas exam model papers- english medium 0 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 9 Christmas Exam Model Paper Chemistry - English Medium Set 1</h3>
+                    <p class="card-thread">Kerala STD 9 Christmas Exam Model papers- English Medium</p>
+                    <a href="https://drive.google.com/file/d/1LWNXltINx7ug_v8nDWH7SVe0A_IpJIX3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 9 christmas exam model paper chemistry set 1 2 sets of model papers for class ix christmas exam 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 9 Christmas Exam Model Paper Chemistry Set 1</h3>
+                    <p class="card-thread">2 sets of Model papers for Class IX Christmas exam</p>
+                    <a href="https://drive.google.com/file/d/1PMT53UehGT-LJXBAfQxfHlpk7NiOFSF0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std9_second_term 2025_qp_chemistry_em class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">STD9_Second_term 2025_QP_Chemistry_EM</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/18e6rYAXOkKoKOGCIv1zIrJe6GwydKzvP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="std9_second_term 2025_qp_chemistry_mm class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">STD9_Second_term 2025_QP_Chemistry_MM</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/16oTxF-c6NhM4Z4Jj4cNA8RAJR45jAKUd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std9_second_term 2025_answerkey_chemistry_mm_ravi class 9 chemistry half yearly previuos year exam question papers with answers (em/mm) 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">STD9_Second_term 2025_Answerkey_Chemistry_MM_Ravi</h3>
+                    <p class="card-thread">Class 9 Chemistry Half yearly previuos year exam Question Papers with answers (EM/MM)</p>
+                    <a href="https://drive.google.com/file/d/1Tg5HmIQOF1yY75fgTwzo4Dp8v7e6zcWT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-annual" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Annual / Final Exam</h2>
+                </div>
+                <span class="badge-count">31 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam question paper 2025 chemistry (em) kerala std 9 annual exam 2025 question papers and answer keys 2025 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th std Annual Exam Question Paper 2025 Chemistry (EM)</h3>
+                    <p class="card-thread">Kerala STD 9 Annual exam 2025 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1AYnZ6g--SplJsCrtkmZ4gmk8IwdUbat9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam question paper 2025 chemistry (mm) kerala std 9 annual exam 2025 question papers and answer keys 2025 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala 9th std Annual Exam Question Paper 2025 Chemistry (MM)</h3>
+                    <p class="card-thread">Kerala STD 9 Annual exam 2025 Question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1LfyKgHtgNNlhFFbW5RIvdVwJZoXhEWTL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam 2024 chemistry question paper (eng med) kerala 9th std annual exam 2024 question papers with answer keys 2024 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 9th std Annual Exam 2024 Chemistry Question Paper (Eng Med)</h3>
+                    <p class="card-thread">Kerala 9th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/182v1z_rIDaRxBAffk16fQyLIq9D_oH9w/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala 9th std annual exam 2024 chemistry question paper (mal med) kerala 9th std annual exam 2024 question papers with answer keys 2024 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 9th std Annual Exam 2024 Chemistry Question Paper (Mal Med)</h3>
+                    <p class="card-thread">Kerala 9th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1meJpZ1-p1Ax3Ca7qZ2ROQt62ZGZuz-J0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 9th std annual exam 2024 chemistry answer key mal med kerala 9th std annual exam 2024 question papers with answer keys 2024 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 9th std Annual Exam 2024 Chemistry Answer Key Mal Med</h3>
+                    <p class="card-thread">Kerala 9th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1SPmy1lxlBKUY9INDssxQJAVs6-QxGUY0/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala Class 9 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1T-syO_9dXpUiwhTBvsputKFsIW7AOwA3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2023 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala Class 9 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1y78CqwrMtVNMuD1er1RDzTny_gVF7O9W/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam 2023 question papers with answer keys (mm &amp; em) 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala Class 9 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam 2023 Question papers with Answer Keys (MM &amp; EM)</p>
+                    <a href="https://drive.google.com/file/d/1BOXj6RbSUmY179DMX9zp9F5eqHQ_xlYP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala class 9 annual exam march 2023 kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2023 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala Class 9 Annual Exam March 2023</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1RNZAIydMR7raHb7tm8_gr8uvdgchzYb2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - chemistry (eng med) kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - CHEMISTRY (Eng Med)</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1dWeym6BjXqN-Pun279APgKTN3bR7jEnO/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - chemistry (eng med) kerala 9th std annual exam question papers march 2022 with answer keys 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - CHEMISTRY (Eng Med)</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2022 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/18xc_pf13hu2kvBlJSzIcV0sCii3zaOh6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - chemistry (mal med) kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - CHEMISTRY (Mal Med)</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1hpinrQagcgtGfwYrNCSrnu-dNqMtqYRJ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 annual exam 2022 question paper - chemistry (mal med) kerala 9th std annual exam question papers march 2022 with answer keys 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Question Paper - CHEMISTRY (Mal Med)</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2022 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1uFHCA6RkQGWx0gw5jdrJzHpAoAc1Bt0X/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam 2022 answer key - chemistry (mal med) by ravi sir kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2022 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Answer Key - Chemistry (Mal Med) by Ravi Sir</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1664edbHvTCBkU_nKqAhjrUM0qLvPmpKm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 annual exam 2022 answer key - chemistry (mal med) by ravi sir kerala 9th std annual exam question papers march 2022 with answer keys 2022 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 Annual Exam 2022 Answer Key - Chemistry (Mal Med) by Ravi Sir</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2022 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1xBLhAL-Me3xF4Ru_4_7jRIX6fHtwPYjQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (em) kerala class 9 annual exam march 2020 kerala 9th std annual exam question papers march 2020 with answer keys 2020 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2020</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (EM) Kerala Class 9 Annual Exam March 2020</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2020 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1cZNDNmPtlo_sbpX74j5t6sLv5kQeGFj2/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="chemistry answer key (mm) kerala class 9 annual exam march 2020 kerala 9th std annual exam question papers march 2020 with answer keys 2020 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2020</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY Answer Key (MM) Kerala Class 9 Annual Exam March 2020</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2020 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1Rh7IsxvzBKvEPkmf3N7WsbsvPU0raXOT/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala 9th std annual exam march 2019 kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala 9th std Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1f3QfUCJajdGNTa9MRGuc4kVzFJ4fAXKp/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (em) question paper kerala 9th std annual exam march 2019 kerala 9th std annual exam question papers march 2019 with answer keys 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (EM) Question Paper Kerala 9th std Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ciay-HStZ1sBk-Qv_X_0sdNfX_DtsGwD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala 9th std annual exam march 2019 kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala 9th std Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/18BFh3xvSCDWdecTBAyUDdK08baMxikba/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="chemistry (mm) question paper kerala 9th std annual exam march 2019 kerala 9th std annual exam question papers march 2019 with answer keys 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">CHEMISTRY (MM) Question Paper Kerala 9th std Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 9th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1zmsPb_YJffRQnk53LmPgRKSU4j0BS6Ir/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 chemistry question paper- english medium kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry question paper- English Medium</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1TyUxBASyRydh-1NjEhVZgXRsWDzI2csq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 chemistry question paper- english medium kerala class ix annual exam march 2018 question papers and answer keys 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry question paper- English Medium</h3>
+                    <p class="card-thread">Kerala Class IX Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1s7RfNYwtbPUVk6vH60U5q-AOPNoj9V6u/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 chemistry question paper- malayalam medium kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry question paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1iMA_xL5EXoUbgKzfnPijR2IGM5ipSHNw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 9 march 2018 chemistry question paper- malayalam medium kerala class ix annual exam march 2018 question papers and answer keys 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry question paper- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class IX Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/11mNRjv0st4H3C_26fWBmw3WZlh0_Uq5M/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 march 2018 chemistry answer key- malayalam medium kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry Answer Key- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1TB-gj1yqvmXj7wkHDhOubo075wiDwvjq/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 9 march 2018 chemistry answer key- malayalam medium kerala class ix annual exam march 2018 question papers and answer keys 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 9 March 2018 Chemistry Answer Key- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class IX Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/14mIj1sRqN4lSFMGGL59A2HgKZwvLab-9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 annual exam march 2016 question paper- chemistry kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Question Paper- Chemistry</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1BM-JMtIi4MD4ZEUYmzZuCkAaWn9vUw_f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala std 9 annual exam march 2016 question paper- chemistry kerala class 9 march 2016 question papers with answers 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Question Paper- Chemistry</h3>
+                    <p class="card-thread">Kerala Class 9 March 2016 question papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1Mug4I6pR4UIr_WllgBpJOeEGMQ-V4w0-/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 annual exam march 2016 answer key- chemistry kerala class 9 annual exam chemistry previous year question papers with keys (mm/ em) 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Answer Key- Chemistry</h3>
+                    <p class="card-thread">Kerala class 9 Annual Exam CHEMISTRY Previous Year Question papers with keys (MM/ EM)</p>
+                    <a href="https://drive.google.com/file/d/1xtm3G3l7RAbQ1S_dvXxKFPA9UskYBoxy/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala std 9 annual exam march 2016 answer key- chemistry kerala class 9 march 2016 question papers with answers 2016 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala STD 9 Annual Exam March 2016 Answer Key- Chemistry</h3>
+                    <p class="card-thread">Kerala Class 9 March 2016 question papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1kAwwppx9I6x6AdfTPXi8WgT86s0tnHex/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
     <footer>
-        <p>© 2024 EduHome | <a href="#">Disclaimer</a> | <a href="#">About</a></p>
-        <p>Note: Question papers and answer keys are sourced from educationobserver.com. Accuracy and availability are subject to the source.</p>
+        <p>&copy; 2026 EduHome | Kerala State Board Class 9 PYQs &amp; Answer Keys</p>
     </footer>
+    <script>
+        (function() {
+            const searchInput = document.getElementById('paperSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.paper-card');
+            const sections = document.querySelectorAll('.exam-section');
+            let activeType = 'all';
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
+                cards.forEach(card => {
+                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesText = !q || card.dataset.search.includes(q);
+                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                });
+                sections.forEach(sec => {
+                    const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
+                    sec.style.display = visible > 0 ? '' : 'none';
+                });
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeType = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+        })();
+    </script>
 </body>
 </html>

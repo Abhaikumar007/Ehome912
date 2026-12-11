@@ -1,0 +1,926 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biology - Class 8 Question Papers &amp; Keys | EduHome</title>
+    <meta name="description" content="Download Kerala State Board Class 8 Biology Previous Year Question Papers and Answer Keys on Google Drive.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../styles.css">
+    <style>
+        :root {
+            --primary-blue: #005a87;
+            --secondary-blue: #0077cc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --btn-qp: #0284c7;
+            --btn-qp-hover: #0369a1;
+            --btn-key: #16a34a;
+            --btn-key-hover: #15803d;
+        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f8fafc; color: var(--text-dark); margin: 0; padding-bottom: 50px; line-height: 1.5; }
+        .subject-header { background: linear-gradient(135deg, #005a87 0%, #003b59 100%); color: #fff; padding: 2.2rem 1rem 1.8rem; text-align: center; margin-bottom: 20px; }
+        .subject-header h1 { margin: 8px 0 6px; font-size: 2.1rem; font-weight: 700; }
+        .subject-header p { margin: 0; font-size: 1rem; opacity: 0.92; }
+        .container { max-width: 1160px; margin: 0 auto; padding: 0 16px; }
+        .breadcrumbs { margin: -5px auto 15px; font-size: 0.9rem; color: var(--text-muted); }
+        .breadcrumbs a { color: var(--primary-blue); text-decoration: none; }
+        .breadcrumbs a:hover { text-decoration: underline; }
+        .back-btn-box { margin-bottom: 18px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
+        .back-btn { display: inline-flex; align-items: center; gap: 8px; padding: 8px 14px; background: #e2e8f0; color: #1e293b; border-radius: 6px; text-decoration: none; font-weight: 600; font-size: 0.9rem; }
+        .back-btn:hover { background: #cbd5e1; }
+        .filter-pills { display: flex; gap: 8px; flex-wrap: wrap; }
+        .filter-btn { padding: 7px 14px; border-radius: 20px; border: 1px solid var(--border-color); background: #fff; color: var(--text-dark); font-weight: 600; font-size: 0.85rem; cursor: pointer; }
+        .filter-btn.active { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .section-nav-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+        .section-nav-pill { display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; background: #fff; border: 1px solid var(--border-color); border-radius: 30px; color: var(--text-dark); text-decoration: none; font-weight: 600; font-size: 0.88rem; box-shadow: 0 1px 3px rgba(0,0,0,0.05); }
+        .section-nav-pill:hover { background: var(--primary-blue); color: #fff; border-color: var(--primary-blue); }
+        .search-box-wrapper { position: relative; margin-bottom: 28px; }
+        .search-input { width: 100%; padding: 13px 18px 13px 44px; font-size: 1rem; border: 1px solid var(--border-color); border-radius: 10px; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,0.04); box-sizing: border-box; }
+        .search-input:focus { outline: none; border-color: var(--secondary-blue); box-shadow: 0 0 0 3px rgba(0, 119, 204, 0.15); }
+        .search-icon { position: absolute; left: 16px; top: 50%; transform: translateY(-50%); color: #94a3b8; }
+        .exam-section { margin-bottom: 40px; scroll-margin-top: 20px; }
+        .section-title-bar { display: flex; align-items: center; justify-content: space-between; padding-bottom: 10px; border-bottom: 2px solid #cbd5e1; margin-bottom: 18px; }
+        .section-title-bar .title-group { display: flex; align-items: center; gap: 10px; }
+        .section-title-bar h2 { font-size: 1.35rem; font-weight: 700; color: var(--primary-blue); margin: 0; }
+        .badge-count { background: #e2e8f0; color: #475569; font-size: 0.84rem; padding: 3px 10px; border-radius: 12px; font-weight: 600; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 18px; }
+        .paper-card { background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 10px; box-shadow: 0 2px 4px rgba(0,0,0,0.03); transition: transform 0.15s ease, box-shadow 0.15s ease; }
+        .paper-card:hover { transform: translateY(-2px); box-shadow: 0 6px 14px rgba(0,0,0,0.07); }
+        .card-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+        .meta-pill { font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; }
+        .badge-qp { background: #e0f2fe; color: #0369a1; }
+        .badge-key { background: #dcfce7; color: #15803d; }
+        .year-pill { background: #f1f5f9; color: #334155; }
+        .med-pill { background: #fef3c7; color: #92400e; }
+        .card-title { margin: 0; font-size: 1rem; font-weight: 600; color: var(--text-dark); word-break: break-word; }
+        .card-thread { margin: 0; font-size: 0.82rem; color: var(--text-muted); flex-grow: 1; }
+        .drive-btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 10px 14px; border-radius: 7px; color: #fff; text-decoration: none; font-weight: 600; font-size: 0.9rem; transition: background 0.15s ease; }
+        .btn-qp { background: var(--btn-qp); }
+        .btn-qp:hover { background: var(--btn-qp-hover); }
+        .btn-key { background: var(--btn-key); }
+        .btn-key:hover { background: var(--btn-key-hover); }
+        footer { text-align: center; margin-top: 40px; color: var(--text-muted); font-size: 0.9rem; }
+    </style>
+</head>
+<body>
+    <header class="subject-header">
+        <i class="fa-solid fa-dna fa-2x"></i>
+        <h1>Class 8 - Biology</h1>
+        <p>Kerala State Board &bull; 17 Question Papers &bull; 46 Answer Keys</p>
+    </header>
+    <div class="container">
+        <nav class="breadcrumbs">
+            <a href="../index.html">Home</a> &gt;
+            <a href="../kerala-state.html">Kerala State Board</a> &gt;
+            <a href="kerala-state-class8.html">Class 8</a> &gt;
+            Biology
+        </nav>
+        <div class="back-btn-box">
+            <a href="kerala-state-class8.html" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Class 8 Subjects</a>
+            <div class="filter-pills">
+                <button class="filter-btn active" data-filter="all">All (63)</button>
+                <button class="filter-btn" data-filter="question_paper">Question Papers (17)</button>
+                <button class="filter-btn" data-filter="answer_key">Answer Keys (46)</button>
+            </div>
+        </div>
+        <div class="section-nav-pills">
+            <a href="#sec-first_term" class="section-nav-pill"><i class="fa-solid fa-sun"></i> First Term (Onam Exam) (29)</a><a href="#sec-second_term" class="section-nav-pill"><i class="fa-solid fa-snowflake"></i> Second Term (Christmas Exam) (16)</a><a href="#sec-annual" class="section-nav-pill"><i class="fa-solid fa-graduation-cap"></i> Annual / Final Exam (18)</a>
+        </div>
+        <div class="search-box-wrapper">
+            <i class="fa-solid fa-magnifying-glass search-icon"></i>
+            <input type="text" id="paperSearch" class="search-input" placeholder="Search Class 8 Biology papers by year, exam, or medium...">
+        </div>
+        
+        <section id="sec-first_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-sun" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>First Term (Onam Exam)</h2>
+                </div>
+                <span class="badge-count">29 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 biology answer key kerala class 8 first term onam exam 2025 question papers with answer keys 2025 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Biology Answer Key</h3>
+                    <p class="card-thread">Kerala Class 8 First Term Onam Exam 2025 question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1_m2RysXGMibNYWV7DUcvbQVzABggLDjE/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th first term onam exam 2025 biology answer key kerala 8th std first term previous question papers with answer keys-basic science 2025 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2025</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th First Term Onam Exam 2025 Biology Answer Key</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Question Papers with answer Keys-Basic Science</p>
+                    <a href="https://drive.google.com/file/d/1H5mmCzjKK2Jp335bOTIz4NC2w-USiWcj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam 2023 biology answer key (mm) by rasheed sir kerala class 8 first term exam 2023-question papers and answer keys 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Biology Answer Key (MM) by Rasheed Sir</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1B0UxGVajptO80krzMcnue2iT-SR3AAj6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam 2023 biology answer key (mm) by rasheed sir kerala 8th std first term previous question papers with answer keys-basic science 2023 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam 2023 Biology Answer Key (MM) by Rasheed Sir</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Question Papers with answer Keys-Basic Science</p>
+                    <a href="https://drive.google.com/file/d/1rLBQwyHwJqD4MmejWopRW5fEiLYCNkKS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam biology answer key by rasheed odakkal sir kerala class 8 first term exam 2023-question papers and answer keys 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam BIOLOGY Answer key by Rasheed Odakkal Sir</h3>
+                    <p class="card-thread">Kerala Class 8 First Term exam 2023-question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1v49az6LDc1Ah86hzTfebRogt7ol1WwSS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam biology question paper 2022 (eng med) kerala 8th onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology Question Paper 2022 (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/1EUHxKTCndjuA02Exb7y3aHL0zxg2VCcj/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam biology question paper 2022 (eng med) kerala 8th std first term previous year question papers with answer keys- biology 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology Question Paper 2022 (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1wJMAIplmt386nP2Cwunq6OiUcTApBaX8/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam biology question paper 2022 (mal med) kerala 8th onam exam 2022 malayalam and english medium question papers 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology Question Paper 2022 (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th Onam Exam 2022 Malayalam and English Medium Question papers</p>
+                    <a href="https://drive.google.com/file/d/1u3laCRuDCuAHWoWYaxDZHGGxi9qQv_EH/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam biology question paper 2022 (mal med) kerala 8th std first term previous year question papers with answer keys- biology 2022 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2022</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology Question Paper 2022 (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1fCm8Tcm23j1_Ok41ZFi0yudDz3sVUu9C/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- biology(em) kerala 8th std first term previous year question papers with answer keys- biology 2019 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- BIOLOGY(EM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1w6DKCTPWMw5Fh0g3Ucl_Ovg3OhbUecIL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2019- biology(mm) kerala 8th std first term previous year question papers with answer keys- biology 2019 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2019- BIOLOGY(MM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1A3ijObApN5MWKUjYX1QU_i4AKw_3Magk/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam biology (em) answer key 2019 kerala 8th std first term previous year question papers with answer keys- biology 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology (EM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1Q-curgrGlMP2kYw1G_ew1INN_ri60k9f/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam biology (em) answer key 2019 kerala onam first term exam 2019 solved question papers std 8 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology (EM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala Onam First Term Exam 2019 Solved Question papers Std 8</p>
+                    <a href="https://drive.google.com/file/d/1p12g9oQVBZeVRBPozxgEF6uJbf54o4O_/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam biology (mm) answer key 2019 kerala 8th std first term previous year question papers with answer keys- biology 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology (MM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1o8iqj6x0IiIbY7Mqzhfw0AbbtLO6GBKu/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 first term onam exam biology (mm) answer key 2019 kerala onam first term exam 2019 solved question papers std 8 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Biology (MM) Answer Key 2019</h3>
+                    <p class="card-thread">Kerala Onam First Term Exam 2019 Solved Question papers Std 8</p>
+                    <a href="https://drive.google.com/file/d/15V9pWMx75zyB1othQkx-ItJ0YdwgJE0E/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2018- biology(em) kerala 8th std first term previous year question papers with answer keys- biology 2018 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2018- BIOLOGY(EM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1mSSbNHut-Kvajav0VEl4L-g_P8ztK8Xm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2018- biology(mm) kerala 8th std first term previous year question papers with answer keys- biology 2018 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2018- BIOLOGY(MM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/18H7_EBLr2cPGjGfcIDZV0Y5OA1IS6udA/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2017- biology(em) kerala 8th std first term previous year question papers with answer keys- biology 2017 question paper english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2017- BIOLOGY(EM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1cKDl4mqk18nsFvuyWvXPKlqP_og4MkHw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 first term onam exam question paper 2017- biology(mm) kerala 8th std first term previous year question papers with answer keys- biology 2017 question paper malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 First Term Onam Exam Question Paper 2017- BIOLOGY(MM)</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1HLaBg1RwMKYTyazGMf90_Qu4jLi7WjCm/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="onam exam 2017 biology answer key class viii kerala 8th std first term previous year question papers with answer keys- biology 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Onam Exam 2017 Biology Answer Key Class VIII</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1eiUx-gWbThDNFkuH2r_9_MBGEFDq5SBD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="onam exam 2017 biology answer key class viii kerala class 8 onam first term exam 2017 question papers and answers 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Onam Exam 2017 Biology Answer Key Class VIII</h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam 2017 Question papers and Answers</p>
+                    <a href="https://drive.google.com/file/d/1WFdlF9l610CoSAEsg_Lv6O777LjXQ2QO/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 biology question paper for first term onam exam 2015 kerala 8th std first term previous year question papers with answer keys- biology 2015 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Biology Question Paper for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1Ql5J1Hw_XHQFRVhDiBSPBv3tuR_5dhe3/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class 8 biology question paper for first term onam exam 2015 kerala std 8 first term onam exam solved question papers 2015 2015 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Biology Question Paper for First Term Onam Exam 2015</h3>
+                    <p class="card-thread">Kerala Std 8 First term Onam Exam Solved Question Papers 2015</p>
+                    <a href="https://drive.google.com/file/d/1nNjjriUzkmEkGgD7KnrN3NFouTt4VW8L/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 biology first term onam exam answer key 2015 kerala 8th std first term previous year question papers with answer keys- biology 2015 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Biology First Term Onam Exam Answer Key 2015</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1jio5OMSE6PUEfRnouVGgHSblRtY1weqG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 biology first term onam exam answer key 2015 kerala std 8 first term onam exam solved question papers 2015 2015 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2015</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Biology First Term Onam Exam Answer Key 2015</h3>
+                    <p class="card-thread">Kerala Std 8 First term Onam Exam Solved Question Papers 2015</p>
+                    <a href="https://drive.google.com/file/d/1taajU-RJTlaYNXqR81_OuNZo50ydEFgY/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="standard 8 first term onam exam model question paper- bilogy  kerala 8th std first term previous year question papers with answer keys- biology 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Model Question paper- Bilogy </h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1foyPRG0GxZmtG7O4TafuriScZJEjCq7s/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 first term exam biology answer key by rasheed odakkal sir kerala 8th std first term previous question papers with answer keys-basic science 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 First Term exam BIOLOGY Answer key by Rasheed Odakkal Sir</h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Question Papers with answer Keys-Basic Science</p>
+                    <a href="https://drive.google.com/file/d/1MQNijbkWx1bBzCEmTGEir1w5vX1vjr0S/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="standard 8 first term onam exam answer key- biology  kerala 8th std first term previous year question papers with answer keys- biology 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Answer Key- Biology </h3>
+                    <p class="card-thread">Kerala 8th std First Term Previous Year Question Papers with answer Keys- BIOLOGY</p>
+                    <a href="https://drive.google.com/file/d/1B52PhzcDUslsCV0jpYnnDrrfmGva96xV/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="standard 8 first term onam exam answer key- biology  kerala class 8 onam first term exam model question papers 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Standard 8 First Term Onam Exam Answer Key- Biology </h3>
+                    <p class="card-thread">Kerala Class 8 Onam First Term Exam Model question papers</p>
+                    <a href="https://drive.google.com/file/d/1jenkeXt_sFXFXd8v_swTPOIv0EWRsAdz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-second_term" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-snowflake" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Second Term (Christmas Exam)</h2>
+                </div>
+                <span class="badge-count">16 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 second term exam 2023 biology answer key class 8 science half yearly previous year exam question papers with answers (mm/em) 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023 Biology answer key</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/176SZeZayf497pUe5VrHFHxMtyI3hWOwD/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 second term exam 2023- biology answer key by rasheed odakkal sir kerala class 8 second term exam 2023 question papers with answer keys 2023 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2023</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala class 8 Second Term exam 2023- Biology answer key by Rasheed Odakkal Sir</h3>
+                    <p class="card-thread">Kerala class 8 Second Term Exam 2023 Question papers with Answer Keys</p>
+                    <a href="https://drive.google.com/file/d/1Lgsaf8KeeB4v7MWLnFBnZ6DQlmTtaJl6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (em) kerala 8th std second term christmas exam dec 2019 class 8 science half yearly previous year exam question papers with answers (mm/em) 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (EM) Kerala 8th std Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1Kj4nT6ia2AEdIML5tqLNDIDgAUtTgaWa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (em) kerala 8th std second term christmas exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (EM) Kerala 8th std Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1mf4zwAUEnTD1svTLrpBeo7GGyV8OKViS/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (mm) class 8 second term christmas exam dec 2019 class 8 science half yearly previous year exam question papers with answers (mm/em) 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (MM) Class 8 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1q-isz98uGEyx2wb4FxKkERWlyXzk-GWN/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (mm) class 8 second term christmas exam dec 2019 kerala class 8 second term christmas exam question papers dec 2019 with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (MM) Class 8 Second Term Christmas Exam Dec 2019</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Christmas Exam Question papers Dec 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1Fj6xZOKko76nGpwnDsD0L0D2ob_FOOL1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="christmas exam 2018 class viii answer key - biology by beena tr class 8 science half yearly previous year exam question papers with answers (mm/em) 2018 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Answer Key - Biology by Beena Tr</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/17NmnwaHxqJt8WsbuC3MiYFeT2CvXJ0fd/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="christmas exam 2018 class viii answer key - biology by beena tr kerala class 8 second term question paper with answers december 2018- all subjects 2018 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        
+                    </div>
+                    <h3 class="card-title">Christmas Exam 2018 Class VIII Answer Key - Biology by Beena Tr</h3>
+                    <p class="card-thread">Kerala Class 8 Second Term Question Paper with answers December 2018- All Subjects</p>
+                    <a href="https://drive.google.com/file/d/18cpm1zLghQSM1xRvvwFGcKsI364OvToP/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 8 biology answer key second term 2017 (viswanada kumar sir) class 8 science half yearly previous year exam question papers with answers (mm/em) 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std 8 Biology Answer key Second Term 2017 (Viswanada Kumar Sir)</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1MBTX0fsGi3EUckd0iSqrGTn3o0OgesYl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 8 biology answer key second term 2017 (viswanada kumar sir) second term exam 2017 class 8 question papers and key 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">Std 8 Biology Answer key Second Term 2017 (Viswanada Kumar Sir)</h3>
+                    <p class="card-thread">Second Term Exam 2017 Class 8 question papers and key</p>
+                    <a href="https://drive.google.com/file/d/1fRnsy9F0GHCXT6_oa3AVlwJf83KK4GW1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 8 second term exam 2017 answer key biology (by sreelekhs tr.) class 8 science half yearly previous year exam question papers with answers (mm/em) 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2017 Answer Key Biology (by Sreelekhs Tr.)</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1xTlWP-wpRlIeSAx5DjPjVjLUE8XdZKOl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="std 8 second term exam 2017 answer key biology (by sreelekhs tr.) second term exam 2017 class 8 question papers and key 2017 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        
+                    </div>
+                    <h3 class="card-title">STD 8 Second Term Exam 2017 Answer Key Biology (by Sreelekhs Tr.)</h3>
+                    <p class="card-thread">Second Term Exam 2017 Class 8 question papers and key</p>
+                    <a href="https://drive.google.com/file/d/1WZS63f7gX-Tazoub52lMl9AsMscR2fa1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 second term previous year paper biology class 8 science half yearly previous year exam question papers with answers (mm/em) 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term PRevious year paper Biology</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1qWizzkR20PO1pgQcVx1Fs8NcW8XO0N3U/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="class 8 second term previous year paper biology kerala class 8 christmas exam previous year question papers and answers 0 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term PRevious year paper Biology</h3>
+                    <p class="card-thread">Kerala Class 8 Christmas Exam previous year question papers and answers</p>
+                    <a href="https://drive.google.com/file/d/13-k2qzNKIZNr997QYG-RrJD6CuwWwqBL/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term answer key biology class 8 science half yearly previous year exam question papers with answers (mm/em) 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Answer Key Biology</h3>
+                    <p class="card-thread">Class 8 Science Half yearly previous year exam Question Papers with answers (MM/EM)</p>
+                    <a href="https://drive.google.com/file/d/1rG4OB-xs_P1dhj8KAR3EzRHJthfR9jqe/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="class 8 second term answer key biology kerala class 8 christmas exam previous year question papers and answers 0 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        
+                        
+                    </div>
+                    <h3 class="card-title">Class 8 Second Term Answer Key Biology</h3>
+                    <p class="card-thread">Kerala Class 8 Christmas Exam previous year question papers and answers</p>
+                    <a href="https://drive.google.com/file/d/1bZPUnTepN3z-LzNeOWcvVschF6ZCrgq9/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+        <section id="sec-annual" class="exam-section">
+            <div class="section-title-bar">
+                <div class="title-group">
+                    <i class="fa-solid fa-graduation-cap" style="color: var(--primary-blue); font-size: 1.3rem;"></i>
+                    <h2>Annual / Final Exam</h2>
+                </div>
+                <span class="badge-count">18 files</span>
+            </div>
+            <div class="cards-grid">
+                
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std annual exam 2024 biology answer key (eng med) kerala 8th std annual exam 2024 question papers with answer keys 2024 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Biology Answer Key (Eng Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ERj6Dbci_RURU-hA4dXEpSz8IeLiA1cb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala 8th std annual exam 2024 biology answer key (mal med) kerala 8th std annual exam 2024 question papers with answer keys 2024 answer key ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2024</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala 8th std Annual Exam 2024 Biology Answer Key (Mal Med)</h3>
+                    <p class="card-thread">Kerala 8th std Annual Exam 2024 Question papers with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1EpI2OCUzi8wGCiKshZpZ4sq4uF2GVzi6/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (em) kerala class 8 annual exam march 2020 kerala viii annual exam question papers with answer keys march 2020 2020 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2020</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (EM) Kerala Class 8 Annual Exam March 2020</h3>
+                    <p class="card-thread">Kerala VIII Annual Exam Question Papers with answer Keys March 2020</p>
+                    <a href="https://drive.google.com/file/d/1sSvJJb82WRc9hzLO_gOFaAxHznH3XSlM/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology answer key (mm) kerala class 8 annual exam march 2020 kerala viii annual exam question papers with answer keys march 2020 2020 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2020</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY Answer Key (MM) Kerala Class 8 Annual Exam March 2020</h3>
+                    <p class="card-thread">Kerala VIII Annual Exam Question Papers with answer Keys March 2020</p>
+                    <a href="https://drive.google.com/file/d/1gXJzYfj5j4xmZdC7Y72d_afV9Yj27W0x/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology (em) answer key kerala class 8 annual exam march 2019 kerala class 8 annual exam basic science previous year question papers with keys 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY (EM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/14oRe7HZvCQu26hynBlqpYsBEgMvKbh1m/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology (em) answer key kerala class 8 annual exam march 2019 kerala 8th std annual exam question papers march 2019 with answer keys 2019 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY (EM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 8th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1VqDRZGCtheiPGnTQAmr5uvUxiI4c2WDb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology (mm) answer key kerala class 8 annual exam march 2019 kerala class 8 annual exam basic science previous year question papers with keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY (MM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/1w-FVS1ZvxBxl-6naq5fSxYbxbPclgiN1/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="biology (mm) answer key kerala class 8 annual exam march 2019 kerala 8th std annual exam question papers march 2019 with answer keys 2019 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2019</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">BIOLOGY (MM) Answer Key Kerala Class 8 Annual Exam March 2019</h3>
+                    <p class="card-thread">Kerala 8th STD Annual Exam Question papers March 2019 with answer keys</p>
+                    <a href="https://drive.google.com/file/d/1ZfKpkQnN-RwUwqohum8SJs4Eo7Xzckii/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - biology (em) kerala class 8 annual exam basic science previous year question papers with keys 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Biology (EM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/1KOReSQtMUKrNh5nvzT6kMgrPFAKFGfZa/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - biology (em) kerala class 8 annual exam question papers with answer keys march 2018 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Biology (EM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/1_qCdUPXADVegR4JkLTYSMY56cSuvOkjW/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - biology (mm) kerala class 8 annual exam basic science previous year question papers with keys 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Biology (MM)</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/11g1JxeARyZkE4cETOH-bPwRi1jIfbgPl/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam answer key 2018 - biology (mm) kerala class 8 annual exam question papers with answer keys march 2018 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam Answer Key 2018 - Biology (MM)</h3>
+                    <p class="card-thread">Kerala Class 8 Annual Exam Question Papers with answer keys March 2018</p>
+                    <a href="https://drive.google.com/file/d/1x76I4usMPYoCMPxi_3WiY8jJHMy9YSEb/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 march 2018 biology answer key- english medium kerala class viii annual exam march 2018 question papers and answer keys 2018 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 March 2018 Biology answer key- English Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1OSpIp_H937fbS4d5WLWgDWogUZgJ7sbg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 march 2018 biology answer key- malayalam medium kerala class viii annual exam march 2018 question papers and answer keys 2018 answer key malayalam medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2018</span>
+                        <span class="meta-pill med-pill">Malayalam Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 March 2018 Biology answer key- Malayalam Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2018 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/14D5YSP8EEI7On1gYyDoY0pvebtrJ8GiZ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2017 biology answer key- english medium kerala class 8 annual exam basic science previous year question papers with keys 2017 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Biology Answer Key- English Medium</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/19f4Tf1ZMVSJvPjsR_khEJiFT_kV_vpUG/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="answer_key" data-search="kerala class 8 annual exam march 2017 biology answer key- english medium kerala class viii annual exam march 2017 question papers and answer keys 2017 answer key english medium">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-key">Answer Key</span>
+                        <span class="meta-pill year-pill">2017</span>
+                        <span class="meta-pill med-pill">English Medium</span>
+                    </div>
+                    <h3 class="card-title">Kerala Class 8 Annual Exam March 2017 Biology Answer Key- English Medium</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2017 question papers and answer keys</p>
+                    <a href="https://drive.google.com/file/d/1pKXwUMZES4QScGRYMWTcdSSk5g0oupvQ/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-key">
+                        <i class="fa-solid fa-key"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class viii annual exam march 2016 biology question paper kerala class 8 annual exam basic science previous year question papers with keys 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Biology question paper</h3>
+                    <p class="card-thread">Kerala class 8 Annual Exam BASIC SCIENCE Previous Year Question papers with keys</p>
+                    <a href="https://drive.google.com/file/d/1r8ZD36fUagXAijI4V7wbEzQpjEBWVOUw/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+                <div class="paper-card" data-type="question_paper" data-search="kerala class viii annual exam march 2016 biology question paper_opt kerala class viii annual exam march 2016 question papers with answers 2016 question paper ">
+                    <div class="card-badges">
+                        <span class="meta-pill badge-qp">Question Paper</span>
+                        <span class="meta-pill year-pill">2016</span>
+                        
+                    </div>
+                    <h3 class="card-title">Kerala Class VIII Annual exam March 2016 Biology question paper_opt</h3>
+                    <p class="card-thread">Kerala Class VIII Annual Exam March 2016 question papers with answers</p>
+                    <a href="https://drive.google.com/file/d/1j1-dDEiPeK2K1Szqc8fRzu559gzGU_Lg/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="drive-btn btn-qp">
+                        <i class="fa-solid fa-file-pdf"></i> View / Download PDF
+                    </a>
+                </div>
+            </div>
+        </section>
+    </div>
+    <footer>
+        <p>&copy; 2026 EduHome | Kerala State Board Class 8 PYQs &amp; Answer Keys</p>
+    </footer>
+    <script>
+        (function() {
+            const searchInput = document.getElementById('paperSearch');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+            const cards = document.querySelectorAll('.paper-card');
+            const sections = document.querySelectorAll('.exam-section');
+            let activeType = 'all';
+
+            function applyFilters() {
+                const q = searchInput.value.trim().toLowerCase();
+                cards.forEach(card => {
+                    const matchesType = activeType === 'all' || card.dataset.type === activeType;
+                    const matchesText = !q || card.dataset.search.includes(q);
+                    card.style.display = (matchesType && matchesText) ? '' : 'none';
+                });
+                sections.forEach(sec => {
+                    const visible = sec.querySelectorAll('.paper-card:not([style*="display: none"])').length;
+                    sec.style.display = visible > 0 ? '' : 'none';
+                });
+            }
+
+            searchInput.addEventListener('input', applyFilters);
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+                    activeType = btn.dataset.filter;
+                    applyFilters();
+                });
+            });
+        })();
+    </script>
+</body>
+</html>

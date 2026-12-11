@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kerala State Board - Class 6 Papers | EduHome</title>
+    <meta name="description" content="Download Kerala State Board Class 6 Previous Year Question Papers and Answer Keys by subject.">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="../styles.css">
+</head>
+<body>
+    <header>
+        <h1>Kerala State Board - Class 6</h1>
+        <p>Select a Subject</p>
+    </header>
+    <nav class="breadcrumbs">
+        <a href="../index.html">Home</a> &gt; <a href="../kerala-state.html">Kerala State Board</a> &gt; Class 6
+    </nav>
+    <div class="back-link-container">
+        <a href="../kerala-state.html" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to Class Section</a>
+    </div>
+    <main>
+        <section class="search-section">
+            <input type="text" id="searchBar" placeholder="Search for a Class 6 subject...">
+        </section>
+        <section class="subject-grid-container">
+            <h2>Select a Subject:</h2>
+            <div class="subject-grid" id="subjectGrid">
+                
+                <a href="kerala-state-class6-basic-science.html" class="subject-card science">
+                    <i class="fa-solid fa-flask-vial fa-3x"></i>
+                    <span class="subject-name">Basic Science / Science</span>
+                    <span class="subject-detail">142 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-malayalam.html" class="subject-card malayalam1">
+                    <i class="fa-solid fa-feather-pointed fa-3x"></i>
+                    <span class="subject-name">Malayalam</span>
+                    <span class="subject-detail">105 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-maths.html" class="subject-card maths">
+                    <i class="fa-solid fa-calculator fa-3x"></i>
+                    <span class="subject-name">Mathematics</span>
+                    <span class="subject-detail">99 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-english.html" class="subject-card english">
+                    <i class="fa-solid fa-book-open fa-3x"></i>
+                    <span class="subject-name">English</span>
+                    <span class="subject-detail">68 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-hindi.html" class="subject-card hindi">
+                    <i class="fa-solid fa-language fa-3x"></i>
+                    <span class="subject-name">Hindi</span>
+                    <span class="subject-detail">62 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-general.html" class="subject-card art-health-we">
+                    <i class="fa-solid fa-folder-open fa-3x"></i>
+                    <span class="subject-name">General / All Subjects</span>
+                    <span class="subject-detail">59 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-social.html" class="subject-card social">
+                    <i class="fa-solid fa-globe-asia fa-3x"></i>
+                    <span class="subject-name">Social Science</span>
+                    <span class="subject-detail">35 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-arabic.html" class="subject-card arabic">
+                    <i class="fa-solid fa-moon fa-3x"></i>
+                    <span class="subject-name">Arabic</span>
+                    <span class="subject-detail">22 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-urdu.html" class="subject-card urdu">
+                    <i class="fa-solid fa-star-and-crescent fa-3x"></i>
+                    <span class="subject-name">Urdu</span>
+                    <span class="subject-detail">14 Papers &amp; Keys</span>
+                </a>
+                <a href="kerala-state-class6-sanskrit.html" class="subject-card sanskrit">
+                    <i class="fa-solid fa-om fa-3x"></i>
+                    <span class="subject-name">Sanskrit</span>
+                    <span class="subject-detail">2 Papers &amp; Keys</span>
+                </a>
+            </div>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2026 EduHome | Kerala State Board Class 6</p>
+    </footer>
+    <script>
+        document.getElementById('searchBar').addEventListener('input', function(e) {
+            const q = e.target.value.trim().toLowerCase();
+            document.querySelectorAll('.subject-card').forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(q) ? '' : 'none';
+            });
+        });
+    </script>
+</body>
+</html>
