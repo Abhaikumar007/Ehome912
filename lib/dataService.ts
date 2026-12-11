@@ -3767,5 +3767,51 @@ export const DataService = {
     await setCached('academic_alert_active', null);
     await setCached('eduhome_announcements', []);
   },
+
+  // Silently record which students viewed an announcement / notification (non-blocking)
+  async recordAnnouncementViews(
+    announcementIds: string[],
+    student: { rollNo?: string; name?: string; class?: string }
+  ) {
+    try {
+      const roll = String(student?.rollNo || '').trim();
+      if (!roll || !Array.isArray(announcementIds) || announcementIds.length === 0) return;
+
+      const cacheSet: Set<string> = (globalThis as any).__recordedAnnViews || new Set<string>();
+      (globalThis as any).__recordedAnnViews = cacheSet;
+
+      const rows: {
+        announcement_id: string;
+        roll_no: string;
+        student_name: string;
+        student_class: string;
+        viewed_at: string;
+      }[] = [];
+
+      const nowIso = new Date().toISOString();
+      for (const rawId of announcementIds) {
+        const cleanId = String(rawId || '').replace(/^tt_/, '').trim();
+        if (!cleanId || cleanId.length < 4) continue;
+        const dedupKey = `${cleanId}::${roll}`;
+        if (cacheSet.has(dedupKey)) continue;
+        cacheSet.add(dedupKey);
+        rows.push({
+          announcement_id: cleanId,
+          roll_no: roll,
+          student_name: String(student?.name || roll),
+          student_class: String(student?.class || ''),
+          viewed_at: nowIso,
+        });
+      }
+
+      if (rows.length === 0) return;
+
+      await supabase
+        .from('announcement_views')
+        .upsert(rows, { onConflict: 'announcement_id,roll_no', ignoreDuplicates: true });
+    } catch {
+      // Non-blocking: never interrupt student experience if table isn't created yet
+    }
+  },
 };
 

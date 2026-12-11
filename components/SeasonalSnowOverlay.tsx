@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   Animated,
   Easing,
+  Image,
   StyleSheet,
   Text,
   TouchableOpacity,
@@ -136,16 +137,18 @@ export function DecemberGreetingStrip() {
       </View>
 
       <View style={styles.cardContent}>
-        <View style={styles.badgeCircle}>
-          <Ionicons name="snow" size={20} color="#FFFFFF" />
-        </View>
+        <Image
+          source={require('../assets/santa-sleigh.gif')}
+          style={styles.santaThumb}
+          resizeMode="contain"
+        />
 
         <View style={{ flex: 1 }}>
           <View style={styles.editionPill}>
             <Ionicons name="sparkles" size={10} color="#1D4ED8" />
-            <Text style={styles.editionPillText}>DECEMBER WINTER EDITION</Text>
+            <Text style={styles.editionPillText}>DECEMBER EDITION</Text>
           </View>
-          <Text style={styles.bannerTitle}>Happy Christmas from EduHome!</Text>
+          <Text style={styles.bannerTitle}>Happy Christmas</Text>
           <Text style={styles.bannerSub}>
             Stay focused, stay warm &amp; keep shining in your exams.
           </Text>
@@ -217,9 +220,13 @@ const styles = StyleSheet.create({
   cardContent: {
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 12,
-    paddingHorizontal: 14,
-    paddingVertical: 14,
+    gap: 10,
+    paddingHorizontal: 12,
+    paddingVertical: 10,
+  },
+  santaThumb: {
+    width: 112,
+    height: 64,
   },
   badgeCircle: {
     width: 42,

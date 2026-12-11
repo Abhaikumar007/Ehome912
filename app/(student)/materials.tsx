@@ -44,7 +44,24 @@ import {
   CLASS_11_PYQ_DATA,
   CLASS_11_SUBJECTS_LIST,
 } from '../../constants/class11PyqData';
+import {
+  CLASS_6_PYQ_DATA,
+  CLASS_6_SUBJECTS_LIST,
+} from '../../constants/class6PyqData';
+import {
+  CLASS_7_PYQ_DATA,
+  CLASS_7_SUBJECTS_LIST,
+} from '../../constants/class7PyqData';
+import {
+  CLASS_8_PYQ_DATA,
+  CLASS_8_SUBJECTS_LIST,
+} from '../../constants/class8PyqData';
+import {
+  CLASS_9_PYQ_DATA,
+  CLASS_9_SUBJECTS_LIST,
+} from '../../constants/class9PyqData';
 import { getAppLogoSource } from '../../constants/seasonalTheme';
+import { VirtualLabSection } from '../../components/VirtualLabSection';
 
 // Map icon names to valid Ionicons
 const getSubjectIonIcon = (iconName: string): any => {
@@ -210,7 +227,35 @@ export default function MaterialsScreen() {
     return /\b10\b/.test(cls) || cls.includes('sslc') || cls.includes('tenth');
   }, [student?.class]);
 
-  const hasPyqAccess = isClass12Student || isClass11Student || isClass10Student;
+  const isClass9Student = useMemo(() => {
+    if (!student?.class) return false;
+    const cls = String(student.class).toLowerCase();
+    return /\b9\b/.test(cls) || cls.includes('9th') || cls.includes('ninth');
+  }, [student?.class]);
+
+  const isClass8Student = useMemo(() => {
+    if (!student?.class) return false;
+    const cls = String(student.class).toLowerCase();
+    return /\b8\b/.test(cls) || cls.includes('8th') || cls.includes('eighth');
+  }, [student?.class]);
+
+  const isClass7Student = useMemo(() => {
+    if (!student?.class) return false;
+    const cls = String(student.class).toLowerCase();
+    return /\b7\b/.test(cls) || cls.includes('7th') || cls.includes('seventh');
+  }, [student?.class]);
+
+  const isClass6Student = useMemo(() => {
+    if (!student?.class) return false;
+    const cls = String(student.class).toLowerCase();
+    return /\b6\b/.test(cls) || cls.includes('6th') || cls.includes('sixth');
+  }, [student?.class]);
+
+  const isClass6To9Student =
+    isClass6Student || isClass7Student || isClass8Student || isClass9Student;
+
+  const hasPyqAccess =
+    isClass12Student || isClass11Student || isClass10Student || isClass6To9Student;
 
   // Board selector (Kerala State Board vs CBSE) for Class 10 & Class 12
   const defaultBoard = useMemo<'state' | 'cbse'>(() => {
@@ -228,14 +273,30 @@ export default function MaterialsScreen() {
   const isClass10Cbse = isClass10Student && selectedBoard === 'cbse';
   const isClass12Cbse = isClass12Student && selectedBoard === 'cbse';
 
-  // Active dataset depending on student's class & selected board
-  const pyqData: Record<string, PyqSubject> = isClass10Student
+  // Active dataset strictly scoped to student's own class & selected board
+  const pyqData: Record<string, PyqSubject> = isClass6Student
+    ? CLASS_6_PYQ_DATA
+    : isClass7Student
+    ? CLASS_7_PYQ_DATA
+    : isClass8Student
+    ? CLASS_8_PYQ_DATA
+    : isClass9Student
+    ? CLASS_9_PYQ_DATA
+    : isClass10Student
     ? (isClass10Cbse ? CLASS_10_CBSE_PYQ_DATA : CLASS_10_PYQ_DATA)
     : isClass11Student
     ? CLASS_11_PYQ_DATA
     : (isClass12Cbse ? CLASS_12_CBSE_PYQ_DATA : CLASS_12_PYQ_DATA);
 
-  const subjectsList = isClass10Student
+  const subjectsList = isClass6Student
+    ? CLASS_6_SUBJECTS_LIST
+    : isClass7Student
+    ? CLASS_7_SUBJECTS_LIST
+    : isClass8Student
+    ? CLASS_8_SUBJECTS_LIST
+    : isClass9Student
+    ? CLASS_9_SUBJECTS_LIST
+    : isClass10Student
     ? (isClass10Cbse ? CLASS_10_CBSE_SUBJECTS_LIST : CLASS_10_SUBJECTS_LIST)
     : isClass11Student
     ? CLASS_11_SUBJECTS_LIST
@@ -401,8 +462,17 @@ export default function MaterialsScreen() {
         })),
       ];
     }
+    if (isClass6To9Student) {
+      return [
+        { id: 'all', label: 'All Exams' },
+        ...currentSubject.sections.map((sec) => ({
+          id: sec.id,
+          label: sec.title.replace(/\s*\([^)]*\)/g, '').trim() || sec.title,
+        })),
+      ];
+    }
     return CATEGORIES;
-  }, [isCbseSelected, currentSubject]);
+  }, [isCbseSelected, isClass6To9Student, currentSubject]);
 
   // Filter cards by category and search query
   const filteredSections = useMemo(() => {
@@ -571,7 +641,15 @@ export default function MaterialsScreen() {
                 </View>
 
                 <Text style={styles.heroTitle}>
-                  {isClass10Cbse
+                  {isClass6Student
+                    ? 'Class 6 Question Bank'
+                    : isClass7Student
+                    ? 'Class 7 Question Bank'
+                    : isClass8Student
+                    ? 'Class 8 Question Bank'
+                    : isClass9Student
+                    ? 'Class 9 Question Bank'
+                    : isClass10Cbse
                     ? 'Class 10 (CBSE) Question Bank'
                     : isClass10Student
                     ? 'Class 10 (SSLC) Question Bank'
@@ -582,7 +660,9 @@ export default function MaterialsScreen() {
                     : 'Class 12 (DHSE) Question Bank'}
                 </Text>
                 <Text style={styles.heroSub}>
-                  {isClass10Cbse
+                  {isClass6To9Student
+                    ? `Kerala State Board (Class ${isClass6Student ? '6' : isClass7Student ? '7' : isClass8Student ? '8' : '9'}) • First Term (Onam), Second Term (Christmas) & Annual Question Papers with Answer Keys.`
+                    : isClass10Cbse
                     ? 'CBSE Board Examinations (2013–2026) • Set-wise Official Question Papers & Marking Scheme Solutions.'
                     : isClass10Student
                     ? 'Kerala State Board (SSLC) • Past Board Exams, Model Tests, and Terminal Papers with Verified Keys.'
@@ -593,6 +673,9 @@ export default function MaterialsScreen() {
                     : 'DHSE Kerala State Board • Past Board Exams, Model Tests, and Terminal Papers from 2020 to 2026 with Verified Keys.'}
                 </Text>
               </View>
+
+              {/* Interactive Virtual Lab (Plus Two Chemistry — Fees Paid only) */}
+              {isClass12Student && <VirtualLabSection />}
 
               {/* Board / Syllabus Selector for Class 10 & Class 12 (State Board vs CBSE) */}
               {(isClass10Student || isClass12Student) && (

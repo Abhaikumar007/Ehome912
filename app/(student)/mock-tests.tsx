@@ -10,6 +10,12 @@ import { Colors } from '../../constants/colors';
 import { useAuth } from '../../lib/authContext';
 import { DataService } from '../../lib/dataService';
 import { getAppLogoSource } from '../../constants/seasonalTheme';
+import { DiagnosticQuizModal } from '../../components/DiagnosticQuizModal';
+import {
+  CS_DIAGNOSTIC_PILOT,
+  DiagnosticTestBlueprint,
+  EMI_DIAGNOSTIC_PILOT,
+} from '../../constants/diagnosticPilotData';
 
 type FilterType = 'All' | 'Upcoming' | 'Evaluated';
 
@@ -21,6 +27,7 @@ export default function MockTestsScreen() {
   const [tests, setTests] = useState<any[]>([]);
   const [refreshing, setRefreshing] = useState(false);
   const [expandedId, setExpandedId] = useState<string | null>(null);
+  const [activeDiagnostic, setActiveDiagnostic] = useState<DiagnosticTestBlueprint | null>(null);
 
   const rollNo = student?.rollNo || '';
 
@@ -109,6 +116,51 @@ export default function MockTestsScreen() {
             Teacher-curated tests, board mock exams & evaluated answer sheets.
           </Text>
         </View>
+
+        {/* Live Diagnostic Pilot Cards */}
+        <TouchableOpacity
+          style={[styles.diagCard, { backgroundColor: '#F0FDF4', borderColor: '#BBF7D0' }]}
+          onPress={() => setActiveDiagnostic(CS_DIAGNOSTIC_PILOT)}
+          activeOpacity={0.85}
+        >
+          <View style={styles.diagTopRow}>
+            <View style={[styles.diagPill, { backgroundColor: '#DCFCE7' }]}>
+              <Ionicons name="code-slash" size={11} color="#15803D" />
+              <Text style={[styles.diagPillText, { color: '#15803D' }]}>CS DIAGNOSTIC PILOT • BETA</Text>
+            </View>
+            <Text style={[styles.diagDuration, { color: '#166534' }]}>18 Qs • 25 min</Text>
+          </View>
+          <Text style={styles.diagTitle}>Class 12 Computer Science (Full Core)</Text>
+          <Text style={styles.diagSub}>
+            C++ Pointers, Stack, HTML/Hosting, JavaScript, PHP &amp; SQL — trap-aware behavioral diagnosis.
+          </Text>
+          <View style={styles.diagCtaRow}>
+            <Text style={[styles.diagCtaText, { color: '#15803D' }]}>Start CS Diagnostic</Text>
+            <Ionicons name="arrow-forward-circle" size={18} color="#15803D" />
+          </View>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.diagCard}
+          onPress={() => setActiveDiagnostic(EMI_DIAGNOSTIC_PILOT)}
+          activeOpacity={0.85}
+        >
+          <View style={styles.diagTopRow}>
+            <View style={styles.diagPill}>
+              <Ionicons name="analytics" size={11} color="#1D4ED8" />
+              <Text style={styles.diagPillText}>PHYSICS PILOT • BETA</Text>
+            </View>
+            <Text style={styles.diagDuration}>18 Qs • 25 min</Text>
+          </View>
+          <Text style={styles.diagTitle}>Electromagnetic Induction (Class 12 Physics)</Text>
+          <Text style={styles.diagSub}>
+            Instrumented quiz with certainty scoring, pacing traps &amp; instant behavioral diagnosis.
+          </Text>
+          <View style={styles.diagCtaRow}>
+            <Text style={styles.diagCtaText}>Start Physics Diagnostic</Text>
+            <Ionicons name="arrow-forward-circle" size={18} color="#1D4ED8" />
+          </View>
+        </TouchableOpacity>
 
         {/* Metrics Overview */}
         <View style={styles.statsRow}>
@@ -285,6 +337,16 @@ export default function MockTestsScreen() {
 
         <View style={{ height: 40 }} />
       </ScrollView>
+
+      {activeDiagnostic && (
+        <DiagnosticQuizModal
+          visible={!!activeDiagnostic}
+          blueprint={activeDiagnostic}
+          studentName={student?.name}
+          studentRollNo={student?.rollNo}
+          onClose={() => setActiveDiagnostic(null)}
+        />
+      )}
     </SafeAreaView>
   );
 }
@@ -468,4 +530,34 @@ const styles = StyleSheet.create({
   emptyState: { alignItems: 'center', justifyContent: 'center', paddingVertical: 48, gap: 10 },
   emptyTitle: { fontSize: 16, fontFamily: 'Inter_600SemiBold', color: Colors.textPrimary },
   emptyDesc: { fontSize: 13, fontFamily: 'Inter_400Regular', color: Colors.textMuted, textAlign: 'center', paddingHorizontal: 32 },
+
+  diagCard: {
+    backgroundColor: '#EFF6FF',
+    borderRadius: 16,
+    borderWidth: 1.5,
+    borderColor: '#BFDBFE',
+    padding: 14,
+    marginBottom: 16,
+  },
+  diagTopRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 6,
+  },
+  diagPill: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 4,
+    backgroundColor: '#DBEAFE',
+    paddingHorizontal: 8,
+    paddingVertical: 3,
+    borderRadius: 999,
+  },
+  diagPillText: { fontSize: 10, fontFamily: 'Inter_700Bold', color: '#1D4ED8', letterSpacing: 0.4 },
+  diagDuration: { fontSize: 11, fontFamily: 'Inter_600SemiBold', color: '#1E40AF' },
+  diagTitle: { fontSize: 15, fontFamily: 'Inter_700Bold', color: '#0F172A', marginBottom: 4 },
+  diagSub: { fontSize: 12, fontFamily: 'Inter_400Regular', color: '#334155', lineHeight: 17, marginBottom: 10 },
+  diagCtaRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
+  diagCtaText: { fontSize: 13, fontFamily: 'Inter_700Bold', color: '#1D4ED8' },
 });

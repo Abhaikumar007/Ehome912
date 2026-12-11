@@ -284,6 +284,12 @@ export default function DashboardScreen() {
       if (cls && Array.isArray(cls)) setClasses(cls);
       if (pubDates && Array.isArray(pubDates)) setPublishedDates(pubDates);
       setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
       if (att) setAttSummary(att);
       if (fees) setFeesSummary(fees);
       setAcademicAlert(alert || null);
@@ -306,6 +312,12 @@ export default function DashboardScreen() {
         console.log('[Realtime] Announcement change detected:', payload);
         DataService.getAnnouncements(true, student?.class, true, student?.syllabus).then((anns) => {
           setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
         });
         DataService.getAcademicAlert(student?.class, student?.syllabus).then((alt) => {
           setAcademicAlert(alt || null);
@@ -401,6 +413,12 @@ export default function DashboardScreen() {
         });
         DataService.getAnnouncements(true, student?.class, true, student?.syllabus).then((anns) => {
           setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
         });
         DataService.getPublishedTimetableDates().then((dates) => {
           if (dates) setPublishedDates(dates);
@@ -417,6 +435,12 @@ export default function DashboardScreen() {
         });
         DataService.getAnnouncements(true, student?.class, true, student?.syllabus).then((anns) => {
           setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
         });
         DataService.getNotifications(rollNo, student?.class, student?.syllabus).then((notifs) => {
           if (notifs) setHasUnreadNotifs(notifs.some((n: any) => n.unread));
@@ -433,6 +457,12 @@ export default function DashboardScreen() {
         });
         DataService.getAnnouncements(true, student?.class, true, student?.syllabus).then((anns) => {
           setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
         });
       })
       .on('broadcast', { event: 'announcement_rejected' }, async () => {
@@ -445,6 +475,12 @@ export default function DashboardScreen() {
         });
         DataService.getAnnouncements(true, student?.class, true, student?.syllabus).then((anns) => {
           setAnnouncementsList(anns || []);
+      if (Array.isArray(anns) && anns.length > 0 && rollNo) {
+        DataService.recordAnnouncementViews(
+          anns.map((a: any) => String(a.id || '')),
+          { rollNo, name: student?.name, class: student?.class }
+        );
+      }
         });
       })
       .subscribe();

@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, StyleSheet, Dimensions, StatusBar, TouchableWithoutFeedback } from 'react-native';
+import { View, StyleSheet, Dimensions, TouchableWithoutFeedback } from 'react-native';
+import { StatusBar } from 'expo-status-bar';
 import LottieView from 'lottie-react-native';
 import { useRouter } from 'expo-router';
 import { DataService } from '../lib/dataService';
@@ -70,7 +71,7 @@ export default function Index() {
   return (
     <TouchableWithoutFeedback onPress={handlePress}>
       <View style={[styles.container, { backgroundColor: splashBg }]}>
-        <StatusBar barStyle="dark-content" backgroundColor={splashBg} translucent />
+        <StatusBar style="dark" />
         <LottieView
           ref={animationRef}
           source={getSplashLottieSource()}

@@ -100,6 +100,11 @@ export default function NotificationsScreen() {
           time: r.time,
           unread: r.unread,
         })));
+        // Silently log read receipts for Admin Master Hub
+        DataService.recordAnnouncementViews(
+          res.map((r: any) => String(r.id || '')),
+          { rollNo, name: student?.name, class: studentClass }
+        );
       }
     } catch {
       // ignore
