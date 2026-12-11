@@ -2074,7 +2074,7 @@
         if (bodyEl) bodyEl.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading live timetable views...</div>';
 
         const sb = _getSb();
-        let viewers = [];
+        let allViewers = [];
         if (sb) {
             try {
                 const { data, error } = await sb
@@ -2083,14 +2083,37 @@
                     .eq('announcement_id', annId)
                     .order('viewed_at', { ascending: false });
                 if (!error && Array.isArray(data)) {
-                    viewers = data;
+                    allViewers = data;
                 }
             } catch (e) {
                 console.warn('[TimetableViewers] fetch warning:', e);
             }
         }
 
-        // Filter viewers & roster by active class filter if selected
+        // Split into Faculty vs Students
+        const isFacRow = (v) =>
+            String(v.student_class || '').toLowerCase() === 'faculty' ||
+            String(v.roll_no || '').toUpperCase().startsWith('FAC:');
+
+        const facultyViewers = allViewers.filter(isFacRow);
+        let viewers = allViewers.filter(v => !isFacRow(v));
+
+        // Compare Faculty against loaded _assignedTeachers roster
+        const facSeenKeys = new Set();
+        facultyViewers.forEach(v => {
+            const rawRoll = String(v.roll_no || '').replace(/^FAC:/i, '').toLowerCase().trim();
+            const rawName = String(v.student_name || '').toLowerCase().trim();
+            if (rawRoll) facSeenKeys.add(rawRoll);
+            if (rawName) facSeenKeys.add(rawName);
+        });
+        const facultyRoster = Array.isArray(_assignedTeachers) ? _assignedTeachers : [];
+        const facultyNotSeen = facultyRoster.filter(t => {
+            const tid = String(t.id || '').toLowerCase().trim();
+            const tname = String(t.name || '').toLowerCase().trim();
+            return !( (tid && facSeenKeys.has(tid)) || (tname && facSeenKeys.has(tname)) );
+        });
+
+        // Filter student viewers & roster by active class filter if selected
         let roster = (typeof currentStudents !== 'undefined' && Array.isArray(currentStudents) && currentStudents.length > 0)
             ? currentStudents
             : (() => { try { return JSON.parse(localStorage.getItem('students')) || []; } catch { return []; } })();
@@ -2107,12 +2130,47 @@
             return r && !seenRolls.has(r);
         });
 
-        let html = '<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:8px;">'
-            + '<span class="badge badge-success px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-check-circle mr-1"></i>Watched / Seen: ' + viewers.length + '</span>'
-            + '<span class="badge badge-secondary px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-clock mr-1"></i>Not Seen Yet: ' + notSeen.length + '</span>'
+        let html = '<div class="d-flex flex-wrap align-items-center mb-3" style="gap:8px;">'
+            + '<span class="badge badge-primary px-3 py-2" style="font-size:0.82rem;"><i class="fas fa-chalkboard-teacher mr-1"></i>Faculty Seen: ' + facultyViewers.length + '</span>'
+            + '<span class="badge badge-light border text-muted px-2 py-2" style="font-size:0.82rem;">Faculty Unseen: ' + facultyNotSeen.length + '</span>'
+            + '<span class="badge badge-success px-3 py-2" style="font-size:0.82rem;"><i class="fas fa-user-graduate mr-1"></i>Students Seen: ' + viewers.length + '</span>'
+            + '<span class="badge badge-secondary px-2 py-2" style="font-size:0.82rem;">Students Unseen: ' + notSeen.length + '</span>'
             + '</div>';
 
-        html += '<h6 class="font-weight-bold text-success mb-2"><i class="fas fa-eye mr-1"></i>Seen By (' + viewers.length + ')</h6>';
+        // 1. Faculty Seen / Unseen
+        html += '<div class="mb-4 pb-3 border-bottom">';
+        html += '<h6 class="font-weight-bold text-primary mb-2"><i class="fas fa-chalkboard-teacher mr-1"></i>Faculty Seen (' + facultyViewers.length + ')</h6>';
+        if (facultyViewers.length === 0) {
+            html += '<p class="small text-muted mb-2">No faculty members have viewed the timetable for ' + esc(_friendlyDate(dateIso)) + ' yet.</p>';
+        } else {
+            html += '<div class="list-group mb-2">';
+            facultyViewers.forEach(v => {
+                const t = v.viewed_at ? new Date(v.viewed_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+                const cleanId = String(v.roll_no || '').replace(/^FAC:/i, '');
+                html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center">'
+                    + '<div><strong class="text-dark">' + esc(v.student_name || cleanId) + '</strong> '
+                    + '<span class="badge badge-primary ml-1" style="font-size:0.7rem;">Faculty</span></div>'
+                    + '<small class="text-primary font-weight-bold">' + esc(t) + '</small>'
+                    + '</div>';
+            });
+            html += '</div>';
+        }
+
+        if (facultyNotSeen.length > 0) {
+            html += '<h6 class="font-weight-bold text-muted mb-2 mt-2" style="font-size:0.85rem;"><i class="fas fa-user-clock mr-1"></i>Faculty Not Seen Yet (' + facultyNotSeen.length + ')</h6>';
+            html += '<div class="list-group">';
+            facultyNotSeen.forEach(f => {
+                html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center bg-light">'
+                    + '<span class="text-dark">' + esc(f.name || f.id) + '</span>'
+                    + '<span class="badge badge-light border text-muted">Unseen</span>'
+                    + '</div>';
+            });
+            html += '</div>';
+        }
+        html += '</div>';
+
+        // 2. Students Seen / Unseen
+        html += '<h6 class="font-weight-bold text-success mb-2"><i class="fas fa-eye mr-1"></i>Students Seen (' + viewers.length + ')</h6>';
         if (viewers.length === 0) {
             html += '<p class="small text-muted mb-3">No students have viewed the timetable for ' + esc(_friendlyDate(dateIso)) + ' yet.</p>';
         } else {
@@ -2128,7 +2186,7 @@
             html += '</div>';
         }
 
-        html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-user-clock mr-1"></i>Not Seen Yet (' + notSeen.length + ')</h6>';
+        html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-user-clock mr-1"></i>Students Not Seen Yet (' + notSeen.length + ')</h6>';
         if (notSeen.length === 0) {
             html += '<p class="small text-success mb-0"><i class="fas fa-check mr-1"></i>Everyone has viewed this timetable!</p>';
         } else {
