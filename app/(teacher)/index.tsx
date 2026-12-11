@@ -569,6 +569,21 @@ export default function TeacherHomeScreen() {
   }, [adminClasses, activeTeacher, targetDateInfo.iso, dateOffset]);
   const assignedTodayClasses = assignedClasses;
 
+  // Silently log faculty timetable view for Admin Master Hub (non-blocking)
+  useEffect(() => {
+    if (!activeTeacher || !targetDateInfo?.iso) return;
+    if (
+      assignedClasses.length > 0 ||
+      adminClasses.some((c: any) => c.published !== false && c.class_date === targetDateInfo.iso)
+    ) {
+      const facKey = `FAC:${String(activeTeacher.id || activeTeacher.name || '').trim()}`;
+      DataService.recordAnnouncementViews(
+        [`timetable_${targetDateInfo.iso}`],
+        { rollNo: facKey, name: activeTeacher.name || 'Faculty', class: 'Faculty' }
+      );
+    }
+  }, [activeTeacher?.id, activeTeacher?.name, targetDateInfo?.iso, assignedClasses.length, adminClasses.length]);
+
   const getTeacherOpinionSubjects = (teacher: TeacherProfile): string[] => {
     if (!teacher) return ['Mathematics', 'Physics', 'Chemistry', 'Biology', 'Computer Science'];
     if (
