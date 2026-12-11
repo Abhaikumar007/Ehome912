@@ -589,6 +589,17 @@ export default function DashboardScreen() {
   const isFuture = dateOffset > 0;
   const isTimetablePublished = publishedDates.includes(targetDateIsoStr);
 
+  // Silently log timetable view for Admin Master Hub (non-blocking)
+  useEffect(() => {
+    if (!rollNo || !targetDateIsoStr) return;
+    if (displayedClasses.length > 0 || isTimetablePublished) {
+      DataService.recordAnnouncementViews(
+        [`timetable_${targetDateIsoStr}`],
+        { rollNo, name: student?.name, class: student?.class }
+      );
+    }
+  }, [rollNo, targetDateIsoStr, displayedClasses.length, isTimetablePublished, student?.name, student?.class]);
+
   if (authLoading) {
     return (
       <View style={{ flex: 1, backgroundColor: Colors.background, alignItems: 'center', justifyContent: 'center' }}>
