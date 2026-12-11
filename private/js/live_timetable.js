@@ -591,6 +591,11 @@
 
                             <!-- Specific Date Picker -->
                             <input type="date" class="form-control form-control-sm" id="liveCustomDatePicker" value="${_activeCustomDate}" style="width:145px; border-radius:6px;" title="Pick specific date" onchange="window.filterLiveDate('custom', this.value, '${containerId}')">
+
+                            <!-- Timetable Seen By Eye Button -->
+                            <button type="button" class="btn btn-sm btn-outline-success font-weight-bold" style="border-radius:6px; white-space:nowrap;" onclick="window.openTimetableViewersModal()" title="See which students watched this timetable in the app">
+                                <i class="fas fa-eye mr-1"></i> Seen
+                            </button>
                         </div>
 
                         <!-- Right: Search Bar -->
@@ -1986,6 +1991,162 @@
             }, 1000);
         };
     }
+
+    // ── Timetable Read Receipts (Eye Icon Modal — Additive) ─────────────
+    function _getActiveTimetableDateIso() {
+        const now = new Date();
+        const pad = (n) => String(n).padStart(2, '0');
+        const fmt = (d) => `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+        if (_activeFilterDate === 'custom' && _activeCustomDate) return _activeCustomDate;
+        if (_activeFilterDate === 'tomorrow') {
+            const t = new Date(now); t.setDate(t.getDate() + 1); return fmt(t);
+        }
+        if (_activeFilterDate === 'yesterday') {
+            const y = new Date(now); y.setDate(y.getDate() - 1); return fmt(y);
+        }
+        return fmt(now);
+    }
+
+    window.closeTimetableViewersModal = function () {
+        const modal = document.getElementById('ttViewersModal');
+        if (modal) {
+            modal.classList.remove('show');
+            modal.style.display = 'none';
+        }
+        const bd = document.getElementById('ttViewersBackdrop');
+        if (bd) bd.remove();
+    };
+
+    window.openTimetableViewersModal = async function (overrideDateIso) {
+        const dateIso = overrideDateIso || _getActiveTimetableDateIso();
+        const annId = 'timetable_' + dateIso;
+        const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+
+        let modal = document.getElementById('ttViewersModal');
+        if (!modal) {
+            modal = document.createElement('div');
+            modal.id = 'ttViewersModal';
+            modal.className = 'modal fade';
+            modal.tabIndex = -1;
+            modal.setAttribute('role', 'dialog');
+            modal.innerHTML = `
+                <div class="modal-dialog modal-dialog-centered modal-lg modal-dialog-scrollable" role="document">
+                    <div class="modal-content border-0 shadow-lg" style="border-radius: 14px; overflow: hidden;">
+                        <div class="modal-header bg-success text-white py-3">
+                            <h6 class="modal-title font-weight-bold mb-0">
+                                <i class="fas fa-eye mr-2"></i><span id="ttViewersTitle">Timetable Viewers</span>
+                            </h6>
+                            <button type="button" class="close text-white" onclick="window.closeTimetableViewersModal()" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body" id="ttViewersBody" style="max-height: 70vh; overflow-y: auto;">
+                            <div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading viewers...</div>
+                        </div>
+                        <div class="modal-footer py-2 bg-light">
+                            <button type="button" class="btn btn-sm btn-outline-success" id="ttViewersRefreshBtn">
+                                <i class="fas fa-sync-alt mr-1"></i>Refresh
+                            </button>
+                            <button type="button" class="btn btn-sm btn-secondary" onclick="window.closeTimetableViewersModal()">Close</button>
+                        </div>
+                    </div>
+                </div>`;
+            document.body.appendChild(modal);
+        }
+
+        const titleEl = document.getElementById('ttViewersTitle');
+        const clsLabel = _activeFilterClass && _activeFilterClass !== 'all' ? ' • Class ' + _activeFilterClass : ' • All Classes';
+        if (titleEl) titleEl.textContent = 'Timetable Seen: ' + _friendlyDate(dateIso) + clsLabel;
+        const refreshBtn = document.getElementById('ttViewersRefreshBtn');
+        if (refreshBtn) refreshBtn.onclick = () => window.openTimetableViewersModal(dateIso);
+
+        if (!document.getElementById('ttViewersBackdrop')) {
+            const bd = document.createElement('div');
+            bd.id = 'ttViewersBackdrop';
+            bd.className = 'modal-backdrop fade show';
+            bd.onclick = window.closeTimetableViewersModal;
+            document.body.appendChild(bd);
+        }
+        modal.style.display = 'block';
+        modal.classList.add('show');
+
+        const bodyEl = document.getElementById('ttViewersBody');
+        if (bodyEl) bodyEl.innerHTML = '<div class="text-center py-4 text-muted"><i class="fas fa-spinner fa-spin mr-2"></i>Loading live timetable views...</div>';
+
+        const sb = _getSb();
+        let viewers = [];
+        if (sb) {
+            try {
+                const { data, error } = await sb
+                    .from('announcement_views')
+                    .select('roll_no, student_name, student_class, viewed_at')
+                    .eq('announcement_id', annId)
+                    .order('viewed_at', { ascending: false });
+                if (!error && Array.isArray(data)) {
+                    viewers = data;
+                }
+            } catch (e) {
+                console.warn('[TimetableViewers] fetch warning:', e);
+            }
+        }
+
+        // Filter viewers & roster by active class filter if selected
+        let roster = (typeof currentStudents !== 'undefined' && Array.isArray(currentStudents) && currentStudents.length > 0)
+            ? currentStudents
+            : (() => { try { return JSON.parse(localStorage.getItem('students')) || []; } catch { return []; } })();
+
+        if (_activeFilterClass && _activeFilterClass !== 'all') {
+            const targetNum = String(_activeFilterClass).replace(/[^0-9]/g, '');
+            viewers = viewers.filter(v => String(v.student_class || '').replace(/[^0-9]/g, '') === targetNum);
+            roster = roster.filter(s => String(s.class || s.class_name || '').replace(/[^0-9]/g, '') === targetNum);
+        }
+
+        const seenRolls = new Set(viewers.map(v => String(v.roll_no || '').toUpperCase().trim()));
+        const notSeen = roster.filter(s => {
+            const r = String(s.rollNo || s.roll_no || s.id || '').toUpperCase().trim();
+            return r && !seenRolls.has(r);
+        });
+
+        let html = '<div class="d-flex justify-content-between align-items-center mb-3 flex-wrap" style="gap:8px;">'
+            + '<span class="badge badge-success px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-check-circle mr-1"></i>Watched / Seen: ' + viewers.length + '</span>'
+            + '<span class="badge badge-secondary px-3 py-2" style="font-size:0.85rem;"><i class="fas fa-clock mr-1"></i>Not Seen Yet: ' + notSeen.length + '</span>'
+            + '</div>';
+
+        html += '<h6 class="font-weight-bold text-success mb-2"><i class="fas fa-eye mr-1"></i>Seen By (' + viewers.length + ')</h6>';
+        if (viewers.length === 0) {
+            html += '<p class="small text-muted mb-3">No students have viewed the timetable for ' + esc(_friendlyDate(dateIso)) + ' yet.</p>';
+        } else {
+            html += '<div class="list-group mb-3">';
+            viewers.forEach(v => {
+                const t = v.viewed_at ? new Date(v.viewed_at).toLocaleString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' }) : '';
+                html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center">'
+                    + '<div><strong class="text-dark">' + esc(v.student_name || v.roll_no) + '</strong> '
+                    + '<small class="text-muted">(' + esc(v.roll_no) + (v.student_class ? ' • ' + esc(v.student_class) : '') + ')</small></div>'
+                    + '<small class="text-success font-weight-bold">' + esc(t) + '</small>'
+                    + '</div>';
+            });
+            html += '</div>';
+        }
+
+        html += '<h6 class="font-weight-bold text-muted mb-2"><i class="fas fa-user-clock mr-1"></i>Not Seen Yet (' + notSeen.length + ')</h6>';
+        if (notSeen.length === 0) {
+            html += '<p class="small text-success mb-0"><i class="fas fa-check mr-1"></i>Everyone has viewed this timetable!</p>';
+        } else {
+            html += '<div class="list-group">';
+            notSeen.forEach(s => {
+                const roll = s.rollNo || s.roll_no || s.id || '';
+                const cls = s.class || s.class_name || '';
+                html += '<div class="list-group-item py-2 px-3 d-flex justify-content-between align-items-center bg-light">'
+                    + '<div><span class="text-dark">' + esc(s.name || roll) + '</span> '
+                    + '<small class="text-muted">(' + esc(roll) + (cls ? ' • Class ' + esc(String(cls).replace(/class\s*/i, '')) : '') + ')</small></div>'
+                    + '<span class="badge badge-light border text-muted">Unseen</span>'
+                    + '</div>';
+            });
+            html += '</div>';
+        }
+
+        if (bodyEl) bodyEl.innerHTML = html;
+    };
 
     // Auto-init if container exists on page load
     document.addEventListener('DOMContentLoaded', function () {
