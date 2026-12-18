@@ -1179,8 +1179,8 @@ export const DataService = {
         if (!effectiveSyllabus || !effectiveSubjects) {
           try {
             const { data: stuData } = await withTimeout(
-              supabase.from('students').select('board, batch, school, subjects').eq('roll_no', rollNo).maybeSingle(),
-              3500
+              supabase.from('students').select('*').eq('roll_no', rollNo).maybeSingle(),
+              4000
             ) as any;
             if (stuData) {
               if (!effectiveSyllabus) {
@@ -1223,20 +1223,22 @@ export const DataService = {
 
     const cleanSubKey = (effectiveSubjects || 'all').replace(/[^a-zA-Z0-9]/g, '_');
     const cacheKey = `classes_${rollNo}_${effectiveSyllabus}_${cleanSubKey}`;
-    const cached = forceFresh ? null : await getCached<any[]>(cacheKey);
+    // Always load cached copy as a safety fallback if fresh network fetch times out
+    const cached = await getCached<any[]>(cacheKey);
 
     try {
       const cleanClass = (studentClass || '').replace(/[^0-9]/g, '');
       const gradeStr = cleanClass ? `Class ${cleanClass}` : (studentClass || 'Class 12');
 
-      // Unified single query matching both student roll number and student class grade
+      // Unified single query matching both student roll number and student class grade (newest first)
       const query = supabase
         .from('classes')
         .select('*')
         .or(`roll_no.eq.${rollNo},roll_no.eq.${gradeStr},class_grade.eq.${gradeStr},class_grade.eq.${studentClass || gradeStr}`)
-        .order('created_at', { ascending: true });
+        .order('created_at', { ascending: false })
+        .limit(250);
 
-      const { data, error } = await withTimeout(query, 5000) as any;
+      const { data, error } = await withTimeout(query, 10000) as any;
 
       if (!error && Array.isArray(data)) {
         // Filter strictly by target syllabus:
@@ -1260,11 +1262,10 @@ export const DataService = {
           );
         }
 
-        // Deduplicate so each subject on a given date appears EXACTLY ONCE (latest schedule takes precedence)
+        // Deduplicate so each subject on a given date appears EXACTLY ONCE (newest row first)
         const seen = new Set<string>();
         const deduplicated: any[] = [];
-        const reversed = [...syllabusFiltered].reverse();
-        for (const c of reversed) {
+        for (const c of syllabusFiltered) {
           const normSubject = (c.subject || '').trim().toLowerCase();
           const normDate = (c.class_date || '').trim();
           const normTime = (c.time || '').trim().toLowerCase();
@@ -1362,10 +1363,15 @@ export const DataService = {
   async getPublishedTimetableDates(): Promise<string[]> {
     const cacheKey = 'published_timetable_dates';
     try {
-      const { data, error } = await supabase
-        .from('classes')
-        .select('class_date')
-        .eq('published', true);
+      const { data, error } = await withTimeout(
+        supabase
+          .from('classes')
+          .select('class_date')
+          .eq('published', true)
+          .order('created_at', { ascending: false })
+          .limit(250),
+        8000
+      ) as any;
 
       if (!error && Array.isArray(data)) {
         const dates = Array.from(

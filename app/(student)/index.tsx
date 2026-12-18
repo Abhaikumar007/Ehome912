@@ -405,7 +405,7 @@ export default function DashboardScreen() {
       .on('broadcast', { event: 'exam_deleted' }, async (event) => {
         console.log('[Realtime] Exam deleted broadcast received:', event?.payload);
         await DataService.clearClassesCache(rollNo, student?.syllabus);
-        DataService.getClasses(rollNo, student?.class, student?.syllabus).then((cls) => {
+        DataService.getClasses(rollNo, student?.class, student?.syllabus, student?.subjects, true).then((cls) => {
           if (cls) setClasses(cls);
         });
         DataService.getAcademicAlert(student?.class, student?.syllabus).then((alt) => {
@@ -449,7 +449,7 @@ export default function DashboardScreen() {
       .on('broadcast', { event: 'announcement_deleted' }, async (event) => {
         console.log('[Realtime] Announcement deleted broadcast received:', event?.payload);
         await DataService.clearClassesCache(rollNo, student?.syllabus);
-        DataService.getClasses(rollNo, student?.class, student?.syllabus).then((cls) => {
+        DataService.getClasses(rollNo, student?.class, student?.syllabus, student?.subjects, true).then((cls) => {
           if (cls) setClasses(cls);
         });
         DataService.getAcademicAlert(student?.class, student?.syllabus).then((alt) => {
@@ -467,7 +467,7 @@ export default function DashboardScreen() {
       })
       .on('broadcast', { event: 'announcement_rejected' }, async () => {
         await DataService.clearClassesCache(rollNo, student?.syllabus);
-        DataService.getClasses(rollNo, student?.class, student?.syllabus).then((cls) => {
+        DataService.getClasses(rollNo, student?.class, student?.syllabus, student?.subjects, true).then((cls) => {
           if (cls) setClasses(cls);
         });
         DataService.getAcademicAlert(student?.class, student?.syllabus).then((alt) => {
@@ -503,12 +503,22 @@ export default function DashboardScreen() {
     setRefreshing(true);
     setGreeting(getDynamicGreeting());
     try {
-      await Promise.all([
-        refreshAuth(),
-        loadData(true),
-        DataService.getAnnouncements(true, student?.class, true, student?.syllabus),
-        DataService.getAcademicAlert(student?.class, student?.syllabus),
-      ]);
+      // Refresh student profile first so class/syllabus/subjects are up to date
+      await refreshAuth().catch(() => {});
+      await DataService.clearClassesCache(rollNo, student?.syllabus).catch(() => {});
+      await loadData(true);
+
+      // If it's after 7 PM and user is still on Today, automatically show Tomorrow when published
+      if (new Date().getHours() >= 19 && dateOffset === 0) {
+        const tmr = new Date();
+        tmr.setDate(tmr.getDate() + 1);
+        const tmrIso = `${tmr.getFullYear()}-${String(tmr.getMonth() + 1).padStart(2, '0')}-${String(tmr.getDate()).padStart(2, '0')}`;
+        const freshDates: string[] = await DataService.getPublishedTimetableDates().catch(() => [] as string[]);
+        if (freshDates.includes(tmrIso)) {
+          setPublishedDates(freshDates);
+          setDateOffset(1);
+        }
+      }
     } catch (e) {
       console.warn('[DashboardScreen] Refresh error:', e);
     } finally {
