@@ -390,12 +390,12 @@ async function refreshMasterData(isRealtime) {
                 .select('*')
                 .order('created_at', { ascending: false });
 
-            // Fetch live fees_records to get exact fee figures
+            // Fetch live fees_records to get exact fee metadata (loyalty_months.__monthly_fee)
             let feeMap = new Map();
             try {
                 const { data: feeRows, error: feeErr } = await sb
                     .from('fees_records')
-                    .select('roll_no, current_due, due_date, days_left, recent_payments');
+                    .select('roll_no, current_due, due_date, days_left, recent_payments, loyalty_months');
                 if (!feeErr && Array.isArray(feeRows)) {
                     feeRows.forEach(fr => {
                         if (fr.roll_no) feeMap.set(String(fr.roll_no).toUpperCase().trim(), fr);
@@ -424,13 +424,21 @@ async function refreshMasterData(isRealtime) {
                         const feeRec = feeMap.get(cleanRoll);
                         const sClass = s.class || s.class_name || '10';
                         const stdFee = getStandardClassFee(sClass);
-                        const actualFee = feeRec ? (Number(feeRec.current_due) || stdFee) : (Number(s.monthly_fee || s.amount || s.fee) || stdFee);
+                        // Resolve true custom monthly fee: students.monthly_fee -> loyalty_months.__monthly_fee -> class default
+                        // NEVER use feeRec.current_due (which is 0 when paid, or 2x when 2 months overdue!)
+                        let loyaltyFee = 0;
+                        if (feeRec && Array.isArray(feeRec.loyalty_months)) {
+                            const fTag = feeRec.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
+                            if (fTag) loyaltyFee = Number(fTag.__monthly_fee || fTag.fee_standard) || 0;
+                        }
+                        const actualFee = Number(s.monthly_fee || s.amount || s.fee) || loyaltyFee || stdFee;
 
                         return {
                             rollNo: roll,
                             name: s.name || '',
                             class: sClass,
                             phone: s.phone || '',
+                            monthly_fee: actualFee,
                             fee: actualFee,
                             amount: actualFee,
                             subjects: Array.isArray(s.subjects) ? s.subjects : (s.subjects ? String(s.subjects).split(',').map(x => x.trim()) : []),
@@ -2375,16 +2383,23 @@ async function _executeMonthlyFeeCycleGeneration() {
             const rollNo = s.rollNo || s.roll_no || s.id || ('EDU-C10-' + String(idx + 1).padStart(3, '0'));
             const sClass = s.class || s.class_name || '10';
             const stdFee = getStandardClassFee(sClass);
-            const monthlyFee = Number(s.amount || s.fee) || stdFee;
 
+            // Calculate dues strictly from student's joining date, true monthly fee & existing payments
+            const rollKey = String(rollNo).toUpperCase().trim();
+            const fRec = feeMap.get(rollKey) || null;
+            let savedLoyaltyFee = 0;
+            if (fRec && Array.isArray(fRec.loyalty_months)) {
+                const fTag = fRec.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
+                if (fTag) savedLoyaltyFee = Number(fTag.__monthly_fee || fTag.fee_standard) || 0;
+            }
+            const monthlyFee = Number(s.monthly_fee || s.amount || s.fee) || savedLoyaltyFee || stdFee;
+
+            s.monthly_fee = monthlyFee;
             s.amount = monthlyFee;
             s.fee = monthlyFee;
             s.class = sClass;
             totalCycleAmount += monthlyFee;
 
-            // Calculate dues strictly from student's joining date & existing payments
-            const rollKey = String(rollNo).toUpperCase().trim();
-            const fRec = feeMap.get(rollKey) || null;
             const pmts = Array.isArray(fRec?.recent_payments) ? fRec.recent_payments : [];
             const isDemo = rollKey === 'EDU-2026-DEMO';
             const isCyclePaid = pmts.some(p => p && p.status !== 'pending_verification' && String(p.fullMonth || '').toLowerCase() === String(cycleMonth).toLowerCase());
@@ -2749,7 +2764,12 @@ async function markStudentsPaidUpToMonth() {
 
             const sClass = s.class || s.class_name || '10';
             const stdFee = getStandardClassFee(sClass);
-            const monthlyFee = Number(s.amount || s.fee) || stdFee;
+            let savedLoyaltyFee = 0;
+            if (fRec && Array.isArray(fRec.loyalty_months)) {
+                const fTag = fRec.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
+                if (fTag) savedLoyaltyFee = Number(fTag.__monthly_fee || fTag.fee_standard) || 0;
+            }
+            const monthlyFee = Number(s.monthly_fee || s.amount || s.fee) || savedLoyaltyFee || stdFee;
 
             // Merge recent_payments
             const existingPayments = Array.isArray(fRec?.recent_payments) ? [...fRec.recent_payments] : [];
