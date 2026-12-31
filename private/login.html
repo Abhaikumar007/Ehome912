@@ -414,6 +414,9 @@
             if (reason === 'logout') {
                 banner.className = 'banner-notice info';
                 banner.innerHTML = '<i class="fas fa-check-circle"></i> You have safely signed out.';
+            } else if (reason === 'auth_required') {
+                banner.className = 'banner-notice info';
+                banner.innerHTML = '<i class="fas fa-lock"></i> Please sign in to access the Edu Home Faculty Portal.';
             } else if (reason === 'expired') {
                 banner.className = 'banner-notice warning';
                 banner.innerHTML = '<i class="fas fa-history"></i> Your 60-day session has expired. Please enter the PIN.';
@@ -570,6 +573,13 @@
                         window.location.replace('index.html');
                     }, 500);
 
+                } else if (res.status === 429) {
+                    pinInput.value = '';
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = '<i class="fas fa-sign-in-alt"></i> Sign In to Portal';
+                    const safeMsg = String((data && data.error) || 'Too many failed attempts. Please wait before trying again.')
+                        .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+                    showFeedback('lockout', '<i class="fas fa-lock"></i> ' + safeMsg);
                 } else {
                     // ❌ INCORRECT PIN
                     handleFailedAttempt();

@@ -9,4 +9,9 @@ keam_previous_year_question_papers/
 # private/js/config.js
 
 *.bak
+*.diff
+.env
+.env.*
 backups/
+scripts/__pycache__/
+study-materials/*checkpoint*.json

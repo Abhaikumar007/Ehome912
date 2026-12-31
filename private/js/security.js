@@ -102,10 +102,17 @@
         });
     }
 
-    // Expose global logout function
-    window.eduHomeLogout = function () {
+    // Expose global logout function (clears both localStorage and server HttpOnly session cookie)
+    window.eduHomeLogout = async function () {
         if (confirm('Are you sure you want to sign out of the Edu Home Portal?')) {
             localStorage.removeItem(STORAGE_KEY);
+            try {
+                await fetch(AUTH_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ action: 'logout' })
+                });
+            } catch (e) {}
             window.location.replace('login.html?reason=logout');
         }
     };

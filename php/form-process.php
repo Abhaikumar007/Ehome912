@@ -1,78 +1,71 @@
 <?php
 
-$errorMSG = "";
-
-// NAME
-if (empty($_POST["name"])) {
-    $errorMSG = "Name is required ";
-} else {
-    $name = $_POST["name"];
+if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+    http_response_code(405);
+    exit('Method not allowed.');
 }
 
-// EMAIL
-if (empty($_POST["email"])) {
-    $errorMSG .= "Email is required ";
-} else {
-    $email = $_POST["email"];
+function clean_line($value) {
+    $str = trim((string)($value ?? ''));
+    return str_replace(["\r", "\n", "\0"], ' ', $str);
 }
 
-// MSG Guest
-if (empty($_POST["guest"])) {
-    $errorMSG .= "Subject is required ";
-} else {
-    $guest = $_POST["guest"];
+$errors = [];
+
+$name        = clean_line($_POST['name'] ?? '');
+$email       = clean_line($_POST['email'] ?? '');
+$msg_subject = clean_line($_POST['msg_subject'] ?? '');
+$guest       = clean_line($_POST['guest'] ?? '');
+$event       = clean_line($_POST['event'] ?? '');
+$message     = trim(str_replace("\0", '', (string)($_POST['message'] ?? '')));
+
+if ($name === '')    $errors[] = 'Name is required.';
+if ($email === '' || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
+    $errors[] = 'A valid email is required.';
+}
+if ($msg_subject === '' && $guest === '' && $event === '') {
+    $errors[] = 'Subject is required.';
+}
+if ($message === '') $errors[] = 'Message is required.';
+
+if (!empty($errors)) {
+    http_response_code(400);
+    echo implode(' ', $errors);
+    exit;
 }
 
+// Cap lengths to prevent abuse
+$name        = substr($name, 0, 120);
+$msg_subject = substr($msg_subject, 0, 200);
+$guest       = substr($guest, 0, 200);
+$event       = substr($event, 0, 200);
+$message     = substr($message, 0, 4000);
 
-// MSG Event
-if (empty($_POST["event"])) {
-    $errorMSG .= "Subject is required ";
+$EmailTo = 'armanmia7@gmail.com';
+$Subject = 'New Message Received';
+
+$Body  = "Name: {$name}\n";
+$Body .= "Email: {$email}\n";
+if ($msg_subject !== '') $Body .= "Subject: {$msg_subject}\n";
+if ($guest !== '')       $Body .= "Guest: {$guest}\n";
+if ($event !== '')       $Body .= "Event: {$event}\n";
+$Body .= "Message:\n{$message}\n";
+
+// Prevent header injection: use a fixed sender address and validated Reply-To
+$headers = [
+    'From: noreply@myeduhome.netlify.app',
+    'Reply-To: ' . $email,
+    'X-Mailer: PHP/' . phpversion(),
+    'Content-Type: text/plain; charset=UTF-8',
+];
+
+$success = mail($EmailTo, $Subject, $Body, implode("\r\n", $headers));
+
+if ($success) {
+    echo 'success';
 } else {
-    $event = $_POST["event"];
-}
-
-
-// MESSAGE
-if (empty($_POST["message"])) {
-    $errorMSG .= "Message is required ";
-} else {
-    $message = $_POST["message"];
-}
-
-
-$EmailTo = "armanmia7@gmail.com";
-$Subject = "New Message Received";
-
-// prepare email body text
-$Body = "";
-$Body .= "Name: ";
-$Body .= $name;
-$Body .= "\n";
-$Body .= "Email: ";
-$Body .= $email;
-$Body .= "\n";
-$Body .= "guest: ";
-$Body .= $guest;
-$Body .= "\n";
-$Body .= "event: ";
-$Body .= $event;
-$Body .= "\n";
-$Body .= "Message: ";
-$Body .= $message;
-$Body .= "\n";
-
-// send email
-$success = mail($EmailTo, $Subject, $Body, "From:".$email);
-
-// redirect to success page
-if ($success && $errorMSG == ""){
-   echo "success";
-}else{
-    if($errorMSG == ""){
-        echo "Something went wrong :(";
-    } else {
-        echo $errorMSG;
-    }
+    http_response_code(500);
+    echo 'Something went wrong :(';
 }
 
 ?>

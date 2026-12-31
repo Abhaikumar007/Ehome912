@@ -196,11 +196,21 @@ h4 {
 
 const queryString = window.location.search;
 const urlParams = new URLSearchParams(queryString);
-const imageUrl = urlParams.get('image');
+const rawImageUrl = (urlParams.get('image') || '').trim();
+const isSafeImageUrl =
+  /^https?:\/\/[^\s"'<>]+$/i.test(rawImageUrl) ||
+  /^[a-zA-Z0-9._/-]+\.(png|jpe?g|webp|gif)$/i.test(rawImageUrl);
+const imageUrl = isSafeImageUrl ? rawImageUrl : '';
 const imageContainer = document.getElementById('image-container');
-imageContainer.innerHTML = `<img src="${imageUrl}" alt="Image">`;
-const jsConfetti =new JSConfetti()
-jsConfetti.addConfetti()
+if (imageContainer && imageUrl) {
+  const imgEl = document.createElement('img');
+  imgEl.src = imageUrl;
+  imgEl.alt = 'Gift Coupon Image';
+  imageContainer.textContent = '';
+  imageContainer.appendChild(imgEl);
+}
+const jsConfetti = new JSConfetti();
+jsConfetti.addConfetti();
 
 function toDataURL(url) {
     return fetch(url)
@@ -209,6 +219,7 @@ function toDataURL(url) {
   }
 
   async function download() {
+    if (!imageUrl) return;
     const a = document.createElement("a");
     a.href = await toDataURL(imageUrl);
     a.download = "image.jpg";

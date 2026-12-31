@@ -68,26 +68,78 @@ function verifyToken(token) {
 }
 
 function safeEqual(a, b) {
-  const bufA = Buffer.from(String(a || ''));
-  const bufB = Buffer.from(String(b || ''));
-  if (bufA.length !== bufB.length) return false;
-  return crypto.timingSafeEqual(bufA, bufB);
+  // Hash both inputs to fixed 32-byte digests so timingSafeEqual does not leak length
+  const hashA = crypto.createHash('sha256').update(String(a || '')).digest();
+  const hashB = crypto.createHash('sha256').update(String(b || '')).digest();
+  return crypto.timingSafeEqual(hashA, hashB);
 }
 
-function jsonResponse(statusCode, body) {
+const SESSION_COOKIE_NAME = 'eduHome_session';
+
+function parseCookies(cookieHeader) {
+  const out = {};
+  if (!cookieHeader || typeof cookieHeader !== 'string') return out;
+  cookieHeader.split(';').forEach((part) => {
+    const idx = part.indexOf('=');
+    if (idx === -1) return;
+    const key = part.slice(0, idx).trim();
+    const val = part.slice(idx + 1).trim();
+    if (key) {
+      try {
+        out[key] = decodeURIComponent(val);
+      } catch {
+        out[key] = val;
+      }
+    }
+  });
+  return out;
+}
+
+function buildSessionCookie(token, maxAgeSeconds) {
+  const safeMaxAge = Math.max(60, Math.floor(Number(maxAgeSeconds) || 86400));
+  return `${SESSION_COOKIE_NAME}=${encodeURIComponent(token)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=${safeMaxAge}`;
+}
+
+function buildClearSessionCookie() {
+  return `${SESSION_COOKIE_NAME}=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0`;
+}
+
+function emptyResponse(statusCode, extraHeaders) {
   return {
     statusCode,
-    headers: {
-      'Content-Type': 'application/json',
-      'Cache-Control': 'no-store',
-    },
+    headers: Object.assign(
+      {
+        'Cache-Control': 'no-store',
+      },
+      extraHeaders || {}
+    ),
+    body: '',
+  };
+}
+
+function jsonResponse(statusCode, body, extraHeaders) {
+  return {
+    statusCode,
+    headers: Object.assign(
+      {
+        'Content-Type': 'application/json',
+        'Cache-Control': 'no-store',
+        'X-Content-Type-Options': 'nosniff',
+      },
+      extraHeaders || {}
+    ),
     body: JSON.stringify(body),
   };
 }
 
 module.exports = {
+  SESSION_COOKIE_NAME,
   signPayload,
   verifyToken,
   safeEqual,
+  parseCookies,
+  buildSessionCookie,
+  buildClearSessionCookie,
   jsonResponse,
+  emptyResponse,
 };

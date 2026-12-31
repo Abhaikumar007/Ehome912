@@ -2060,13 +2060,27 @@ async function updateFeeSummary() {
     let totalPending = 0;
     const classGroups = {};
 
+    const _mNames = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    const _mShorts = ['JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN', 'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC'];
+    const now = new Date();
+    const defaultMonthName = _mNames[now.getMonth()];
+    const defaultYear = now.getFullYear();
+    const cycleSelect = document.getElementById('cycleMonthSelect');
+    const selectedCycle = (cycleSelect && cycleSelect.value) ? String(cycleSelect.value).trim() : `${defaultMonthName} ${defaultYear}`;
+    const cycleParts = selectedCycle.split(/\s+/);
+    const targetMonthName = (cycleParts[0] || defaultMonthName).toLowerCase();
+    const targetMonthIdx = _mNames.findIndex(m => m.toLowerCase() === targetMonthName);
+    const targetMonthShort = (targetMonthIdx >= 0 ? _mShorts[targetMonthIdx] : targetMonthName.slice(0, 3)).toUpperCase();
+    const targetYear = parseInt(cycleParts[1], 10) || defaultYear;
+    const isCurrentCalendarMonth = (targetMonthIdx === now.getMonth() && targetYear === defaultYear);
+
     const sb = _getMasterHubSupabase();
     let feeRecordsMap = new Map();
     if (sb) {
         try {
             const { data: fRows, error } = await sb
                 .from('fees_records')
-                .select('roll_no, current_due, recent_payments, due_date');
+                .select('roll_no, current_due, recent_payments, due_date, loyalty_months');
             if (!error && Array.isArray(fRows)) {
                 fRows.forEach(r => {
                     if (r.roll_no) {
@@ -2083,29 +2097,57 @@ async function updateFeeSummary() {
         const rollKey = String(s.rollNo || s.roll_no || s.id || '').toUpperCase().trim();
         const sClass = s.class || s.class_name || '10';
         const stdFee = getStandardClassFee(sClass);
-        const monthlyFee = Number(s.amount || s.fee) || stdFee;
+        const fRec = feeRecordsMap.get(rollKey);
+
+        // Resolve accurate per-student monthly fee (student record -> loyalty_months tag -> class standard)
+        let monthlyFee = Number(s.monthly_fee || s.amount || s.fee) || 0;
+        if (!monthlyFee && fRec && Array.isArray(fRec.loyalty_months)) {
+            const feeTag = fRec.loyalty_months.find(x => x && typeof x === 'object' && ('__monthly_fee' in x || 'fee_standard' in x));
+            if (feeTag) monthlyFee = Number(feeTag.__monthly_fee || feeTag.fee_standard) || 0;
+        }
+        if (!monthlyFee) monthlyFee = stdFee;
+
         totalExpected += monthlyFee;
 
-        const fRec = feeRecordsMap.get(rollKey);
         if (fRec) {
-            const due = Number(fRec.current_due);
-            if (isNaN(due) || due === 0) {
-                totalCollected += monthlyFee;
-            } else {
-                totalPending += due;
-            }
-
-            // Sum any verified payments from mobile app
             const payments = Array.isArray(fRec.recent_payments) ? fRec.recent_payments : [];
-            payments.forEach(p => {
-                if (p && (p.status === 'Verified by Center Admin' || p.status === 'approved' || p.status === 'paid')) {
-                    const pAmt = Number(p.amount) || 0;
-                    totalCollected += pAmt;
-                    if (totalPending >= pAmt) {
-                        totalPending -= pAmt;
+            // Match ONLY verified/approved payments for the selected cycle month & year (no lifetime summing or double-counting)
+            const matchedPayment = payments.find(p => {
+                if (!p) return false;
+                const statusStr = String(p.status || '').toLowerCase();
+                if (statusStr.includes('pending') || statusStr.includes('reject')) return false;
+                const isApproved =
+                    statusStr === 'verified by center admin' ||
+                    statusStr === 'approved' ||
+                    statusStr === 'paid' ||
+                    Boolean(p.onTime) ||
+                    Boolean(p.paidOn);
+                if (!isApproved) return false;
+
+                const full = String(p.fullMonth || '').toLowerCase().trim();
+                const shortM = String(p.month || '').toUpperCase().trim();
+                if (full) {
+                    const hasYear = /\b20\d{2}\b/.test(full);
+                    if (hasYear) {
+                        return full.includes(targetMonthName) && full.includes(String(targetYear));
                     }
+                    return targetYear === 2026 && full.includes(targetMonthName);
                 }
+                return targetYear === 2026 && shortM === targetMonthShort;
             });
+
+            const due = Number(fRec.current_due);
+            const isClearedRow = isNaN(due) || due <= 0 || String(fRec.due_date || '').toLowerCase().includes('cleared');
+
+            if (matchedPayment) {
+                totalCollected += (Number(matchedPayment.amount) || monthlyFee);
+            } else if (isCurrentCalendarMonth && isClearedRow) {
+                totalCollected += monthlyFee;
+            } else if (isCurrentCalendarMonth && due > 0) {
+                totalPending += due;
+            } else {
+                totalPending += monthlyFee;
+            }
         } else {
             totalPending += monthlyFee;
         }
@@ -2486,6 +2528,12 @@ function _initMasterHubDynamicFeeYear() {
             const sel = label === curVal ? ' selected' : '';
             return `<option value="${label}"${sel}>${label}</option>`;
         }).join('');
+        if (!cycleSelect._feeSummaryBound) {
+            cycleSelect._feeSummaryBound = true;
+            cycleSelect.addEventListener('change', () => {
+                if (typeof updateFeeSummary === 'function') updateFeeSummary();
+            });
+        }
     }
 
     const endSelect = document.getElementById('bulkPaidEndMonth');
