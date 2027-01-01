@@ -64,8 +64,8 @@
             </div>
         </div>
 
-        <div class="row mb-4">
-            <div class="col-md-5">
+        <div class="row mb-4 align-items-center">
+            <div class="col-md-4 mb-2 mb-md-0">
                 <select class="form-control" id="feesClassSelect">
                     <option value="">Select Class to View</option>
                     <option value="all">All Classes (Overview)</option>
@@ -78,7 +78,7 @@
                     <option value="12">Class 12</option>
                 </select>
             </div>
-            <div class="col-md-3">
+            <div class="col-md-3 mb-2 mb-md-0">
                 <select class="form-control" id="feeMonthSelect">
                     <option value="January">January</option>
                     <option value="February">February</option>
@@ -89,13 +89,19 @@
                     <option value="July">July</option>
                     <option value="August">August</option>
                     <option value="September">September</option>
-                    <option value="October" selected>October</option>
+                    <option value="October">October</option>
                     <option value="November">November</option>
                     <option value="December">December</option>
                 </select>
             </div>
-            <div class="col-md-4 text-right">
-                <h4 id="displayMonth"></h4>
+            <div class="col-md-2 mb-2 mb-md-0">
+                <select class="form-control font-weight-bold" id="feeYearSelect" title="Select Billing Year (2026 / 2027)">
+                    <option value="2026">2026</option>
+                    <option value="2027">2027</option>
+                </select>
+            </div>
+            <div class="col-md-3 text-md-right">
+                <h4 id="displayMonth" class="mb-0"></h4>
             </div>
         </div>
 
@@ -144,7 +150,7 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="js/config.js"></script>
     <script src="js/sheets-client.js?v=20261018_v2"></script>
-    <script src="js/admin.js?v=20261018_v2"></script>
+    <script src="js/admin.js?v=20270101_v5"></script>
 
     <script>
     // ── Direct Supabase Cloud Handlers for Fees Page ─────────────────

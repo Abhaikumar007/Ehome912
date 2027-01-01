@@ -922,22 +922,57 @@ if (document.getElementById('feesClassSelect')) {
     // But wait, I am editing JS now. 
 
     classSelect.addEventListener('change', loadFeeTable);
-    // We need a month select event listener too
     const monthSelect = document.getElementById('feeMonthSelect');
+    const yearSelect = document.getElementById('feeYearSelect');
+
+    function _getSelectedFeeYear() {
+        const yEl = document.getElementById('feeYearSelect');
+        const yVal = yEl ? parseInt(yEl.value, 10) : NaN;
+        return (!isNaN(yVal) && yVal >= 2024 && yVal <= 2100) ? yVal : new Date().getFullYear();
+    }
+
+    // Default Month & Year selectors cleanly to current calendar month/year on page load
+    (function _initFeeMonthYearDefaults() {
+        const now = new Date();
+        const mNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        const curYr = now.getFullYear();
+        if (yearSelect) {
+            if (!Array.from(yearSelect.options).some(o => Number(o.value) === curYr)) {
+                const opt = document.createElement('option');
+                opt.value = String(curYr);
+                opt.textContent = String(curYr);
+                yearSelect.appendChild(opt);
+            }
+            yearSelect.value = String(curYr);
+        }
+        if (monthSelect) {
+            monthSelect.value = mNames[now.getMonth()];
+        }
+    })();
+
+    const updateQuickMonthLabels = () => {
+        const mVal = monthSelect ? monthSelect.value : 'January';
+        const yVal = _getSelectedFeeYear();
+        const label = mVal + ' ' + yVal;
+        const qTxt = document.getElementById('quickSettlementMonthText');
+        const qBtn = document.getElementById('quickBtnMonth');
+        if (qTxt) qTxt.textContent = label;
+        if (qBtn) qBtn.textContent = label;
+    };
+
     if (monthSelect) {
-        const updateQuickMonthLabels = () => {
-            const mVal = monthSelect.value;
-            const qTxt = document.getElementById('quickSettlementMonthText');
-            const qBtn = document.getElementById('quickBtnMonth');
-            if (qTxt) qTxt.textContent = mVal;
-            if (qBtn) qBtn.textContent = mVal;
-        };
         monthSelect.addEventListener('change', () => {
             updateQuickMonthLabels();
             loadFeeTable();
         });
-        updateQuickMonthLabels();
     }
+    if (yearSelect) {
+        yearSelect.addEventListener('change', () => {
+            updateQuickMonthLabels();
+            loadFeeTable();
+        });
+    }
+    updateQuickMonthLabels();
 
     function loadFeeTable() {
         if (!classSelect) return;
@@ -945,9 +980,9 @@ if (document.getElementById('feesClassSelect')) {
         const selectedClass = classSelect.value;
         const fees = getFees();
 
-        // Month handling
+        // Month & Year handling
         const selectedMonth = document.getElementById('feeMonthSelect') ? document.getElementById('feeMonthSelect').value : new Date().toLocaleString('default', { month: 'long' });
-        const currentYear = new Date().getFullYear();
+        const currentYear = _getSelectedFeeYear();
 
         if (displayMonth) displayMonth.textContent = selectedMonth + ' ' + currentYear;
 
@@ -1155,6 +1190,21 @@ if (document.getElementById('feesClassSelect')) {
             delete fees[k2];
             newStatus = 'Pending';
         } else {
+            // Safety guard: warn before marking a future month (> 1 month ahead) as Paid
+            const mNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+            const mIdx = mNames.indexOf(String(month || ''));
+            const yrNum = parseInt(year, 10);
+            if (mIdx >= 0 && !isNaN(yrNum)) {
+                const nowDt = new Date();
+                const nowKey = nowDt.getFullYear() * 12 + nowDt.getMonth();
+                const targetKey = yrNum * 12 + mIdx;
+                if (targetKey > nowKey + 1) {
+                    const prevYr = yrNum - 1;
+                    if (!confirm(`⚠️ Future Month Warning!\n\nYou are about to mark "${month} ${yrNum}" as PAID.\nDid you mean "${month} ${prevYr}"?\n\nClick Cancel to switch the Year dropdown to ${prevYr}, or OK to mark ${month} ${yrNum} as Paid.`)) {
+                        return;
+                    }
+                }
+            }
             fees[k1] = 'Paid';
             fees[k2] = 'Paid';
             newStatus = 'Paid';
@@ -1634,8 +1684,10 @@ window._getAdminSupabase = _getSafeAdminSupabase;
 
 window.quickMarkPaidUpToMonth = async function() {
     const monthSelect = document.getElementById('feeMonthSelect');
+    const yearSelect = document.getElementById('feeYearSelect');
     const classSelect = document.getElementById('feesClassSelect');
-    const selectedMonth = monthSelect ? monthSelect.value : 'October';
+    const selectedMonth = monthSelect ? monthSelect.value : 'January';
+    const selectedYear = yearSelect ? (parseInt(yearSelect.value, 10) || new Date().getFullYear()) : new Date().getFullYear();
     const selectedClass = classSelect ? classSelect.value : '';
     const alertBox = document.getElementById('quickFeeStatusAlert');
     const statusEl = document.getElementById('manualSyncStatus');
@@ -1643,13 +1695,13 @@ window.quickMarkPaidUpToMonth = async function() {
 
     const monthNames = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
     const monthIndex = monthNames.indexOf(selectedMonth);
-    const endIdx = monthIndex >= 0 ? monthIndex : 9;
+    const endIdx = monthIndex >= 0 ? monthIndex : 0;
     const startIdx = 0; // January
 
-    const confirmMsg = `Mark all students as PAID from January to ${selectedMonth} (${endIdx + 1} months)?\n\nThis will:\n• Record verified receipt entries directly in Supabase (fees_records)\n• Award loyalty badges for all ${endIdx + 1} months\n• Reset dues to ₹0 for covered months\n• Update student mobile apps live in real-time.`;
+    const confirmMsg = `Mark all students as PAID from January ${selectedYear} to ${selectedMonth} ${selectedYear} (${endIdx + 1} months)?\n\nThis will:\n• Record verified receipt entries for ${selectedYear} directly in Supabase (fees_records)\n• Recalculate dues accurately from each student's joining date\n• Update student mobile apps live in real-time.`;
     if (typeof window.__confirmBypass === 'undefined' && !confirm(confirmMsg)) return;
 
-    const originalBtnHtml = btn ? btn.innerHTML : `<i class="fas fa-check-circle mr-1"></i> Mark All Paid (Jan → ${selectedMonth})`;
+    const originalBtnHtml = btn ? btn.innerHTML : `<i class="fas fa-check-circle mr-1"></i> Mark All Paid (Jan → ${selectedMonth} ${selectedYear})`;
     if (btn) {
         btn.disabled = true;
         btn.innerHTML = '<i class="fas fa-spinner fa-spin mr-1"></i> Syncing to Supabase...';
@@ -1680,7 +1732,7 @@ window.quickMarkPaidUpToMonth = async function() {
         }
 
         const now = new Date();
-        const currentYear = now.getFullYear();
+        const currentYear = selectedYear;
         const currentMonthIdx = now.getMonth();
         const paidDateStr = now.toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' });
 
@@ -1738,9 +1790,9 @@ window.quickMarkPaidUpToMonth = async function() {
                 if (!roll) return;
                 const rollKey = String(roll).toUpperCase().trim();
                 const fRec = feeMap.get(rollKey);
-                const sClass = s.class || s.class_name || '10';
-                const stdFee = (typeof getStandardClassFee === 'function') ? getStandardClassFee(sClass) : 4000;
-                const monthlyFee = Number(s.amount || s.fee) || stdFee;
+                const monthlyFee = (typeof _resolveTrueMonthlyFee === 'function')
+                    ? _resolveTrueMonthlyFee(s, fRec)
+                    : (Number(s.monthly_fee || s.amount || s.fee) || 2000);
 
                 const existingPayments = Array.isArray(fRec?.recent_payments) ? [...fRec.recent_payments] : [];
                 clearedMonths.forEach(m => {
@@ -1766,12 +1818,19 @@ window.quickMarkPaidUpToMonth = async function() {
                     }
                 });
 
+                const isDemo = rollKey === 'EDU-2026-DEMO';
+                const calc = isDemo
+                    ? { currentDue: 0, dueDate: 'All Cleared', daysLeft: 0 }
+                    : (typeof _computeStudentFeeDues === 'function'
+                        ? _computeStudentFeeDues({ ...s, joiningDate: s.joiningDate || s.joining_date || '' }, existingPayments, monthlyFee)
+                        : { currentDue: isCurrentCycleCovered ? 0 : monthlyFee, dueDate: isCurrentCycleCovered ? 'All Cleared' : `25 ${monthNames[currentMonthIdx]} ${currentYear}`, daysLeft: isCurrentCycleCovered ? 0 : 24 });
+
                 recordsToUpsert.push({
                     roll_no: String(roll).trim(),
-                    current_due: isCurrentCycleCovered ? 0 : monthlyFee,
-                    due_date: isCurrentCycleCovered ? 'All Cleared' : `25 ${monthNames[currentMonthIdx]} ${currentYear}`,
-                    days_left: isCurrentCycleCovered ? 0 : 24,
-                    months_paid_on_time: Math.max(fRec?.months_paid_on_time || 0, endIdx + 1),
+                    current_due: calc.currentDue,
+                    due_date: calc.dueDate,
+                    days_left: calc.daysLeft,
+                    months_paid_on_time: existingPayments.filter(p => p && p.status !== 'pending_verification').length,
                     loyalty_months: existingLoyalty,
                     recent_payments: existingPayments,
                     updated_at: now.toISOString()
